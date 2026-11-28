@@ -124,10 +124,10 @@ registries. Changing a spoken district updates it.
   synonyms and emoji. **`msp_value` is `null` for every crop**, with
   `verify_flag: true` and a "check official MSP" note — no invented MSP numbers,
   dates or eligibility rules.
-- `data/sample_prices.json` — 3 labelled SAMPLE DATA slices (state/district/crop),
+- `data/sample_prices.json` — 6 labelled SAMPLE DATA slices (state/district/crop): Kolar + Chikkaballapur tomato, Lucknow + Kanpur wheat, Nashik + Pune onion,
   7 days of modal prices per quintal. Missing slice → honest "no sample price
   data" result, never guessed numbers.
-- `data/knowledge_base.json` — scheme/payment answers in en/kn/te/hi/**mr**,
+- `data/knowledge_base.json` — 7 scheme/payment answers in en/kn/te/hi/**mr** (including two payment-rights scenarios),
   source, last_checked, verify flag and the exact disclaimer + helpline
   **1800-180-1551**. Includes a generic "check official MSP" entry. Tomato is
   **not** an MSP crop; state/central intervention schemes may exist — ask your
@@ -162,7 +162,7 @@ languages, mandis, no secrets), `POST /api/parse`, `POST /api/recommend`,
 `POST /api/knowledge`, `POST /api/stt`, `POST /api/tts`, `GET /`.
 `app/parsing.py` (language/intent/entities/fuzzy), `app/recommend.py` (pure
 rules), `app/knowledge.py` (KB + disclaimer), `app/integrations.py` (live APIs,
-timeouts, cache, fallbacks). `tests/` = 63 pytest cases, including one per demo
+timeouts, cache, fallbacks). `tests/` = 65 pytest cases, including one per demo
 slice, Devanagari disambiguation and MSP handling.
 
 ## 7. Environment variables
@@ -183,8 +183,9 @@ keys). Placeholders are treated as "not set". `.env` is git-ignored.
 ## 8. Safety, limitations, unverified
 - No secrets in repo or git history; keys read only from env server-side;
   per-IP rate limit; timeouts; cache; no audio/transcript storage; escaped DOM.
-- Hackathon prototype: 3 demo slices only; other districts/states have registry
-  entries but **no sample prices** (the app says so). One crop flow at a time.
+- Hackathon prototype: **6 demo slices** (2 crops per state); the remaining
+  registry districts (e.g. Bengaluru Rural, Meerut, Aurangabad) have **no sample
+  prices** and the app says so. One crop flow at a time.
 - **SAMPLE DATA prices are placeholders**, not market quotes. No MSP amount,
   scheme amount or eligibility rule is stored anywhere.
 - **Unverified here:** Sarvam/Agmarknet/OpenAI live calls (no keys in the build
