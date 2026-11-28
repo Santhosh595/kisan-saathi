@@ -24,6 +24,12 @@ const STRINGS = {
     send: 'ಕಳುಹಿಸಿ', speak: 'ಮಾತನಾಡಿ',
     retry: 'ನನಗೆ ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ, ದಯವಿಟ್ಟು ಫೋನ್‌ಗೆ ಹತ್ತಿರ ಮತ್ತೆ ಹೇಳಿ',
     retryBtn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
+    retryExtra: 'ನೀವು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಬಹುದು ಅಥವಾ ಚಿತ್ರ ಒತ್ತಿ ಆಯ್ಕೆಮಾಡಬಹುದು.',
+    checkVoice: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ', checkInstruction: 'ಈ ವಾಕ್ಯವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದಿ:',
+    checkPass: 'ಧ್ವನಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ', checkFail: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ ವಿಫಲ',
+    checkLowConfidence: 'ಕೇಳಿಸಿದೆ ಆದರೆ ವಿಶ್ವಾಸ ಕಡಿಮೆ', checkHeard: 'ಕೇಳಿದ್ದು:',
+    checkAgain: 'ಮತ್ತೆ ಪರೀಕ್ಷಿಸಿ',
+    checkNote: 'Google Chrome ಧ್ವನಿ ಸೇವೆ ಬಳಸಲಾಗಿದೆ; ಇಂಟರ್ನೆಟ್ ಅಗತ್ಯ. ಯಾವುದೇ ಧ್ವನಿ ಸಂಗ್ರಹಿಸಲಾಗುವುದಿಲ್ಲ.',
     askCrop: 'ಯಾವ ಬೆಳೆ? ಟೊಮೆಟೊ ಎಂದು ಹೇಳಿ ಅಥವಾ ಒತ್ತಿ.',
     askPlace: 'ಯಾವ ಮಂಡಿ? ಕೋಲಾರ್ ಎಂದು ಹೇಳಿ, ಅಥವಾ ಕೋಲಾರ್ ಒತ್ತಿ.',
     kolar: 'ಕೋಲಾರ್', tomato: 'ಟೊಮೆಟೊ',
@@ -63,6 +69,12 @@ const STRINGS = {
     send: 'పంపండి', speak: 'మాట్లాడండి',
     retry: 'నాకు స్పష్టంగా వినిపించలేదు, దయచేసి ఫోన్ దగ్గరగా మళ్లీ చెప్పండి',
     retryBtn: 'మళ్లీ ప్రయత్నించండి',
+    retryExtra: 'మీరు కింద టైప్ చేయవచ్చు లేదా చిత్రాన్ని నొక్కి ఎంచుకోవచ్చు.',
+    checkVoice: 'వాయిస్ తనిఖీ', checkInstruction: 'ఈ వాక్యాన్ని గట్టిగా చదవండి:',
+    checkPass: 'వాయిస్ పనిచేస్తోంది', checkFail: 'వాయిస్ తనిఖీ విఫలమైంది',
+    checkLowConfidence: 'వినిపించింది కానీ విశ్వాసం తక్కువ', checkHeard: 'విన్నది:',
+    checkAgain: 'మళ్లీ తనిఖీ చేయండి',
+    checkNote: 'Google Chrome వాయిస్ సేవ వాడబడుతుంది; ఇంటర్నెట్ అవసరం. ఆడియో భద్రపరచబడదు.',
     askCrop: 'ఏ పంట? టమాటా అని చెప్పండి లేదా నొక్కండి.',
     askPlace: 'ఏ మండి? కోలార్ అని చెప్పండి, లేదా కోలార్ నొక్కండి.',
     kolar: 'కోలార్', tomato: 'టమాటా',
@@ -97,6 +109,12 @@ const STRINGS = {
     hint: 'माइक दबाकर बोलें या टाइप करें', listening: 'सुन रहा हूँ…', placeholder: 'यहाँ टाइप करें…',
     send: 'भेजें', speak: 'बोलें',
     retry: 'मुझे साफ़ नहीं सुनाई दिया, कृपया फ़ोन के पास फिर से बोलें', retryBtn: 'फिर कोशिश करें',
+    retryExtra: 'आप नीचे टाइप कर सकते हैं या चित्र दबाकर चुन सकते हैं।',
+    checkVoice: 'आवाज़ जाँच', checkInstruction: 'यह वाक्य जोर से पढ़ें:',
+    checkPass: 'आवाज़ काम कर रही है', checkFail: 'आवाज़ जाँच विफल',
+    checkLowConfidence: 'सुना गया पर भरोसा कम है', checkHeard: 'सुना गया:',
+    checkAgain: 'फिर जाँचें',
+    checkNote: 'Google Chrome की वॉइस सेवा इस्तेमाल होती है; इंटरनेट ज़रूरी है। ऑडियो सहेजा नहीं जाता।',
     askCrop: 'कौन सी फसल? टमाटर कहें या दबाएँ।', askPlace: 'कौन सी मंडी? कोलार कहें, या कोलार दबाएँ।',
     kolar: 'कोलार', tomato: 'टमाटर',
     confirm: 'क्या आप {place} के पास {crop} की कीमत पूछ रहे हैं? सही है?',
@@ -130,6 +148,12 @@ const STRINGS = {
     hint: 'Press the mic and speak, or type', listening: 'Listening…', placeholder: 'Type here…',
     send: 'Send', speak: 'Speak',
     retry: "I couldn't hear clearly, please say it again closer to the phone", retryBtn: 'Try again',
+    retryExtra: 'You can also type below or tap a picture to choose.',
+    checkVoice: 'Check voice', checkInstruction: 'Read this sentence out loud:',
+    checkPass: 'Voice is working', checkFail: 'Voice check failed',
+    checkLowConfidence: 'Heard it, but confidence is low', checkHeard: 'Heard:',
+    checkAgain: 'Check again',
+    checkNote: 'Uses Google Chrome speech service; internet is required. No audio is stored.',
     askCrop: 'Which crop? Say tomato, or press it.', askPlace: 'Which mandi? Say Kolar, or press Kolar.',
     kolar: 'Kolar', tomato: 'Tomato',
     confirm: 'You want {crop} prices near {place}, correct?', quantity: 'You said {q}.', yes: 'Yes', no: 'No',
@@ -162,6 +186,12 @@ const STRINGS = {
     hint: 'माइक दाबून बोला किंवा टाइप करा', listening: 'ऐकत आहे…', placeholder: 'येथे टाइप करा…',
     send: 'पाठवा', speak: 'बोला',
     retry: 'मला स्पष्ट ऐकू आले नाही, कृपया फोनजवळून पुन्हा बोला', retryBtn: 'पुन्हा प्रयत्न करा',
+    retryExtra: 'तुम्ही खाली टाइप करू शकता किंवा चित्र दाबून निवडू शकता.',
+    checkVoice: 'व्हॉइस तपासणी', checkInstruction: 'हा वाक्य मोठ्याने वाचा:',
+    checkPass: 'व्हॉइस काम करत आहे', checkFail: 'व्हॉइस तपासणी अयशस्वी',
+    checkLowConfidence: 'ऐकले, पण विश्वास कमी आहे', checkHeard: 'ऐकलेले:',
+    checkAgain: 'पुन्हा तपासा',
+    checkNote: 'Google Chrome व्हॉइस सेवा वापरली जाते; इंटरनेट आवश्यक आहे. ऑडिओ जपला जात नाही.',
     askCrop: 'कोणते पीक? टोमॅटो, गहू किंवा कांदा बोला किंवा दाबा.',
     askPlace: 'कोणती मंडई? बोला किंवा दाबा.', kolar: 'कोलार', tomato: 'टोमॅटो',
     confirm: 'तुम्ही {place} जवळ {crop} चा भाव विचारत आहात? बरोबर?',
@@ -272,6 +302,15 @@ function voiceMsg(key) {
   const local = (VOICE_MESSAGES[lang] || {})[key];
   return local ? local + ' — ' + en : en;
 }
+
+// Short, easy-to-say phrases for the guided voice self-check (shown to the user).
+const VOICE_CHECK_PHRASES = {
+  en: 'tomato price kolar',
+  hi: 'टमाटर की कीमत कोलार',
+  kn: 'ಟೊಮೆಟೊ ಬೆಲೆ ಕೋಲಾರ',
+  mr: 'टोमॅटो भाव नाशिक',
+  te: 'టమాటా ధర కోలార్',
+};
 
 // ------------------------------------------------------------------ state
 let lang = localStorage.getItem('ks_lang') || 'kn';
@@ -709,7 +748,8 @@ function onUnclear(reasonText) {
   failures += 1;
   clearResults(); $('schemeCard').hidden = true;
   const msg = reasonText || t('retry');
-  $('hintText').textContent = msg;
+  const guidance = msg + ' ' + t('retryExtra');
+  $('hintText').textContent = guidance;
   speak(msg);
   $('retryArea').hidden = false; $('retryBtn').textContent = t('retryBtn');
   if (failures >= 2) showTapChoose();
@@ -752,7 +792,7 @@ function tapChoose(crop, place) {
 // ------------------------------------------------------------------ reset / anything else
 function resetConversation() {
   stage = 'idle'; pending = null; askedFollowup = false;
-  ['confirmArea', 'storeArea', 'retryArea', 'tapArea', 'schemeCard', 'resultCard', 'anythingArea'].forEach(id => { $(id).hidden = true; });
+  ['confirmArea', 'storeArea', 'retryArea', 'tapArea', 'schemeCard', 'resultCard', 'anythingArea', 'voiceCheckCard'].forEach(id => { $(id).hidden = true; });
   $('micBtn').classList.add('pulse'); $('hintText').textContent = t('hint');
 }
 
@@ -1134,6 +1174,94 @@ async function refreshStatus() {
   } catch (e) { setBanner(t('demoMode')); }
 }
 
+// ------------------------------------------------------------------ guided voice self-check
+let checkRunning = false;
+function phraseTokens(text) {
+  return String(text || '').toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ')
+    .split(/\s+/).filter(w => w.length > 1);
+}
+function phraseScore(expected, heard) {
+  const wanted = phraseTokens(expected);
+  const got = phraseTokens(heard);
+  if (!wanted.length || !got.length) return 0;
+  if (String(heard).toLowerCase().includes(String(expected).toLowerCase())) return 1;
+  let hit = 0;
+  for (const w of wanted) {
+    if (got.some(g => g === w || ((g.includes(w) || w.includes(g)) && Math.min(g.length, w.length) >= 2))) hit += 1;
+  }
+  return hit / wanted.length;
+}
+function finishVoiceCheck(result, expected) {
+  checkRunning = false;
+  stopMeter(); setLiveText(''); setMicStatus('');
+  const el = $('checkResult'); const heardEl = $('checkHeard');
+  if (result && result.error) {
+    el.className = 'check-result fail'; el.textContent = t('checkFail') + ' — ' + result.error;
+    heardEl.textContent = '';
+  } else {
+    const score = phraseScore(expected, result.transcript);
+    const confidence = typeof result.confidence === 'number' ? result.confidence : 1;
+    heardEl.textContent = t('checkHeard') + ' “' + result.transcript + '”';
+    if (confidence < CONFIDENCE_THRESHOLD) {
+      el.className = 'check-result fail'; el.textContent = t('checkLowConfidence') + ' (' + confidence.toFixed(2) + ')';
+    } else if (score >= 0.6) {
+      el.className = 'check-result pass'; el.textContent = '✓ ' + t('checkPass');
+      failures = 0; hideRetry();
+    } else {
+      el.className = 'check-result fail';
+      el.textContent = t('checkFail') + ' (' + Math.round(score * 100) + '% match) — ' + t('retryExtra');
+    }
+  }
+  $('hintText').textContent = el.textContent;
+  speak(el.textContent); // spoken and shown are identical; no simulated success
+}
+async function runVoiceCheck() {
+  if (checkRunning) return;
+  checkRunning = true;
+  cleanStop();
+  const expected = VOICE_CHECK_PHRASES[lang] || VOICE_CHECK_PHRASES.en;
+  const card = $('voiceCheckCard'); card.hidden = false;
+  $('checkPhrase').textContent = t('checkInstruction') + ' “' + expected + '”';
+  $('checkResult').textContent = ''; $('checkResult').className = 'check-result';
+  $('checkHeard').textContent = ''; $('checkNote').textContent = t('checkNote');
+  $('checkAgainBtn').textContent = t('checkAgain');
+  $('hintText').textContent = t('checkInstruction');
+  await speak(expected); // app says it first; farmer repeats it
+  if (!speechSupported()) { finishVoiceCheck({ error: t('noVoiceSupport') }, expected); return; }
+  if (!await startMeter()) { finishVoiceCheck({ error: lastMicError || voiceMsg('audio-capture') }, expected); return; }
+  const code = SPEECH_LANGS[lang] || 'en-IN';
+  const result = await new Promise(resolve => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let r;
+    try { r = new SR(); } catch (e) { resolve({ error: voiceMsg('audio-capture') }); return; }
+    r.lang = code; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
+    let done = false, best = null;
+    const finish = (res) => {
+      if (done) return; done = true; clearTimeout(timer);
+      try { r.onresult = null; r.onerror = null; r.onend = null; r.abort(); } catch (e) {}
+      resolve(res);
+    };
+    const timer = setTimeout(() => finish({ error: voiceMsg('no-speech') }), 7000);
+    r.onresult = (e) => {
+      let interim = '';
+      for (let i = 0; i < e.results.length; i++) {
+        const res = e.results[i];
+        if (res.isFinal && res[0]) {
+          best = { transcript: (res[0].transcript || '').trim(),
+                   confidence: typeof res[0].confidence === 'number' ? res[0].confidence : 1 };
+        } else if (res[0]) interim = (res[0].transcript || '').trim();
+      }
+      setLiveText(interim || (best && best.transcript) || '');
+      if (best) finish(best);
+    };
+    r.onerror = (e) => finish({ error: voiceMsg(e.error || 'error-default') });
+    r.onend = () => finish(best || { error: voiceMsg('no-speech') });
+    try { r.start(); } catch (e) { finish({ error: voiceMsg('audio-capture') }); }
+  });
+  finishVoiceCheck(result, expected);
+}
+
 // ------------------------------------------------------------------ /?debug=1 diagnostics
 const DEBUG_ON = new URLSearchParams(window.location.search).has('debug');
 let debugLines = [];
@@ -1215,6 +1343,8 @@ function applyLang() {
   $('micBtn').setAttribute('aria-label', t('speak'));
   $('hintText').textContent = t('hint');
   $('disclaimer').textContent = t('disclaimer');
+  $('voiceCheckBtn').textContent = '🎤 ' + t('checkVoice');
+  $('checkAgainBtn').textContent = t('checkAgain');
   $('confirmYes').setAttribute('aria-label', t('yes')); $('confirmNo').setAttribute('aria-label', t('no'));
   $('storeYes').setAttribute('aria-label', t('yes')); $('storeNo').setAttribute('aria-label', t('no'));
   debugUpdate();
@@ -1229,7 +1359,9 @@ async function init() {
   document.querySelectorAll('#langChips .chip').forEach(c => c.addEventListener('click', () => setLang(c.dataset.lang)));
   $('typeForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('typeInput').value; $('typeInput').value = ''; handleUserText(v, 1); });
   $('micBtn').addEventListener('click', onMicClick);
-  $('retryBtn').addEventListener('click', () => { hideRetry(); $('hintText').textContent = t('retry'); });
+  $('voiceCheckBtn').addEventListener('click', runVoiceCheck);
+  $('checkAgainBtn').addEventListener('click', runVoiceCheck);
+  $('retryBtn').addEventListener('click', () => { hideRetry(); $('hintText').textContent = t('retry') + ' ' + t('retryExtra'); });
   $('confirmYes').addEventListener('click', () => handleConfirmation(t('yes')));
   $('confirmNo').addEventListener('click', () => handleConfirmation(t('no')));
   $('storeYes').addEventListener('click', () => runRecommendation(true));
