@@ -10,7 +10,7 @@
  *   Typed input and tap-to-choose always work; spoken + shown text are identical.
  */
 
-const SPEECH_LANGS = { kn: 'kn-IN', te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
+const SPEECH_LANGS = { kn: 'kn-IN', te: 'te-IN', hi: 'hi-IN', mr: 'mr-IN', en: 'en-IN' };
 const CONFIDENCE_THRESHOLD = 0.6;
 
 // ------------------------------------------------------------------ i18n (minimal UI strings)
@@ -44,11 +44,16 @@ const STRINGS = {
     voiceNotAvailable: 'voice not available on this device',
     demoMode: 'ಡೆಮೋ ಮೋಡ್, ಮಾದರಿ ಡೇಟಾ',
     shared: 'ನಕಲಿಸಲಾಗಿದೆ', verifyNote: 'ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ',
-    reasonGoTo: '{mandi} ಇಂದಿನ ಬೆಲೆ ಕೋಲಾರ್‌ಗಿಂತ {diff} ರೂಪಾಯಿ ಹೆಚ್ಚು; ಸಾಗಣೆ ಖರ್ಚುಗಿಂತ ಹೆಚ್ಚು, ಆದ್ದರಿಂದ {mandi} ಮಂಡಿಗೆ ಹೋಗಿ.',
-    reasonSellStrong: 'ಇಂದಿನ ಬೆಲೆ {today} ಕೋಲಾರ್ 7-ದಿನ ಸರಾಸರಿ {avg} ಕ್ಕಿಂತ ಸಮ ಅಥವಾ ಹೆಚ್ಚು ಮತ್ತು ಏರಲಿಲ್ಲ; ಇಂದೇ ಮಾರಿ.',
+    reasonGoTo: '{mandi} ಇಂದಿನ ಬೆಲೆ {base} ಗಿಂತ {diff} ರೂಪಾಯಿ ಹೆಚ್ಚು; ಸಾಗಣೆ ಖರ್ಚುಗಿಂತ ಹೆಚ್ಚು, ಆದ್ದರಿಂದ {mandi} ಮಂಡಿಗೆ ಹೋಗಿ.',
+    reasonSellStrong: 'ಇಂದಿನ ಬೆಲೆ {today} {base} 7-ದಿನ ಸರಾಸರಿ {avg} ಕ್ಕಿಂತ ಸಮ ಅಥವಾ ಹೆಚ್ಚು ಮತ್ತು ಏರಲಿಲ್ಲ; ಇಂದೇ ಮಾರಿ.',
     reasonWait: 'ಬೆಲೆ ಏರುತ್ತಿದೆ ({pct}% 3 ದಿನಗಳಲ್ಲಿ); ನೀವು ಸಂಗ್ರಹ ಮಾಡಬಹುದಾದರೆ 2-3 ದಿನ ಕಾಯಿರಿ.',
     reasonSellNoStorage: 'ಬೆಲೆ ಏರುತ್ತಿದೆ ಆದರೆ ನೀವು ಸಂಗ್ರಹ ಮಾಡಲಾಗುವುದಿಲ್ಲ; ಇಂದೇ ಮಾರಿ.',
     reasonSellWeak: 'ಬೆಲೆ ದುರ್ಬಲ; ಇಂದೇ ಮಾರಿ.', reasonNoData: 'ಬೆಲೆ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ.',
+    askDistrict: 'ಯಾವ ಜಿಲ್ಲೆ? ಹೆಸರು ಹೇಳಿ ಅಥವಾ ಒತ್ತಿ.', district: 'ಜಿಲ್ಲೆ', savedLocation: 'ಉಳಿಸಲಾದ ಸ್ಥಳ: {district}',
+    mspCheck: 'ಈ ಡೆಮೋ ಅಧಿಕೃತ MSP ಅನ್ನು ಹೊಂದಿಲ್ಲ; ಅಧಿಕೃತ MSP ಖರೀದಿ ಆಯ್ಕೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
+    mspNear: 'ಇಂದಿನ ಬೆಲೆ MSP ಗೆ ಹತ್ತಿರ ಅಥವಾ ಕಡಿಮೆ; ಅಧಿಕೃತ ಖರೀದಿ ಆಯ್ಕೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.',
+    mspAbove: 'ಇಂದಿನ ಬೆಲೆ MSP ಗಿಂತ ಹೆಚ್ಚು; ಅಧಿಕೃತ ಖರೀದಿ ನಿಯಮಗಳನ್ನೂ ಪರಿಶೀಲಿಸಬಹುದು.',
+    noVoiceSupport: 'ಈ ಬ್ರೌಸರ್ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆಯನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ; ಟೈಪ್ ಅಥವಾ ಒತ್ತಿ.',
   },
   te: {
     appName: 'కిసాన్ సాథి',
@@ -75,11 +80,16 @@ const STRINGS = {
     disclaimer: 'ఇది సమాచారం, న్యాయపరమైన సలహా కాదు. మీ సందర్భానికి కిసాన్ కాల్ సెంటర్ 1800-180-1551 లేదా స్థానిక రైతు సంపర్క కేంద్రాన్ని సంప్రదించండి.',
     voiceNotAvailable: 'voice not available on this device',
     demoMode: 'డెమో మోడ్, నమూనా డేటా', shared: 'కాపీ చేయబడింది', verifyNote: 'అధికారిక సైట్‌లో ధృవీకరించండి',
-    reasonGoTo: '{mandi} ఈరోజు ధర కోలార్ కంటే {diff} రూపాయలు ఎక్కువ; రవాణా ఖర్చుకంటే ఎక్కువ, కాబట్టి {mandi} మండికి వెళ్ళండి.',
-    reasonSellStrong: 'ఈరోజు ధర {today} కోలార్ 7-రోజుల సగటు {avg} కంటే సమానం లేదా ఎక్కువ, పెరగలేదు; ఈరోజే అమ్మండి.',
+    reasonGoTo: '{mandi} ఈరోజు ధర {base} కంటే {diff} రూపాయలు ఎక్కువ; రవాణా ఖర్చుకంటే ఎక్కువ, కాబట్టి {mandi} మండికి వెళ్ళండి.',
+    reasonSellStrong: 'ఈరోజు ధర {today} {base} 7-రోజుల సగటు {avg} కంటే సమానం లేదా ఎక్కువ, పెరగలేదు; ఈరోజే అమ్మండి.',
     reasonWait: 'ధర పెరుగుతోంది (3 రోజుల్లో {pct}%); నిల్వ చేసుకోగలిగితే 2-3 రోజులు వేచి ఉండండి.',
     reasonSellNoStorage: 'ధర పెరుగుతోంది కానీ నిల్వ చేసుకోలేరు; ఈరోజే అమ్మండి.',
     reasonSellWeak: 'ధర బలహీనంగా ఉంది; ఈరోజే అమ్మండి.', reasonNoData: 'ధర సమాచారం అందుబాటులో లేదు.',
+    askDistrict: 'ఏ జిల్లా? పేరు చెప్పండి లేదా నొక్కండి.', district: 'జిల్లా', savedLocation: 'భద్రపరిచిన స్థలం: {district}',
+    mspCheck: 'ఈ డెమోలో అధికారిక MSP లేదు; అధికారిక MSP, కొనుగోలు ఎంపిక తనిఖీ చేయండి.',
+    mspNear: 'ఈరోజు ధర MSP దగ్గర లేదా తక్కువ; అధికారిక కొనుగోలు ఎంపిక తనిఖీ చేయండి.',
+    mspAbove: 'ఈరోజు ధర MSP కంటే ఎక్కువ; అధికారిక కొనుగోలు నిబంధనలు కూడా తనిఖీ చేయండి.',
+    noVoiceSupport: 'ఈ బ్రౌజర్ వాయిస్ గుర్తింపుకు మద్దతు ఇవ్వదు; టైప్ చేయండి లేదా నొక్కండి.',
   },
   hi: {
     appName: 'किसान साथी',
@@ -103,11 +113,16 @@ const STRINGS = {
     disclaimer: 'यह जानकारी है, कानूनी सलाह नहीं। अपने मामले के लिए किसान कॉल सेंटर 1800-180-1551 या स्थानीय रैता संपर्क केंद्र से संपर्क करें।',
     voiceNotAvailable: 'voice not available on this device',
     demoMode: 'डेमो मोड, नमूना डेटा', shared: 'कॉपी हो गया', verifyNote: 'आधिकारिक साइट पर जाँचें',
-    reasonGoTo: '{mandi} की आज की कीमत कोलार से {diff} रुपये ज़्यादा है; यात्रा खर्च से ज़्यादा, इसलिए {mandi} मंडी जाएँ।',
-    reasonSellStrong: 'आज की कीमत {today} कोलार के 7-दिन औसत {avg} से बराबर या ज़्यादा है और नहीं बढ़ी; आज ही बेचें।',
+    reasonGoTo: '{mandi} की आज की कीमत {base} से {diff} रुपये ज़्यादा है; यात्रा खर्च से ज़्यादा, इसलिए {mandi} मंडी जाएँ।',
+    reasonSellStrong: 'आज की कीमत {today} {base} के 7-दिन औसत {avg} से बराबर या ज़्यादा है और नहीं बढ़ी; आज ही बेचें।',
     reasonWait: 'कीमत बढ़ रही है (3 दिनों में {pct}%); अगर भंडारण कर सकें तो 2-3 दिन रुकें।',
     reasonSellNoStorage: 'कीमत बढ़ रही है लेकिन भंडारण नहीं कर सकते; आज ही बेचें।',
     reasonSellWeak: 'कीमत कमज़ोर है; आज ही बेचें।', reasonNoData: 'कीमत जानकारी उपलब्ध नहीं।',
+    askDistrict: 'कौन सा ज़िला? नाम बोलें या दबाएँ।', district: 'ज़िला', savedLocation: 'सहेजा गया स्थान: {district}',
+    mspCheck: 'इस डेमो में आधिकारिक MSP नहीं है; आधिकारिक MSP और खरीद विकल्प जाँचें।',
+    mspNear: 'आज की कीमत MSP के पास या उससे कम है; आधिकारिक खरीद विकल्प जाँचें।',
+    mspAbove: 'आज की कीमत MSP से ऊपर है; आधिकारिक खरीद शर्तें भी जाँचें।',
+    noVoiceSupport: 'यह ब्राउज़र वॉइस पहचान का समर्थन नहीं करता; टाइप करें या दबाएँ।',
   },
   en: {
     appName: 'Kisan Saathi',
@@ -130,11 +145,49 @@ const STRINGS = {
     disclaimer: 'This is information, not legal advice. For your case contact the Kisan Call Centre 1800-180-1551 or your local Raitha Samparka Kendra.',
     voiceNotAvailable: 'voice not available on this device',
     demoMode: 'Demo mode, sample data', shared: 'Copied', verifyNote: 'verify on the official site',
-    reasonGoTo: '{mandi} pays {diff} rupees more per quintal than Kolar today; above transport cost, so go to {mandi}.',
+    reasonGoTo: '{mandi} pays {diff} rupees more per quintal than {base} today; above transport cost, so go to {mandi}.',
     reasonSellStrong: "Today's price {today} is at or above the 7-day average {avg} and not rising; sell today.",
     reasonWait: 'Prices are rising ({pct}% over 3 days); if you can store safely, wait 2-3 days.',
     reasonSellNoStorage: 'Prices are rising but you cannot store; sell today.',
     reasonSellWeak: 'Prices are weak; sell today.', reasonNoData: 'No price data available.',
+    askDistrict: 'Which district? Say its name or tap one.', district: 'District', savedLocation: 'Saved location: {district}',
+    mspCheck: 'This demo does not store the official MSP; check the official MSP and procurement option.',
+    mspNear: "Today's price is near or below the official MSP; check the official procurement option.",
+    mspAbove: "Today's price is above the official MSP; you may also check official procurement terms.",
+    noVoiceSupport: 'Voice recognition is not supported in this browser; please type or tap.',
+  },
+  mr: {
+    appName: 'किसान साथी',
+    greeting: 'नमस्कार! मी किसान साथी आहे. टोमॅटो, गहू किंवा कांद्याचा भाव, विक्री, योजना किंवा देयक समस्येबद्दल विचारा.',
+    hint: 'माइक दाबून बोला किंवा टाइप करा', listening: 'ऐकत आहे…', placeholder: 'येथे टाइप करा…',
+    send: 'पाठवा', speak: 'बोला',
+    retry: 'मला स्पष्ट ऐकू आले नाही, कृपया फोनजवळून पुन्हा बोला', retryBtn: 'पुन्हा प्रयत्न करा',
+    askCrop: 'कोणते पीक? टोमॅटो, गहू किंवा कांदा बोला किंवा दाबा.',
+    askPlace: 'कोणती मंडई? बोला किंवा दाबा.', kolar: 'कोलार', tomato: 'टोमॅटो',
+    confirm: 'तुम्ही {place} जवळ {crop} चा भाव विचारत आहात? बरोबर?',
+    quantity: 'तुम्ही {q} म्हटले.', yes: 'हो', no: 'नाही',
+    askStore: 'भाव वाढत आहेत. तुम्ही 2-3 दिवस साठवू शकता?',
+    sellToday: 'आजच विका', wait: '2-3 दिवस थांबा', goTo: '{mandi} मंडीत जा',
+    today: 'आजचा भाव', avg7: '7-दिवस सरासरी', perQuintal: '₹/क्विंटल',
+    trendRising: 'भाव वाढत आहेत', trendFalling: 'भाव घटत आहेत', trendFlat: 'भाव स्थिर आहेत',
+    top3: 'अग्रक्रमाच्या 3 मंडया', replay: 'पुन्हा ऐका', share: 'मजकूर कॉपी / शेअर',
+    source: 'स्रोत: {source}, तारीख: {date}', sampleData: 'नमूना डेटा',
+    anythingElse: 'काहीतरी विचारायचे आहे?', anythingBtn: 'नवा प्रश्न', tapTitle: 'दाबून निवडा', noData: 'भाव माहिती मिळाली नाही.',
+    outOfScope: 'सध्या मी भाव, योजना आणि देयक समस्यांमध्येच मदद करू शकतो.',
+    helpline: 'किसान कॉल सेंटर 1800-180-1551',
+    disclaimer: 'ही माहिती आहे, कायदेशीर सल्ला नाही. तुमच्या प्रकरणासाठी किसान कॉल सेंटर 1800-180-1551 किंवा स्थानिक शेतकरी संपर्क केंद्राशी संपर्क करा.',
+    voiceNotAvailable: 'voice not available on this device',
+    demoMode: 'डेमो मोड, नमूना डेटा', shared: 'कॉपी झाले', verifyNote: 'अधिकृत संकेतस्थळावर तपासा',
+    reasonGoTo: '{mandi} चा आजचा भाव {base} पेक्षा {diff} रुपये जास्त आहे; वाहतूक खर्चापेक्षा जास्त, म्हणून {mandi} मंडीत जा.',
+    reasonSellStrong: 'आजचा भाव {today}, {base} ची 7-दिवस सरासरी {avg} पेक्षा जास्त किंवा समान आहे आणि वाढत नाही; आजच विका.',
+    reasonWait: 'भाव वाढत आहेत (3 दिवसांत {pct}%); साठवण शक्य असल्यास 2-3 दिवस थांबा.',
+    reasonSellNoStorage: 'भाव वाढत आहेत पण साठवण शक्य नाही; आजच विका.',
+    reasonSellWeak: 'भाव कमजोर आहेत; आजच विका.', reasonNoData: 'भाव माहिती उपलब्ध नाही.',
+    askDistrict: 'कोणता जिल्हा? नाव सांगा किंवा दाबा.', district: 'जिल्हा', savedLocation: 'जतन केलेले ठिकाण: {district}',
+    mspCheck: 'या डेमोमध्ये अधिकृत MSP जपलेला नाही; अधिकृत MSP व खरेदी पर्याय तपासा.',
+    mspNear: 'आजचा भाव MSP जवळ किंवा कमी आहे; अधिकृत खरेदी पर्याय तपासा.',
+    mspAbove: 'आजचा भाव MSP पेक्षा जास्त आहे; अधिकृत खरेदी अटीही तपासा.',
+    noVoiceSupport: 'या ब्राउझरला वॉइस ओळख समर्थित नाही; टाइप करा किंवा दाबा.',
   },
 };
 
@@ -143,7 +196,9 @@ let lang = localStorage.getItem('ks_lang') || 'kn';
 if (!STRINGS[lang]) lang = 'kn';
 let config = null;
 let stage = 'idle';
-let pending = null;        // {crop, place, quantity, intent}
+let selectedState = localStorage.getItem('ks_state') || null;
+let selectedDistrict = localStorage.getItem('ks_district') || null;
+let pending = null;        // {crop, place, district, state, quantity, intent}
 let askedFollowup = false; // exactly one follow-up question
 let failures = 0;          // consecutive unclear attempts
 let lastSpoken = '';
@@ -161,6 +216,52 @@ const t = (key, vars) => {
 };
 const fmt = (n) => (typeof n === 'number' && isFinite(n)) ? (Math.round(n * 100) / 100).toString() : '—';
 const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+
+// ------------------------------------------------------------------ registries + browser-only location
+function statesList() { return (config && config.states) || []; }
+function cropsList() { return (config && config.crops) || []; }
+function allDistricts() {
+  const out = [];
+  for (const s of statesList()) for (const d of (s.districts || [])) out.push({ state: s.name, district: d.name });
+  return out;
+}
+function mandisForDistrict(stateName, districtName) {
+  for (const s of statesList()) {
+    if (stateName && s.name !== stateName) continue;
+    for (const d of (s.districts || [])) {
+      if (d.name === districtName) return d.mandis || [];
+    }
+  }
+  return (config && config.mandis) || [];
+}
+function saveLocation(stateName, districtName) {
+  selectedState = stateName; selectedDistrict = districtName;
+  localStorage.setItem('ks_state', stateName); localStorage.setItem('ks_district', districtName);
+}
+function chooseLocation(stateName, districtName) {
+  saveLocation(stateName, districtName);
+  stage = 'idle'; $('schemeCard').hidden = true; $('hintText').textContent = t('hint');
+  speak(t('greeting'));
+  if (pending) finishPending(); // resume the price flow if this was the one follow-up
+}
+function cropLabel(crop) {
+  const c = cropsList().find(x => x.name === crop);
+  const syn = c && c.synonyms && c.synonyms[lang];
+  return (syn && syn[0]) || crop || t('tomato');
+}
+function cropEmoji(crop) {
+  const c = cropsList().find(x => x.name === crop);
+  return (c && c.emoji) || '🌱';
+}
+function askDistrictQuestion() {
+  stage = 'location';
+  const msg = t('askDistrict'); $('hintText').textContent = msg; speak(msg);
+  const choices = allDistricts().map(d => ({
+    label: d.district + ' (' + d.state + ')', icon: '📍',
+    onClick: () => chooseLocation(d.state, d.district),
+  }));
+  renderSimpleQuestion(msg, choices.length ? choices : [{ label: t('kolar'), icon: '📍', onClick: () => chooseLocation('Karnataka', 'Kolar') }]);
+}
 
 // ------------------------------------------------------------------ api
 async function api(path, body) {
@@ -184,7 +285,7 @@ function voiceFor(l) {
 
 function showVoiceNote(show) {
   const b = $('voiceBanner'); if (!b) return;
-  b.hidden = !show; b.textContent = t('voiceNotAvailable');
+  b.hidden = !show; b.textContent = show ? (t('voiceNotAvailable') + ' — ' + t('noVoiceSupport')) : '';
 }
 
 function browserSpeak(text) {
@@ -247,7 +348,9 @@ function stopListening() { listening = false; $('micBtn').classList.remove('list
 function startBrowserListening() {
   if (!recognition) recognition = setupRecognition();
   if (!recognition) { // browser lacks SpeechRecognition: typed input + tap-to-choose always work
-    $('hintText').textContent = t('retry'); showTapChoose(); return;
+    const msg = t('noVoiceSupport');
+    $('voiceBanner').hidden = false; $('voiceBanner').textContent = msg;
+    $('hintText').textContent = msg; showTapChoose(); return;
   }
   try {
     recognition.lang = SPEECH_LANGS[lang] || 'en-IN';
@@ -319,26 +422,36 @@ function onUnclear() {
 }
 function hideRetry() { $('retryArea').hidden = true; }
 
+let tapCrop = 'tomato';
 function showTapChoose() {
   const area = $('tapArea'); area.hidden = false;
   $('tapTitle').textContent = t('tapTitle');
-  $('tapTomatoLabel').textContent = t('tomato');
+  // crop icons come from data/crops.json via /api/config
+  const cropGrid = $('tapCrops'); clear(cropGrid);
+  for (const c of cropsList()) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tap crop';
+    const icon = document.createElement('span'); icon.className = 'tap-icon'; icon.textContent = c.emoji || '🌱';
+    const label = document.createElement('span'); label.className = 'tap-label'; label.textContent = cropLabel(c.name);
+    b.appendChild(icon); b.appendChild(label);
+    b.addEventListener('click', () => { tapCrop = c.name; b.style.outline = '4px solid #1a7f37'; });
+    cropGrid.appendChild(b);
+  }
+  // mandi icons come from data/states.json for the remembered district
   const grid = $('tapMandis'); clear(grid);
-  const mandis = (config && config.mandis) || ['Kolar', 'Chintamani', 'Srinivaspur', 'Mulbagal', 'Bengaluru-Yeshwanthpur'];
-  const icons = { Kolar: '🏛️', Chintamani: '🛍️', Srinivaspur: '🌾', Mulbagal: '🌽', 'Bengaluru-Yeshwanthpur': '🏙️' };
+  const mandis = mandisForDistrict(selectedState, selectedDistrict);
   for (const m of mandis) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tap';
-    const icon = document.createElement('span'); icon.className = 'tap-icon'; icon.textContent = icons[m] || '🏪';
+    const icon = document.createElement('span'); icon.className = 'tap-icon'; icon.textContent = '🏪';
     const label = document.createElement('span'); label.className = 'tap-label'; label.textContent = m;
     b.appendChild(icon); b.appendChild(label);
-    b.addEventListener('click', () => tapChoose('tomato', m));
+    b.addEventListener('click', () => tapChoose(tapCrop, m));
     grid.appendChild(b);
   }
 }
 
 function tapChoose(crop, place) {
   failures = 0; hideRetry(); $('tapArea').hidden = true; $('schemeCard').hidden = true;
-  pending = { crop, place, quantity: null, intent: 'price' };
+  pending = { crop, place, state: selectedState, district: selectedDistrict, quantity: null, intent: 'price' };
   goToConfirm();
 }
 
@@ -374,15 +487,24 @@ async function handleUserText(rawText, confidence) {
   try { parsed = await api('/api/parse', { text, confidence, lang_hint: lang }); }
   catch (e) { onUnclear(); return; }
 
-  // always reply in the language actually used (dominant script / romanised kn)
+  // always reply in the language actually used (dominant script / romanised kn / mr)
   if (parsed.lang && STRINGS[parsed.lang] && parsed.lang !== lang) { lang = parsed.lang; applyLang(); }
+
+  // location question asked once on open: answer by voice or tap (tap handled in askDistrictQuestion)
+  if (stage === 'location') {
+    if (parsed.district) { chooseLocation(parsed.state, parsed.district); return; }
+    onUnclear(); return;
+  }
 
   // answering our one follow-up question
   if (stage === 'followup_crop' || stage === 'followup_place') {
     const wasPlaceStage = stage === 'followup_place';
     stage = 'idle';
     $('schemeCard').hidden = true;
-    if (wasPlaceStage && isYes(text) && !parsed.place) parsed.place = 'Kolar'; // default Kolar if farmer agrees
+    if (wasPlaceStage && isYes(text) && !parsed.place) {
+      const defaultMandis = mandisForDistrict(selectedState, selectedDistrict);
+      parsed.place = defaultMandis[0] || 'Kolar'; // default to the remembered district's mandi
+    }
     mergePending(parsed);
     await finishPending();
     return;
@@ -408,7 +530,9 @@ async function handleUserText(rawText, confidence) {
   // price / sell_or_wait flow: start a fresh question (follow-up branch returned earlier)
   if (parsed.intent === 'price' || parsed.intent === 'sell_or_wait' || parsed.crop || parsed.place) {
     failures = 0; hideRetry();
-    pending = { crop: null, place: null, quantity: null, intent: parsed.intent };
+    pending = { crop: null, place: null, district: parsed.district || selectedDistrict,
+                state: parsed.state || selectedState, quantity: null, intent: parsed.intent };
+    if (parsed.district) saveLocation(parsed.state, parsed.district);
     askedFollowup = false;
     mergePending(parsed);
     await finishPending(); return;
@@ -418,24 +542,32 @@ async function handleUserText(rawText, confidence) {
 }
 
 function mergePending(parsed) {
-  if (!pending) pending = { crop: null, place: null, quantity: null, intent: parsed.intent };
+  if (!pending) pending = { crop: null, place: null, district: null, state: null, quantity: null, intent: parsed.intent };
   if (parsed.crop && !pending.crop) pending.crop = parsed.crop;
   if (parsed.place && !pending.place) pending.place = parsed.place;
+  if (parsed.district && !pending.district) pending.district = parsed.district;
+  if (parsed.state && !pending.state) pending.state = parsed.state;
   if (parsed.quantity && !pending.quantity) pending.quantity = parsed.quantity;
   if (parsed.intent && parsed.intent !== 'unknown') pending.intent = parsed.intent;
 }
-function clearResults() { $('resultCard').hidden = true; $('confirmArea').hidden = true; $('storeArea').hidden = true; $('anythingArea').hidden = true; }
+function clearResults() { $('resultCard').hidden = true; $('confirmArea').hidden = true; $('storeArea').hidden = true; $('anythingArea').hidden = true; if ($('mspNote')) $('mspNote').hidden = true; }
 
 // ------------------------------------------------------------------ exactly ONE follow-up question
 async function finishPending() {
   const p = pending;
-  if (!p.crop) {                       // crop is tomato-only; missing crop -> one follow-up
-    if (!askedFollowup) { askedFollowup = true; await askFollowupCrop(); return; }
-    p.crop = 'tomato';
+  p.district = p.district || selectedDistrict;
+  p.state = p.state || selectedState;
+  if (!p.district) {                   // location not remembered yet -> ask once
+    if (!askedFollowup) { askedFollowup = true; await askDistrictQuestion(); return; }
   }
-  if (!p.place) {                      // missing place -> one follow-up; default Kolar if farmer agrees
+  if (!p.crop) {                       // crop not spoken -> one crop follow-up
+    if (!askedFollowup) { askedFollowup = true; await askFollowupCrop(); return; }
+    p.crop = (cropsList()[0] && cropsList()[0].name) || 'tomato';
+  }
+  if (!p.place) {                      // missing mandi -> one follow-up, default to district mandi
     if (!askedFollowup) { askedFollowup = true; await askFollowupPlace(); return; }
-    p.place = 'Kolar';
+    const mandis = mandisForDistrict(p.state, p.district);
+    p.place = mandis[0] || 'Kolar';
   }
   await goToConfirm();
 }
@@ -443,12 +575,22 @@ async function finishPending() {
 async function askFollowupCrop() {
   stage = 'followup_crop'; clearResults(); $('schemeCard').hidden = true;
   const msg = t('askCrop'); $('hintText').textContent = msg; speak(msg);
-  renderSimpleQuestion(msg, [{ label: t('tomato'), icon: '🍅', onClick: () => { if (pending) pending.crop = 'tomato'; stage = 'idle'; finishPending(); } }]);
+  const choices = cropsList().map(c => ({
+    label: cropLabel(c.name), icon: c.emoji || '🌱',
+    onClick: () => { if (pending) pending.crop = c.name; stage = 'idle'; finishPending(); },
+  }));
+  renderSimpleQuestion(msg, choices.length ? choices
+    : [{ label: t('tomato'), icon: '🍅', onClick: () => { if (pending) pending.crop = 'tomato'; stage = 'idle'; finishPending(); } }]);
 }
 async function askFollowupPlace() {
   stage = 'followup_place'; clearResults(); $('schemeCard').hidden = true;
   const msg = t('askPlace'); $('hintText').textContent = msg; speak(msg);
-  renderSimpleQuestion(msg, [{ label: t('kolar'), icon: '🏛️', onClick: () => { if (pending) pending.place = 'Kolar'; stage = 'idle'; finishPending(); } }]);
+  const choices = mandisForDistrict(pending.state, pending.district).map(m => ({
+    label: m, icon: '🏪',
+    onClick: () => { if (pending) pending.place = m; stage = 'idle'; finishPending(); },
+  }));
+  renderSimpleQuestion(msg, choices.length ? choices
+    : [{ label: t('kolar'), icon: '🏛️', onClick: () => { if (pending) pending.place = 'Kolar'; stage = 'idle'; finishPending(); } }]);
 }
 function renderSimpleQuestion(msg, choices) {
   const card = $('schemeCard'); card.hidden = false; clear(card);
@@ -465,7 +607,7 @@ function renderSimpleQuestion(msg, choices) {
 async function goToConfirm() {
   const p = pending; clearResults(); $('schemeCard').hidden = true;
   stage = 'confirm';
-  let msg = t('confirm', { crop: cropLabel(p.crop), place: p.place || 'Kolar' });
+  let msg = t('confirm', { crop: cropLabel(p.crop), place: confirmPlace(p) });
   if (p.quantity) msg += ' ' + t('quantity', { q: quantityLabel(p.quantity) }); // repeat back any quantity
   $('confirmArea').hidden = false; $('confirmText').textContent = msg;
   $('confirmYes').textContent = t('yes'); $('confirmNo').textContent = t('no');
@@ -477,7 +619,7 @@ async function handleConfirmation(text) {
     resetConversation(); return;
   }
   if (isYes(text)) { await runRecommendation(null); return; }
-  const msg = t('confirm', { crop: cropLabel(pending.crop), place: pending.place || 'Kolar' });
+  const msg = t('confirm', { crop: cropLabel(pending.crop), place: confirmPlace(pending) });
   $('confirmText').textContent = msg; speak(msg); // unclear confirmation -> ask again
 }
 
@@ -491,10 +633,15 @@ async function handleCanStore(text) {
 // ------------------------------------------------------------------ recommendation
 async function runRecommendation(canStore) {
   $('confirmArea').hidden = true; $('storeArea').hidden = true;
-  const p = pending || { crop: 'tomato', place: 'Kolar' };
+  const p = pending || { crop: 'tomato', place: 'Kolar', state: selectedState, district: selectedDistrict };
   let rec;
-  try { rec = await api('/api/recommend', { crop: p.crop || 'tomato', place: p.place || 'Kolar', can_store: canStore }); }
-  catch (e) { onUnclear(); return; }
+  try {
+    rec = await api('/api/recommend', {
+      crop: p.crop || 'tomato', place: p.place || 'Kolar',
+      state: p.state || selectedState, district: p.district || selectedDistrict,
+      can_store: canStore,
+    });
+  } catch (e) { onUnclear(); return; }
 
   if (!rec.ok) { const msg = t('noData'); $('hintText').textContent = msg; speak(msg); showAnythingElse(); return; }
 
@@ -508,19 +655,30 @@ async function runRecommendation(canStore) {
   renderResult(rec); stage = 'result';
 }
 
-function cropLabel(crop) { return crop === 'tomato' ? t('tomato') : (crop || t('tomato')); }
 function quantityLabel(q) { return fmt(q.value) + ' ' + q.unit; }
+function confirmPlace(p) {
+  const place = p.place || 'Kolar';
+  return (p.district && p.district !== place) ? place + ', ' + p.district : place;
+}
 
 // localized one-sentence reason
 function spokenReasonText(rec) {
   switch (rec.reason_key) {
-    case 'go_to': return t('reasonGoTo', { mandi: rec.mandi, diff: fmt((rec.today || 0) - (rec.baseline_today || 0)) });
+    case 'go_to': return t('reasonGoTo', { mandi: rec.mandi, base: rec.baseline_mandi, diff: fmt((rec.today || 0) - (rec.baseline_today || 0)) });
     case 'wait_rising': return t('reasonWait', { pct: fmt(rec.pct_3day) });
-    case 'sell_today_strong': return t('reasonSellStrong', { today: fmt(rec.today), avg: fmt(rec.avg_7d) });
+    case 'sell_today_strong': return t('reasonSellStrong', { today: fmt(rec.today), avg: fmt(rec.avg_7d), base: rec.baseline_mandi });
     case 'sell_today_rising_no_storage': return t('reasonSellNoStorage');
     case 'sell_today_weak': return t('reasonSellWeak');
     case 'no_data': return t('reasonNoData');
     default: return rec.reason || '';
+  }
+}
+function mspText(rec) {
+  switch (rec.msp_reason_key) {
+    case 'msp_check_official': return t('mspCheck');
+    case 'msp_near_or_below': return t('mspNear');
+    case 'msp_above': return t('mspAbove');
+    default: return '';
   }
 }
 function actionInfo(rec) {
@@ -540,6 +698,10 @@ function renderResult(rec) {
 
   const reason = spokenReasonText(rec);          // one sentence
   $('resultReason').textContent = reason;
+
+  const msp = mspText(rec);                      // MSP crops only: no invented MSP amount
+  const mspEl = $('mspNote');
+  if (mspEl) { mspEl.hidden = !msp; mspEl.textContent = msp; }
 
   const priceRow = $('priceRow'); clear(priceRow);
   priceRow.appendChild(pill(t('today'), fmt(rec.today) + ' ' + t('perQuintal')));
@@ -563,7 +725,7 @@ function renderResult(rec) {
   $('sourceLine').textContent = sourceText;                       // Source + date
   $('replayBtn').textContent = t('replay'); $('shareBtn').textContent = t('share');
 
-  const spoken = info.label + '. ' + reason + ' ' + t('today') + ' ' + fmt(rec.today) + ' ' + t('perQuintal') + '. ' + sourceText;  // <20s
+  const spoken = info.label + '. ' + reason + (msp ? ' ' + msp : '') + ' ' + t('today') + ' ' + fmt(rec.today) + ' ' + t('perQuintal') + '. ' + sourceText;  // <20s
   lastResultSpoken = spoken;
   lastSummary = buildSummary(rec, info);
   speak(spoken);
@@ -605,7 +767,7 @@ function buildSummary(rec, info) {
     info.label + ' — ' + (rec.mandi || rec.place),
     t('today') + ': ' + fmt(rec.today) + ' ' + t('perQuintal'),
     t('avg7') + ': ' + fmt(rec.avg_7d) + ' ' + t('perQuintal'),
-    trendLabel(rec.trend), spokenReasonText(rec),
+    trendLabel(rec.trend), spokenReasonText(rec), mspText(rec),
     t('top3') + ': ' + (rec.top3 || []).map(m => m.mandi + ' ' + fmt(m.today)).join(', '),
     t('source', { source: rec.source_name || rec.source || '', date: rec.data_date || '—' }),
   ].join('\n');
@@ -708,9 +870,9 @@ async function init() {
   $('replayBtn').addEventListener('click', () => { try { window.speechSynthesis.cancel(); } catch (e) {} speak(lastResultSpoken); });
   $('shareBtn').addEventListener('click', shareSummary);
   $('anythingBtn').addEventListener('click', () => { const g = t('greeting'); resetConversation(); speak(g); });
-  // greeting on open + pulsing mic
+  // greeting on open + pulsing mic; ask district ONCE if none saved in localStorage
   $('micBtn').classList.add('pulse'); $('hintText').textContent = t('hint');
-  speak(t('greeting'));
+  if (!selectedDistrict) askDistrictQuestion(); else speak(t('greeting'));
   await refreshStatus();
 }
 
