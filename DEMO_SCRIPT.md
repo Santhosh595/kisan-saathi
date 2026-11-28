@@ -37,8 +37,12 @@ key-not-set notice, disclaimer, and the one-time district prompt.
   tap-to-choose with crop icons (🍅 tomato / 🌾 wheat / 🧅 onion) and mandis from
   the selected district's registry. Typing always works.
 - Missing voice pack or unsupported browser recognition → clear on-screen note +
-  type/tap fallback. A district with **no sample slice** → honest "no price data"
-  message, never invented numbers. All prices labelled **SAMPLE DATA**.
+  type/tap fallback. Specific errors are shown (mic blocked / no sound / network)
+  in the selected language **and English**; a live meter shows mic input.
+  Open **/?debug=1** to show the browser, permission state, last error and the
+  **Test mic** results for en/hi/kn/mr/te (real tests, never simulated).
+  A district with **no sample slice** → honest "no price data" message, never
+  invented numbers. All prices labelled **SAMPLE DATA**.
 
 ## 2:30–3:00 — Dependencies & launch plan (30s)
 - Python 3.11 FastAPI + uvicorn, vanilla JS, JSON registries, one Docker image.
