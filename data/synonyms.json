@@ -1,0 +1,882 @@
+{
+  "_note": "Keyword + synonym tables per language for rule-based parsing. Code-mixed sentences are matched across ALL languages at once; reply language is chosen by dominant script. Matching is case-insensitive substring first, then difflib fuzzy match.",
+  "crop": {
+    "tomato": {
+      "en": [
+        "tomato",
+        "tomatoes",
+        "tomoto",
+        "tomatoe",
+        "tamatar",
+        "tamata",
+        "tamato",
+        "tomate"
+      ],
+      "kn": [
+        "ಟೊಮೆಟೊ",
+        "ಟೊಮ್ಯಾಟೊ",
+        "ಟೊಮಟೊ",
+        "ಟಮಾಟೊ",
+        "ಟಮಾಟ",
+        "ಟೊಮಾಟೊ",
+        "ಟೊಮಾಟ",
+        "ಟೊಮಟಿ",
+        "ಟಮಟಿ",
+        "ಟೊಮಟ"
+      ],
+      "te": [
+        "టమాటా",
+        "టమాట",
+        "టమటా",
+        "తమటా",
+        "టమాటో",
+        "టమాటం"
+      ],
+      "hi": [
+        "टमाटर",
+        "टमाटरा",
+        "टमटर",
+        "टमाट"
+      ],
+      "roman": [
+        "tomato",
+        "tomate",
+        "tometo",
+        "tomoto",
+        "tamatar",
+        "tamata",
+        "tomata",
+        "tamato"
+      ]
+    }
+  },
+  "mandi": {
+    "Kolar": {
+      "en": [
+        "kolar",
+        "kollar",
+        "kolaru",
+        "kolaar"
+      ],
+      "kn": [
+        "ಕೋಲಾರ",
+        "ಕೊಲಾರ",
+        "ಕೋಲರ್",
+        "ಕೋಲಾರು"
+      ],
+      "te": [
+        "కోలార్",
+        "కోలార",
+        "కోలారు"
+      ],
+      "hi": [
+        "कोलार",
+        "कोलारू"
+      ],
+      "roman": [
+        "kolar",
+        "kollar",
+        "kolaru",
+        "kolaar",
+        "kolare"
+      ]
+    },
+    "Chintamani": {
+      "en": [
+        "chintamani",
+        "chintamni",
+        "chinthamani",
+        "chinta mani"
+      ],
+      "kn": [
+        "ಚಿಂತಾಮಣಿ",
+        "ಚಿನ್ತಾಮಣಿ",
+        "ಚಿಂತಾಮನಿ",
+        "ಚಿಂತಾಮಣಿಗೂಡ",
+        "ಚಿಂತಾಮಣಿಯ"
+      ],
+      "te": [
+        "చింతమణి",
+        "చింతామణి",
+        "చింతమణి"
+      ],
+      "hi": [
+        "चिंतामणि",
+        "चिंतामनी"
+      ],
+      "roman": [
+        "chintamani",
+        "chintamni",
+        "chinthamani",
+        "chintamani",
+        "chintamanig",
+        "chintamini"
+      ]
+    },
+    "Srinivaspur": {
+      "en": [
+        "srinivaspur",
+        "shrinivaspur",
+        "sri nivaspur",
+        "srinivasapura",
+        "srinivaspur"
+      ],
+      "kn": [
+        "ಶ್ರೀನಿವಾಸಪುರ",
+        "ಸ್ರೀನಿವಾಸಪುರ",
+        "ಶ್ರೀನಿವಾಸಪುರ"
+      ],
+      "te": [
+        "శ్రీనివాసపుర",
+        "శ్రీనివాసపురం"
+      ],
+      "hi": [
+        "श्रीनिवासपुर"
+      ],
+      "roman": [
+        "srinivaspur",
+        "shrinivaspur",
+        "sri nivaspur",
+        "srinivasapura",
+        "sreenivaspur",
+        "shri nivaspur"
+      ]
+    },
+    "Mulbagal": {
+      "en": [
+        "mulbagal",
+        "mulbagilu",
+        "mulbaglu"
+      ],
+      "kn": [
+        "ಮುಲಬಾಗಿಲು",
+        "ಮುಲ್ಬಾಗಲ್",
+        "ಮುಲಬಾಗಲ್",
+        "ಮುಲಬಗಲು"
+      ],
+      "te": [
+        "ముల్బగల్",
+        "ములబగల్"
+      ],
+      "hi": [
+        "मुलबगल",
+        "मुल्बगल"
+      ],
+      "roman": [
+        "mulbagal",
+        "mulbagilu",
+        "mulbaglu",
+        "mulbagil"
+      ]
+    },
+    "Bengaluru-Yeshwanthpur": {
+      "en": [
+        "bengaluru",
+        "bangalore",
+        "bangaluru",
+        "bengalooru",
+        "yeshwanthpur",
+        "yeshwantapur",
+        "yeshvanthpur",
+        "yeshvantapur",
+        "yashwantpur",
+        "yesvanthpur",
+        "yesvantapur",
+        "yeswanthpur"
+      ],
+      "kn": [
+        "ಯಶವಂತಪುರ",
+        "ಯಶ್ವಂತಪುರ",
+        "ಬೆಂಗಳೂರು",
+        "ಬೆಂಗಳೂರ",
+        "ಬೆಂಗಳೂರು ಯಶವಂತಪುರ",
+        "ಯಶವಂತಪುರ ಮಂಡಿ"
+      ],
+      "te": [
+        "యశవంతపురం",
+        "యశవంతపుర",
+        "బెంగళూరు",
+        "బెంగలూరు"
+      ],
+      "hi": [
+        "यशवंतपुर",
+        "बेंगलूरु",
+        "बेंगलोर",
+        "बेंगलुरु"
+      ],
+      "roman": [
+        "bengaluru",
+        "bangalore",
+        "bangaluru",
+        "bengalooru",
+        "bengalur",
+        "yeshwanthpur",
+        "yeshwantapur",
+        "yeshvanthpur",
+        "yeshvantapur",
+        "yashwantpur",
+        "yesvanthpur",
+        "yesvantapur",
+        "yeswanthpur",
+        "yeswanth pur"
+      ]
+    }
+  },
+  "intent_keywords": {
+    "price": {
+      "en": [
+        "price",
+        "rate",
+        "cost",
+        "how much",
+        "value",
+        "mandi rate",
+        "market rate",
+        "dhaar",
+        "bhav",
+        "kimat",
+        "kimathi"
+      ],
+      "kn": [
+        "ಬೆಲೆ",
+        "ಬೆಲೆಯಾ",
+        "ಬೆಲೆಯೇನು",
+        "ಬೆಲೆಯೆಷ್ಟು",
+        "ಎಷ್ಟು",
+        "ಎಂಚು",
+        "ದರ",
+        "ಮಾರುಕಟ್ಟೆ ದರ",
+        "ಕಿಮ್ಮತಿ",
+        "ರೇಟ್"
+      ],
+      "te": [
+        "ధర",
+        "రేటు",
+        "ఎంత",
+        "కింత",
+        "కిమతి",
+        "మార్కెట్ రేటు",
+        "ధర ఎంత"
+      ],
+      "hi": [
+        "भाव",
+        "रेट",
+        "कीमत",
+        "कितना",
+        "दाम",
+        "मंडी भाव",
+        "कीमत क्या"
+      ],
+      "roman": [
+        "bele",
+        "beli",
+        "eshtu",
+        "enchu",
+        "enu",
+        "enta",
+        "rate",
+        "dara",
+        "bhav",
+        "dhaar"
+      ]
+    },
+    "sell_or_wait": {
+      "en": [
+        "sell",
+        "selling",
+        "wait",
+        "hold",
+        "store",
+        "storage",
+        "tomorrow",
+        "today",
+        "sell today",
+        "sell tomorrow",
+        "kade",
+        "madkoli",
+        "khareedu"
+      ],
+      "kn": [
+        "ಮಾರಬೇಕಾ",
+        "ಮಾರಲಿ",
+        "ಮಾರಿ",
+        "ಮಾರಾಟ",
+        "ಕಾಯಬೇಕಾ",
+        "ಕಾಯಲಿ",
+        "ಕಾದಿರಬೇಕಾ",
+        "ಕಾಯಿರಿ",
+        "ಕಾಯಬೇಕೇ",
+        "ನಾಳೆ",
+        "ಇಂದು",
+        "ಇಂದೇ",
+        "ಸಂಗ್ರಹ"
+      ],
+      "te": [
+        "అమ్మాలా",
+        "అమ్మాలి",
+        "అమ్ము",
+        "వేచి",
+        "వేయాలా",
+        "నిల్వ",
+        "నాళె",
+        "రేపు",
+        "ఈరోజు",
+        "నేడు",
+        "అమ్మకం"
+      ],
+      "hi": [
+        "बेचें",
+        "बेचना",
+        "बेचूं",
+        "रुकें",
+        "रुकना",
+        "रोकें",
+        "कल",
+        "आज",
+        "रखें",
+        "भंडारण",
+        "बिक्री"
+      ],
+      "roman": [
+        "madkoli",
+        "madkolali",
+        "madkondu",
+        "marebeku",
+        "marebeka",
+        "kade",
+        "kaddi",
+        "madkola",
+        "koodi",
+        "kaayabeku",
+        "kaayabeka",
+        "kaadirabeku",
+        "kayali",
+        "naale",
+        "nale",
+        "naala",
+        "kal",
+        "indu",
+        "naalee",
+        "store",
+        "storage",
+        "wait",
+        "hold"
+      ]
+    },
+    "scheme": {
+      "en": [
+        "scheme",
+        "subsidy",
+        "insurance",
+        "pm-kisan",
+        "pm kisan",
+        "pmkisan",
+        "pmfby",
+        "pm-fby",
+        "e-nam",
+        "enam",
+        "msp",
+        "government scheme",
+        "benefit",
+        "kisan call",
+        "raitha samparka",
+        "crop insurance",
+        "price support"
+      ],
+      "kn": [
+        "ಯೋಜನೆ",
+        "ಯೋಜನೆಗಳು",
+        "ಸರ್ಕಾರಿ ಯೋಜನೆ",
+        "ವಿಮೆ",
+        "ವಿಮಾ",
+        "ಬೀಮಾ",
+        "ಸಬ್ಸಿಡಿ",
+        "ಸಹಾಯ",
+        "ನೆರವು",
+        "ಪಿಎಂ ಕಿಸಾನ್",
+        "ಪಿಎಂಎಫ್‌ಬೈ",
+        "ಇ-ನಾಮ್",
+        "ಎನಾಮ್",
+        "ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ",
+        "ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್",
+        "ಕಿಸಾನ್",
+        "ಪಿಎಂ-ಕಿಸಾನ್"
+      ],
+      "te": [
+        "పథకం",
+        "ఇన్షూరెన్స్",
+        "బీమా",
+        "పంట బీమా",
+        "పిఎం కిసాన్",
+        "సబ్సిడీ",
+        "ప్రభుత్వం",
+        "ప్రభుత్వ పథకం",
+        "సహాయం",
+        "రైతు సంపర్క కేంద్రం",
+        "కిసాన్",
+        "పిఎం-కిసాన్"
+      ],
+      "hi": [
+        "योजना",
+        "बीमा",
+        "पीएम किसान",
+        "पीएमकिसान",
+        "पीएमएफबीवाई",
+        "ई-नाम",
+        "सब्सिडी",
+        "सरकारी योजना",
+        "फसल बीमा",
+        "राशन",
+        "रैता संपर्क केंद्र",
+        "रैथा संपर्क केंद्र",
+        "किसान"
+      ],
+      "roman": [
+        "scheme",
+        "yojane",
+        "yojana",
+        "subsidy",
+        "insurance",
+        "pm-kisan",
+        "pm kisan",
+        "pmkisan",
+        "pmfby",
+        "pm-fby",
+        "enam",
+        "e-nam",
+        "msp",
+        "bima",
+        "vime",
+        "sahaya",
+        "sarkari"
+      ]
+    },
+    "payment_problem": {
+      "en": [
+        "payment",
+        "not paid",
+        "didn't pay",
+        "did not pay",
+        "no payment",
+        "cheat",
+        "cheated",
+        "weight",
+        "weighing",
+        "tulai",
+        "khata",
+        "account",
+        "bank",
+        "trader",
+        "money not received",
+        "delay",
+        "delayed",
+        "balance",
+        "deduction"
+      ],
+      "kn": [
+        "ಹಣ",
+        "ಪೈಸೆ",
+        "ಪಾವತಿ",
+        "ಪಾವತಿಸಲಿಲ್ಲ",
+        "ಪಾವತಿಸಲ್ಲ",
+        "ಬಾಕಿ",
+        "ಬಾಲ್ಯ",
+        "ತೂಕ",
+        "ತೂಕಿ",
+        "ಮೋಸ",
+        "ವಂಚನೆ",
+        "ಖಾತೆ",
+        "ಬ್ಯಾಂಕ್",
+        "ವ್ಯಾಪಾರಿ",
+        "ರೈತ್",
+        "ವಿಳಂಬ",
+        "ಕಡಿತ",
+        "ದೋಷ"
+      ],
+      "te": [
+        "చెల్లింపు",
+        "డబ్బు",
+        "పెయిమెంట్",
+        "ఇవ్వలేదు",
+        "ఇచ్చలేదు",
+        "వెయిట్",
+        "తూకం",
+        "తప్పు",
+        "మోసం",
+        "అకౌంట్",
+        "బ్యాంక్",
+        "వ్యాపారి",
+        "రైతు",
+        "ఆలస్యం",
+        "తగ్గింపు"
+      ],
+      "hi": [
+        "भुगतान",
+        "पेमेंट",
+        "नहीं मिले",
+        "नहीं मिला",
+        "पैसे",
+        "वजन",
+        "तौल",
+        "धोखा",
+        "धोखाधड़ी",
+        "खाता",
+        "बैंक",
+        "व्यापारी",
+        "देरी",
+        "कटौती",
+        "बकाया"
+      ],
+      "roman": [
+        "payment",
+        "paid",
+        "cheat",
+        "cheated",
+        "weight",
+        "tulai",
+        "khata",
+        "khate",
+        "account",
+        "bank",
+        "vyapari",
+        "mosa",
+        "vanchana",
+        "bali",
+        "baaki",
+        "delay",
+        "not paid",
+        "money"
+      ]
+    },
+    "out_of_scope": {
+      "en": [
+        "weather",
+        "cricket",
+        "movie",
+        "song",
+        "joke",
+        "recipe",
+        "news",
+        "football",
+        "politics",
+        "horoscope",
+        "astrology",
+        "game",
+        "dating",
+        "share market",
+        "stock"
+      ],
+      "kn": [
+        "ಹವಾಮಾನ",
+        "ಕ್ರಿಕೆಟ್",
+        "ಚಲನಚಿತ್ರ",
+        "ಹಾಡು",
+        "ಹಾಸ್ಯ",
+        "ಸುದ್ದಿ",
+        "ಆಟ",
+        "ಜಾತಕ",
+        "ಚಿತ್ರ"
+      ],
+      "te": [
+        "వాతావరణం",
+        "క్రికెట్",
+        "సినిమా",
+        "పాట",
+        "జోక్",
+        "వార్తలు",
+        "ఆట",
+        "జాతకం"
+      ],
+      "hi": [
+        "मौसम",
+        "क्रिकेट",
+        "फिल्म",
+        "गाना",
+        "चुटकुला",
+        "समाचार",
+        "खेल",
+        "ज्योतिष"
+      ],
+      "roman": [
+        "weather",
+        "mausam",
+        "male",
+        "malega",
+        "cricket",
+        "movie",
+        "song",
+        "joke",
+        "havaamana",
+        "haavamana"
+      ]
+    }
+  },
+  "confirmation_yes": {
+    "en": [
+      "yes",
+      "yeah",
+      "yep",
+      "correct",
+      "right",
+      "ok",
+      "okay",
+      "sure",
+      "sari",
+      "houdu",
+      "houndu",
+      "hoo",
+      "haudu",
+      "hou"
+    ],
+    "kn": [
+      "ಹೌದು",
+      "ಹೌ",
+      "ಸರಿ",
+      "ಸರಿಯೇ",
+      "ಹೌದಾ",
+      "ಹಾಂ",
+      "ಹೂಂ",
+      "ಒಪ್ಪಿಸು",
+      "ಸರಿದಾರೆ"
+    ],
+    "te": [
+      "అవును",
+      "అవునండి",
+      "సరే",
+      "సరియైనది",
+      "ఆం",
+      "ఓకే"
+    ],
+    "hi": [
+      "हाँ",
+      "हां",
+      "हाँजी",
+      "जी",
+      "सही",
+      "ठीक",
+      "ठीक है",
+      "बिल्कुल",
+      "ओके"
+    ],
+    "roman": [
+      "houdu",
+      "houndu",
+      "hoo",
+      "haudu",
+      "hou",
+      "sari",
+      "sarri",
+      "yes",
+      "ok",
+      "okay",
+      "correct",
+      "avunu",
+      "sare",
+      "haan",
+      "han",
+      "ji",
+      "theek"
+    ]
+  },
+  "confirmation_no": {
+    "en": [
+      "no",
+      "nope",
+      "wrong",
+      "not correct",
+      "not right",
+      "nah"
+    ],
+    "kn": [
+      "ಇಲ್ಲ",
+      "ಇಲ್ಲಾ",
+      "ಅಲ್ಲ",
+      "ಅಲ್ಲಾ",
+      "ಬೇಡ",
+      "ತಪ್ಪು",
+      "ಸರಿಯಿಲ್ಲ",
+      "ನಾ"
+    ],
+    "te": [
+      "కాదు",
+      "లేదు",
+      "కాదు",
+      "తప్పు",
+      "నా",
+      "వద్దు"
+    ],
+    "hi": [
+      "नहीं",
+      "ना",
+      "नहीं जी",
+      "गलत",
+      "बिल्कुल नहीं",
+      "नो"
+    ],
+    "roman": [
+      "illa",
+      "ille",
+      "illaa",
+      "alla",
+      "beda",
+      "no",
+      "nah",
+      "wrong",
+      "tappe",
+      "kadu",
+      "ledu",
+      "nahi",
+      "nahin",
+      "galat"
+    ]
+  },
+  "units": {
+    "kg": [
+      "kg",
+      "kilo",
+      "kilogram",
+      "kilograms",
+      "ಕಿಲೋ",
+      "ಕಿಲೊ",
+      "ಕಿಲೋಗ್ರಾಂ",
+      "కిలో",
+      "కిలోలు",
+      "కిలోగ్రాములు",
+      "किलो",
+      "किलोग्राम",
+      "kilogram"
+    ],
+    "quintal": [
+      "quintal",
+      "quintals",
+      "qtl",
+      "q",
+      "ಕ್ವಿಂಟಲ್",
+      "ಕ್ವಿಂಟಲ",
+      "క్వింటాల్",
+      "క్వింటాల్స్",
+      "క్వింటాల్",
+      "क्विंटल",
+      "क्विण्टल"
+    ],
+    "tonne": [
+      "tonne",
+      "ton",
+      "tons",
+      "tonnes",
+      "ಟನ್ನು",
+      "ಟನ್",
+      "ಟನ್ನು",
+      "టన్ను",
+      "టన్",
+      "టన్నులు",
+      "टन",
+      "टन्नू"
+    ]
+  },
+  "romanized_kannada": [
+    "namaskara",
+    "namaskar",
+    "naale",
+    "nale",
+    "naala",
+    "naalee",
+    "kal",
+    "kali",
+    "indu",
+    "ivattu",
+    "ella",
+    "ellavu",
+    "eshtu",
+    "enchu",
+    "enu",
+    "enta",
+    "entha",
+    "yenu",
+    "yaav",
+    "yava",
+    "yaaru",
+    "yaara",
+    "illa",
+    "ille",
+    "illaa",
+    "alla",
+    "allaa",
+    "beda",
+    "houdu",
+    "houndu",
+    "hoo",
+    "haudu",
+    "hou",
+    "sari",
+    "sarri",
+    "sariye",
+    "bele",
+    "beli",
+    "kaddi",
+    "madkoli",
+    "madkolali",
+    "madkondu",
+    "marebeku",
+    "marebeka",
+    "koodi",
+    "kaayabeku",
+    "kaayabeka",
+    "kaadirabeku",
+    "kayali",
+    "kade",
+    "alli",
+    "allige",
+    "alige",
+    "halli",
+    "hatra",
+    "dodda",
+    "sanna",
+    "belu",
+    "betta",
+    "ooru",
+    "bima",
+    "vime",
+    "sahaya",
+    "sarkari",
+    "kisan",
+    "raitha",
+    "raita",
+    "samparka",
+    "kendra",
+    "yojane",
+    "yojana",
+    "paise",
+    "paisa",
+    "pavati",
+    "mosa",
+    "vanchana",
+    "tulai",
+    "tulu",
+    "tukku",
+    "khata",
+    "khate",
+    "vyapari",
+    "bali",
+    "baaki",
+    "haNa",
+    "hana",
+    "kattu",
+    "bag",
+    "dibba",
+    "gaadi",
+    "vahana",
+    "samsa",
+    "saamaana",
+    "saangu",
+    "sangraha",
+    "tannu",
+    "nadu",
+    "nagara",
+    "akki",
+    "naadu",
+    "mausam",
+    "malega",
+    "male"
+  ]
+}
