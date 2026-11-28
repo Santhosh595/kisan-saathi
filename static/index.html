@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="Kisan Saathi - voice-first tomato selling assistant for small farmers in Kolar, Karnataka">
+  <title>Kisan Saathi - ಕಿಸಾನ್ ಸಾಥಿ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%85%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🍅</span>
+      <span class="brand-name">Kisan Saathi</span>
+    </div>
+    <!-- language chips: kn / te / hi / en -->
+    <nav class="lang-chips" id="langChips" aria-label="Language">
+      <button type="button" class="chip" data-lang="kn">ಕನ್ನಡ</button>
+      <button type="button" class="chip" data-lang="te">తెలుగు</button>
+      <button type="button" class="chip" data-lang="hi">हिन्दी</button>
+      <button type="button" class="chip" data-lang="en">English</button>
+    </nav>
+  </header>
+
+  <!-- status banner: Demo mode, sample data  |  Live: Sarvam voice / Agmarknet data (date) -->
+  <div class="banner" id="statusBanner" role="status">Demo mode, sample data</div>
+  <div class="banner warn" id="keyBanner" hidden>API key not set, running in demo mode</div>
+  <div class="banner warn" id="voiceBanner" hidden>voice not available on this device</div>
+
+  <main class="main">
+    <!-- one large mic button -->
+    <section class="mic-area">
+      <button type="button" class="mic" id="micBtn" aria-label="Speak">
+        <span class="mic-icon" aria-hidden="true">🎤</span>
+      </button>
+      <p class="hint" id="hintText"></p>
+    </section>
+
+    <!-- typed input always works -->
+    <section class="type-area">
+      <form id="typeForm" autocomplete="off">
+        <input type="text" id="typeInput" class="type-input" aria-label="Type your question">
+        <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">➤</button>
+      </form>
+    </section>
+
+    <!-- confirmation: big tick / cross -->
+    <section class="confirm-area" id="confirmArea" hidden>
+      <p class="confirm-text" id="confirmText"></p>
+      <div class="confirm-btns">
+        <button type="button" class="big yes" id="confirmYes" aria-label="Yes">✓</button>
+        <button type="button" class="big no" id="confirmNo" aria-label="No">✗</button>
+      </div>
+    </section>
+
+    <!-- can you store? big tick / cross -->
+    <section class="confirm-area" id="storeArea" hidden>
+      <p class="confirm-text" id="storeText"></p>
+      <div class="confirm-btns">
+        <button type="button" class="big yes" id="storeYes" aria-label="Yes">✓</button>
+        <button type="button" class="big no" id="storeNo" aria-label="No">✗</button>
+      </div>
+    </section>
+
+    <!-- retry after unclear input -->
+    <section class="retry-area" id="retryArea" hidden>
+      <button type="button" class="big retry" id="retryBtn"></button>
+    </section>
+
+    <!-- tap-to-choose fallback after 2 failures: crop + mandi icons -->
+    <section class="tap-area" id="tapArea" hidden>
+      <p class="tap-title" id="tapTitle"></p>
+      <div class="tap-grid">
+        <button type="button" class="tap crop" id="tapTomato"><span class="tap-icon">🍅</span><span class="tap-label" id="tapTomatoLabel">Tomato</span></button>
+      </div>
+      <div class="tap-grid" id="tapMandis"></div>
+    </section>
+
+    <!-- scheme answer card -->
+    <section class="card scheme-card" id="schemeCard" hidden></section>
+
+    <!-- big colour-coded result card -->
+    <section class="card result-card" id="resultCard" hidden>
+      <div class="result-head">
+        <span class="result-icon" id="resultIcon" aria-hidden="true">✅</span>
+        <h2 class="result-action" id="resultAction"></h2>
+      </div>
+      <p class="result-mandi" id="resultMandi"></p>
+      <p class="result-reason" id="resultReason"></p>
+      <div class="price-row" id="priceRow"></div>
+      <div class="chart" id="chart"></div>
+      <h3 class="top3-title" id="top3Title"></h3>
+      <ul class="top3" id="top3"></ul>
+      <p class="source" id="sourceLine"></p>
+      <div class="card-btns">
+        <button type="button" class="big secondary" id="replayBtn"></button>
+        <button type="button" class="big secondary" id="shareBtn"></button>
+      </div>
+    </section>
+
+    <!-- Anything else? -->
+    <section class="anything" id="anythingArea" hidden>
+      <p class="anything-text" id="anythingText"></p>
+      <button type="button" class="big secondary" id="anythingBtn"></button>
+    </section>
+  </main>
+
+  <!-- visible disclaimer -->
+  <footer class="disclaimer" id="disclaimer"></footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
