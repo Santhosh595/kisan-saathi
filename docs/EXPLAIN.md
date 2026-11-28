@@ -107,7 +107,7 @@ renders spoken==shown; safe DOM (textContent).
 
 ## data/*.json
 **What it does:** `sample_prices.json` (SAMPLE DATA, 7d × 5 mandis, INR/quintal),
-`knowledge_base.json` (5 entries, 4 languages, source, last_checked, verify),
+`knowledge_base.json` (7 entries, 5 languages, source, last_checked, verify),
 `synonyms.json` (per-language keyword + synonym + romanised-Kannada + units).
 **3 viva questions:**
 1. *Sample vs live?* Clearly labelled SAMPLE; live needs key + fallback. 2. *No
