@@ -25,7 +25,7 @@ AGMARKNET_RESOURCE_ID = "9ef84268-d588-465a-a304-0f065b4a54c9"
 HTTP_TIMEOUT_SECONDS = 8.0
 CACHE_TTL_SECONDS = 300.0
 
-LANG_TO_SARVAM = {"kn": "kn-IN", "te": "te-IN", "hi": "hi-IN", "en": "en-IN"}
+LANG_TO_SARVAM = {"kn": "kn-IN", "te": "te-IN", "hi": "hi-IN", "mr": "mr-IN", "en": "en-IN"}
 
 SAMPLE_PRICES_FILENAME = "sample_prices.json"
 SAMPLE_SOURCE_NAME = "SAMPLE DATA (placeholder, not real market prices)"
@@ -35,16 +35,24 @@ _ttl_cache: dict[str, tuple[float, object]] = {}
 
 
 # ---------------------------------------------------------------- keys
+def _env_key(name: str) -> str | None:
+    """Read a key from env; treat .env.example placeholders as 'not set'."""
+    value = os.environ.get(name, "").strip()
+    if not value or "your-" in value.lower() or "placeholder" in value.lower():
+        return None
+    return value
+
+
 def sarvam_key() -> str | None:
-    return os.environ.get("SARVAM_API_KEY", "").strip() or None
+    return _env_key("SARVAM_API_KEY")
 
 
 def data_gov_key() -> str | None:
-    return os.environ.get("DATA_GOV_API_KEY", "").strip() or None
+    return _env_key("DATA_GOV_API_KEY")
 
 
 def openai_key() -> str | None:
-    return os.environ.get("OPENAI_API_KEY", "").strip() or None
+    return _env_key("OPENAI_API_KEY")
 
 
 def transport_threshold() -> float:
@@ -71,16 +79,41 @@ def load_sample_prices() -> dict:
         return json.load(f)
 
 
-def _sample_payload(fallback_reason: str | None = None) -> dict:
+def _sample_payload(fallback_reason: str | None = None, state=None, district=None, crop=None) -> dict:
+    """Return the SAMPLE DATA slice for state/district/crop.
+
+    No slice => empty mandi list and an honest reason, never guessed numbers.
+    With no location/crop args, the legacy first (Kolar tomato) slice is used.
+    """
     sample = load_sample_prices()
+    mandis: list = []
+    data_date = sample.get("data_date")
+    if not (state or district or crop):
+        mandis = sample.get("mandis", [])
+    else:
+        for slice_ in sample.get("slices", []):
+            if ((not state or str(slice_.get("state", "")).lower() == str(state).lower())
+                    and (not district or str(slice_.get("district", "")).lower() == str(district).lower())
+                    and (not crop or str(slice_.get("crop", "")).lower() == str(crop).lower())):
+                mandis = slice_.get("mandis", [])
+                data_date = slice_.get("data_date", data_date)
+                break
+        else:
+            mandis = []
+    reason = fallback_reason
+    if not mandis:
+        reason = (fallback_reason or "no sample price data for this state/district/crop")
     return {
         "source_name": sample.get("source_name", SAMPLE_SOURCE_NAME),
         "is_sample": True,
         "mode": "demo",
         "data_source": "sample",
-        "data_date": sample.get("data_date"),
-        "mandis": sample.get("mandis", []),
-        "fallback_reason": fallback_reason,
+        "data_date": data_date if mandis else None,
+        "mandis": mandis,
+        "state": state,
+        "district": district,
+        "crop": crop,
+        "fallback_reason": reason,
     }
 
 
@@ -116,14 +149,15 @@ def _parse_ddmmyyyy(s):
     return None
 
 
-def _agmarknet_records_to_mandis(records: list, limit_days: int = 7) -> list[dict]:
+def _agmarknet_records_to_mandis(records: list, limit_days: int = 7, crop: str | None = None) -> list[dict]:
     """Group raw Agmarknet records into mandi -> last N days modal prices. No fabrication."""
     per_market: dict[str, dict[str, float]] = {}
+    wanted = str(crop or "").lower()
     for rec in records:
         if not isinstance(rec, dict):
             continue
         commodity = str(_get_ci(rec, "commodity", "Commodity") or "").lower()
-        if commodity and "tomato" not in commodity:
+        if wanted and commodity and wanted not in commodity:
             continue
         market = str(_get_ci(rec, "market", "Market", "mandi") or "").strip()
         price_raw = _get_ci(rec, "modal_price", "Modal_Price", "modal price", "price")
@@ -147,12 +181,15 @@ def _agmarknet_records_to_mandis(records: list, limit_days: int = 7) -> list[dic
     return mandis
 
 
-async def fetch_agmarknet_prices() -> dict | None:
-    """Fetch tomato prices from data.gov.in Agmarknet; None on any failure."""
+async def fetch_agmarknet_prices(state: str | None = None, district: str | None = None,
+                                 crop: str | None = None) -> dict | None:
+    """Fetch prices from data.gov.in Agmarknet for a crop/location; None on failure."""
     key = data_gov_key()
     if not key:
         return None
-    cache_key = "agmarknet_tomato"
+    commodity = crop or "tomato"
+    state_name = state or os.environ.get("AGMARKNET_STATE", "Karnataka")
+    cache_key = f"agmarknet:{commodity}:{state_name}:{district or ''}"
     cached = cache_get(cache_key)
     if cached is not None:
         return cached
@@ -162,16 +199,18 @@ async def fetch_agmarknet_prices() -> dict | None:
         "api-key": key,
         "format": "json",
         "limit": "200",
-        "filters[commodity]": "Tomato",
-        "filters[state]": os.environ.get("AGMARKNET_STATE", "Karnataka"),
+        "filters[commodity]": commodity.title(),
+        "filters[state]": state_name,
     }
+    if district:
+        params["filters[district]"] = district
     try:
         async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_SECONDS) as client:
             resp = await client.get(url, params=params)
             resp.raise_for_status()
             body = resp.json()
         records = body.get("records", []) if isinstance(body, dict) else []
-        mandis = _agmarknet_records_to_mandis(records)
+        mandis = _agmarknet_records_to_mandis(records, crop=commodity)
         if not mandis:
             return None
         latest = max(
@@ -193,22 +232,28 @@ async def fetch_agmarknet_prices() -> dict | None:
         return None  # caller falls back to cached / sample data
 
 
-async def get_prices() -> dict:
+async def get_prices(state: str | None = None, district: str | None = None,
+                     crop: str | None = None) -> dict:
     """Price fetch with fallback chain: live Agmarknet -> last-good cache -> sample data."""
+    location_key = f"{state or ''}|{district or ''}|{crop or ''}"
     if data_gov_key():
-        live = await fetch_agmarknet_prices()
+        live = await fetch_agmarknet_prices(state, district, crop)
         if live is not None:
+            _price_cache["key"] = location_key
             _price_cache["payload"] = live
             _price_cache["at"] = time.time()
             return live
-        # automatic fallback with visible reason
+        # automatic fallback with visible reason, only for the same location/crop
         cached = _price_cache.get("payload")
-        if cached is not None:
+        if cached is not None and _price_cache.get("key") == location_key:
             out = dict(cached)
             out["fallback_reason"] = "live data unavailable, showing last cached data with its date"
             return out
-        return _sample_payload(fallback_reason="live data unavailable, showing sample data")
-    return _sample_payload()
+        return _sample_payload(
+            fallback_reason="live data unavailable, showing sample data with its date",
+            state=state, district=district, crop=crop,
+        )
+    return _sample_payload(state=state, district=district, crop=crop)
 
 
 # ---------------------------------------------------------------- Sarvam voice
