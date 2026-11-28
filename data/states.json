@@ -1,0 +1,121 @@
+{
+  "_note": "Registry of demo states, districts and mandis. Names are illustrative for the demo; price data is separately labelled SAMPLE DATA. Location is remembered in the browser only (localStorage); the server stores no user data.",
+  "translation_review": "not native-speaker reviewed",
+  "states": [
+    {
+      "name": "Karnataka",
+      "code": "KA",
+      "languages": ["kn"],
+      "districts": [
+        {
+          "name": "Kolar",
+          "synonyms": {"en": ["kolar"], "kn": ["ಕೋಲಾರ", "ಕೊಲಾರ", "ಕೋಲರ್"], "hi": ["कोलार"], "te": ["కోలార్"]},
+          "mandis": ["Kolar", "Chintamani", "Srinivaspur", "Mulbagal", "Bengaluru-Yeshwanthpur"],
+          "mandi_synonyms": {
+            "Kolar": {"en": ["kolar", "kollar"], "kn": ["ಕೋಲಾರ", "ಕೊಲಾರ"], "hi": ["कोलार"], "te": ["కోలార్"]},
+            "Chintamani": {"en": ["chintamani", "chintamni"], "kn": ["ಚಿಂತಾಮಣಿ"], "hi": ["चिंतामणि"]},
+            "Srinivaspur": {"en": ["srinivaspur", "shrinivaspur"], "kn": ["ಶ್ರೀನಿವಾಸಪುರ"]},
+            "Mulbagal": {"en": ["mulbagal", "mulbagilu"], "kn": ["ಮುಲಬಾಗಿಲು", "ಮುಲ್ಬಾಗಲ್"]},
+            "Bengaluru-Yeshwanthpur": {"en": ["yeshwanthpur", "yashwantpur", "bengaluru", "bangalore"], "kn": ["ಯಶವಂತಪುರ", "ಬೆಂಗಳೂರು"], "hi": ["यशवंतपुर", "बेंगलूरु"]}
+          }
+        },
+        {
+          "name": "Chikkaballapur",
+          "synonyms": {"en": ["chikkaballapur", "chikballapur"], "kn": ["ಚಿಕ್ಕಬಳ್ಳಾಪುರ"]},
+          "mandis": ["Chikkaballapur", "Bagepalli", "Gudibande"],
+          "mandi_synonyms": {
+            "Chikkaballapur": {"en": ["chikkaballapur", "chikballapur"], "kn": ["ಚಿಕ್ಕಬಳ್ಳಾಪುರ"]},
+            "Bagepalli": {"en": ["bagepalli"], "kn": ["ಬಾಗೇಪಲ್ಲಿ"]},
+            "Gudibande": {"en": ["gudibande"], "kn": ["ಗುಡಿಬಂಡೆ"]}
+          }
+        },
+        {
+          "name": "Bengaluru Rural",
+          "synonyms": {"en": ["bengaluru rural", "bangalore rural"], "kn": ["ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ"]},
+          "mandis": ["Doddaballapur", "Devanahalli", "Hoskote"],
+          "mandi_synonyms": {
+            "Doddaballapur": {"en": ["doddaballapur"], "kn": ["ದೊಡ್ಡಬಳ್ಳಾಪುರ"]},
+            "Devanahalli": {"en": ["devanahalli"], "kn": ["ದೇವನಹಳ್ಳಿ"]},
+            "Hoskote": {"en": ["hoskote"], "kn": ["ಹೊಸಕೋಟೆ"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Uttar Pradesh",
+      "code": "UP",
+      "languages": ["hi"],
+      "districts": [
+        {
+          "name": "Lucknow",
+          "synonyms": {"en": ["lucknow"], "hi": ["लखनऊ"]},
+          "mandis": ["Lucknow", "Malihabad", "Kakori"],
+          "mandi_synonyms": {
+            "Lucknow": {"en": ["lucknow"], "hi": ["लखनऊ"]},
+            "Malihabad": {"en": ["malihabad"], "hi": ["मलीहाबाद"]},
+            "Kakori": {"en": ["kakori"], "hi": ["काकोरी"]}
+          }
+        },
+        {
+          "name": "Kanpur",
+          "synonyms": {"en": ["kanpur", "cawnpore"], "hi": ["कानपुर"]},
+          "mandis": ["Kanpur", "Bilhaur", "Ghatampur"],
+          "mandi_synonyms": {
+            "Kanpur": {"en": ["kanpur"], "hi": ["कानपुर"]},
+            "Bilhaur": {"en": ["bilhaur"], "hi": ["बिल्हौर"]},
+            "Ghatampur": {"en": ["ghatampur"], "hi": ["घाटमपुर"]}
+          }
+        },
+        {
+          "name": "Meerut",
+          "synonyms": {"en": ["meerut"], "hi": ["मेरठ"]},
+          "mandis": ["Meerut", "Baghpat", "Mawana"],
+          "mandi_synonyms": {
+            "Meerut": {"en": ["meerut"], "hi": ["मेरठ"]},
+            "Baghpat": {"en": ["baghpat"], "hi": ["बागपत"]},
+            "Mawana": {"en": ["mawana"], "hi": ["मवाना"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maharashtra",
+      "code": "MH",
+      "languages": ["mr"],
+      "districts": [
+        {
+          "name": "Nashik",
+          "synonyms": {"en": ["nashik", "nasik"], "mr": ["नाशिक", "नासिक"]},
+          "mandis": ["Nashik", "Niphad", "Sinnar", "Dindori", "Malegaon"],
+          "mandi_synonyms": {
+            "Nashik": {"en": ["nashik", "nasik"], "mr": ["नाशिक"]},
+            "Niphad": {"en": ["niphad"], "mr": ["निफाड"]},
+            "Sinnar": {"en": ["sinnar"], "mr": ["सिन्नर"]},
+            "Dindori": {"en": ["dindori"], "mr": ["दिंडोरी"]},
+            "Malegaon": {"en": ["malegaon"], "mr": ["मालेगाव"]}
+          }
+        },
+        {
+          "name": "Pune",
+          "synonyms": {"en": ["pune", "poona"], "mr": ["पुणे"]},
+          "mandis": ["Pune", "Baramati", "Shirur"],
+          "mandi_synonyms": {
+            "Pune": {"en": ["pune"], "mr": ["पुणे"]},
+            "Baramati": {"en": ["baramati"], "mr": ["बारामती"]},
+            "Shirur": {"en": ["shirur"], "mr": ["शिरूर"]}
+          }
+        },
+        {
+          "name": "Aurangabad",
+          "synonyms": {"en": ["aurangabad", "chhatrapati sambhajinagar"], "mr": ["औरंगाबाद", "छत्रपती संभाजीनगर"]},
+          "mandis": ["Aurangabad", "Paithan", "Kannad"],
+          "mandi_synonyms": {
+            "Aurangabad": {"en": ["aurangabad"], "mr": ["औरंगाबाद"]},
+            "Paithan": {"en": ["paithan"], "mr": ["पैठण"]},
+            "Kannad": {"en": ["kannad"], "mr": ["कन्नड"]}
+          }
+        }
+      ]
+    }
+  ]
+}
