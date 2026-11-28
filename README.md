@@ -30,6 +30,32 @@ working with browser speech + SAMPLE DATA.
 Without Docker: `pip install -r requirements.txt` then
 `uvicorn app.main:app --host 0.0.0.0 --port 8000`.
 
+### Voice troubleshooting (read this before judging the mic)
+**Use Google Chrome on desktop for voice; allow the microphone; internet is
+needed for browser speech.** Browsers do speech recognition in the cloud; this
+app never sends audio anywhere itself in demo mode.
+
+- Open **http://localhost:8000** (or an HTTPS deployment). Browsers block the
+  mic on plain-HTTP LAN addresses. Chrome asks for mic permission — click Allow.
+- The bar beside the mic is a **live level meter** (`getUserMedia` +
+  `AnalyserNode`). If it stays empty, the UI shows the *actual* reason, e.g.
+  "Microphone is blocked, allow it in the address bar", "No microphone found…",
+  or "No sound detected…" — in the selected language **and English**.
+- If a specific language (`kn-IN`, `mr-IN`, `te-IN`, `hi-IN`) errors or hears
+  nothing, the app retries once (no-speech auto-restart), then tries
+  `hi-IN`/`en-IN` and tells you which recognition language was used.
+- If browser recognition is missing or keeps failing, the mic records up to
+  ~8 seconds and posts it to `/api/stt`. With no key that endpoint honestly
+  returns **501 "key not set"** and the UI shows the tap/type fallback. Audio is
+  never stored; no transcript is logged.
+- Typing and tapping always work, so the demo is never blocked by a bad mic.
+
+**Debug panel:** open **http://localhost:8000/?debug=1** to see browser,
+SpeechRecognition support, mic permission, selected language, last error and the
+recognition language used. **Test mic** runs a real 4-second recognition test
+for `en-IN`, `hi-IN`, `kn-IN`, `mr-IN`, `te-IN` and prints what was heard or the
+exact error for each. No result is simulated.
+
 Tests: `pytest -q` (or `docker compose exec kisan-saathi pytest -q`).
 
 ## 2. Demo mode vs live mode
@@ -136,8 +162,10 @@ keys). Placeholders are treated as "not set". `.env` is git-ignored.
   entries but **no sample prices** (the app says so). One crop flow at a time.
 - **SAMPLE DATA prices are placeholders**, not market quotes. No MSP amount,
   scheme amount or eligibility rule is stored anywhere.
-- **Unverified here:** Sarvam/Agmarknet/OpenAI live calls (no keys/network in the
-  build environment; field names best-effort), native-speaker quality of
+- **Unverified here:** Sarvam/Agmarknet/OpenAI live calls (no keys in the build
+  environment). Sarvam REST request shapes/models were checked against current
+  docs (`saaras:v4` STT, `bulbul:v4-flash` TTS, WebM codec) but not called with a
+  real key; native-speaker quality of
   translations, microphone/SpeechRecognition voice support per browser
   (typed/tap fallback always works), official-site re-verification of scheme
   text (`verify_flag: true`).
