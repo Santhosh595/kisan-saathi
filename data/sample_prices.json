@@ -1,0 +1,79 @@
+{
+  "_note": "SAMPLE DATA - placeholder numbers for demo only, NOT real market prices. Prices are modal price in INR per quintal (100 kg). Replace with live Agmarknet data by setting DATA_GOV_API_KEY.",
+  "source_name": "SAMPLE DATA (placeholder, not real market prices)",
+  "source": "Kisan Saathi sample data",
+  "source_url": "",
+  "is_sample": true,
+  "commodity": "Tomato",
+  "unit": "INR per quintal (100 kg)",
+  "country": "India",
+  "state": "Karnataka",
+  "data_date": "2026-11-27",
+  "mandis": [
+    {
+      "mandi": "Kolar",
+      "state": "Karnataka",
+      "prices_7d": [
+        {"date": "2026-11-21", "price": 1950},
+        {"date": "2026-11-22", "price": 1965},
+        {"date": "2026-11-23", "price": 1955},
+        {"date": "2026-11-24", "price": 1975},
+        {"date": "2026-11-25", "price": 1980},
+        {"date": "2026-11-26", "price": 1990},
+        {"date": "2026-11-27", "price": 2010}
+      ]
+    },
+    {
+      "mandi": "Chintamani",
+      "state": "Karnataka",
+      "prices_7d": [
+        {"date": "2026-11-21", "price": 2000},
+        {"date": "2026-11-22", "price": 2010},
+        {"date": "2026-11-23", "price": 2025},
+        {"date": "2026-11-24", "price": 2035},
+        {"date": "2026-11-25", "price": 2045},
+        {"date": "2026-11-26", "price": 2060},
+        {"date": "2026-11-27", "price": 2100}
+      ]
+    },
+    {
+      "mandi": "Srinivaspur",
+      "state": "Karnataka",
+      "prices_7d": [
+        {"date": "2026-11-21", "price": 1880},
+        {"date": "2026-11-22", "price": 1890},
+        {"date": "2026-11-23", "price": 1895},
+        {"date": "2026-11-24", "price": 1905},
+        {"date": "2026-11-25", "price": 1910},
+        {"date": "2026-11-26", "price": 1920},
+        {"date": "2026-11-27", "price": 1930}
+      ]
+    },
+    {
+      "mandi": "Mulbagal",
+      "state": "Karnataka",
+      "prices_7d": [
+        {"date": "2026-11-21", "price": 1830},
+        {"date": "2026-11-22", "price": 1845},
+        {"date": "2026-11-23", "price": 1850},
+        {"date": "2026-11-24", "price": 1860},
+        {"date": "2026-11-25", "price": 1875},
+        {"date": "2026-11-26", "price": 1885},
+        {"date": "2026-11-27", "price": 1900}
+      ]
+    },
+    {
+      "mandi": "Bengaluru-Yeshwanthpur",
+      "state": "Karnataka",
+      "prices_7d": [
+        {"date": "2026-11-21", "price": 2050},
+        {"date": "2026-11-22", "price": 2060},
+        {"date": "2026-11-23", "price": 2075},
+        {"date": "2026-11-24", "price": 2085},
+        {"date": "2026-11-25", "price": 2095},
+        {"date": "2026-11-26", "price": 2110},
+        {"date": "2026-11-27", "price": 2120}
+      ]
+    }
+  ]
+}
