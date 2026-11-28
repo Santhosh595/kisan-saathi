@@ -1,5 +1,5 @@
 {
-  "_note": "SAMPLE DATA - placeholder numbers for the demo ONLY, NOT real market prices. No MSP value or scheme amount is stored here. Prices are modal price in INR per quintal (100 kg). Each slice is one state/district/crop demo; use data.gov.in Agmarknet with a key for live prices.",
+  "_note": "SAMPLE DATA - placeholder numbers for the demo ONLY, NOT real market prices. No MSP value or scheme amount is stored here. Prices are modal price in INR per quintal (100 kg). Six labelled slices cover three states; each slice is one state/district/crop demo; use data.gov.in Agmarknet with a key for live prices.",
   "source_name": "SAMPLE DATA (placeholder, not real market prices)",
   "source": "Kisan Saathi sample data",
   "source_url": "",
@@ -14,61 +14,166 @@
     {
       "mandi": "Kolar",
       "prices_7d": [
-        {"date": "2026-11-21", "price": 1950},
-        {"date": "2026-11-22", "price": 1965},
-        {"date": "2026-11-23", "price": 1955},
-        {"date": "2026-11-24", "price": 1975},
-        {"date": "2026-11-25", "price": 1980},
-        {"date": "2026-11-26", "price": 1990},
-        {"date": "2026-11-27", "price": 2010}
+        {
+          "date": "2026-11-21",
+          "price": 1950
+        },
+        {
+          "date": "2026-11-22",
+          "price": 1965
+        },
+        {
+          "date": "2026-11-23",
+          "price": 1955
+        },
+        {
+          "date": "2026-11-24",
+          "price": 1975
+        },
+        {
+          "date": "2026-11-25",
+          "price": 1980
+        },
+        {
+          "date": "2026-11-26",
+          "price": 1990
+        },
+        {
+          "date": "2026-11-27",
+          "price": 2010
+        }
       ]
     },
     {
       "mandi": "Chintamani",
       "prices_7d": [
-        {"date": "2026-11-21", "price": 2000},
-        {"date": "2026-11-22", "price": 2010},
-        {"date": "2026-11-23", "price": 2025},
-        {"date": "2026-11-24", "price": 2035},
-        {"date": "2026-11-25", "price": 2045},
-        {"date": "2026-11-26", "price": 2060},
-        {"date": "2026-11-27", "price": 2100}
+        {
+          "date": "2026-11-21",
+          "price": 2000
+        },
+        {
+          "date": "2026-11-22",
+          "price": 2010
+        },
+        {
+          "date": "2026-11-23",
+          "price": 2025
+        },
+        {
+          "date": "2026-11-24",
+          "price": 2035
+        },
+        {
+          "date": "2026-11-25",
+          "price": 2045
+        },
+        {
+          "date": "2026-11-26",
+          "price": 2060
+        },
+        {
+          "date": "2026-11-27",
+          "price": 2100
+        }
       ]
     },
     {
       "mandi": "Srinivaspur",
       "prices_7d": [
-        {"date": "2026-11-21", "price": 1880},
-        {"date": "2026-11-22", "price": 1890},
-        {"date": "2026-11-23", "price": 1895},
-        {"date": "2026-11-24", "price": 1905},
-        {"date": "2026-11-25", "price": 1910},
-        {"date": "2026-11-26", "price": 1920},
-        {"date": "2026-11-27", "price": 1930}
+        {
+          "date": "2026-11-21",
+          "price": 1880
+        },
+        {
+          "date": "2026-11-22",
+          "price": 1890
+        },
+        {
+          "date": "2026-11-23",
+          "price": 1895
+        },
+        {
+          "date": "2026-11-24",
+          "price": 1905
+        },
+        {
+          "date": "2026-11-25",
+          "price": 1910
+        },
+        {
+          "date": "2026-11-26",
+          "price": 1920
+        },
+        {
+          "date": "2026-11-27",
+          "price": 1930
+        }
       ]
     },
     {
       "mandi": "Mulbagal",
       "prices_7d": [
-        {"date": "2026-11-21", "price": 1830},
-        {"date": "2026-11-22", "price": 1845},
-        {"date": "2026-11-23", "price": 1850},
-        {"date": "2026-11-24", "price": 1860},
-        {"date": "2026-11-25", "price": 1875},
-        {"date": "2026-11-26", "price": 1885},
-        {"date": "2026-11-27", "price": 1900}
+        {
+          "date": "2026-11-21",
+          "price": 1830
+        },
+        {
+          "date": "2026-11-22",
+          "price": 1845
+        },
+        {
+          "date": "2026-11-23",
+          "price": 1850
+        },
+        {
+          "date": "2026-11-24",
+          "price": 1860
+        },
+        {
+          "date": "2026-11-25",
+          "price": 1875
+        },
+        {
+          "date": "2026-11-26",
+          "price": 1885
+        },
+        {
+          "date": "2026-11-27",
+          "price": 1900
+        }
       ]
     },
     {
       "mandi": "Bengaluru-Yeshwanthpur",
       "prices_7d": [
-        {"date": "2026-11-21", "price": 2050},
-        {"date": "2026-11-22", "price": 2060},
-        {"date": "2026-11-23", "price": 2075},
-        {"date": "2026-11-24", "price": 2085},
-        {"date": "2026-11-25", "price": 2095},
-        {"date": "2026-11-26", "price": 2110},
-        {"date": "2026-11-27", "price": 2120}
+        {
+          "date": "2026-11-21",
+          "price": 2050
+        },
+        {
+          "date": "2026-11-22",
+          "price": 2060
+        },
+        {
+          "date": "2026-11-23",
+          "price": 2075
+        },
+        {
+          "date": "2026-11-24",
+          "price": 2085
+        },
+        {
+          "date": "2026-11-25",
+          "price": 2095
+        },
+        {
+          "date": "2026-11-26",
+          "price": 2110
+        },
+        {
+          "date": "2026-11-27",
+          "price": 2120
+        }
       ]
     }
   ],
@@ -80,36 +185,171 @@
       "language": "kn",
       "data_date": "2026-11-27",
       "mandis": [
-        {"mandi": "Kolar", "prices_7d": [
-          {"date": "2026-11-21", "price": 1950}, {"date": "2026-11-22", "price": 1965},
-          {"date": "2026-11-23", "price": 1955}, {"date": "2026-11-24", "price": 1975},
-          {"date": "2026-11-25", "price": 1980}, {"date": "2026-11-26", "price": 1990},
-          {"date": "2026-11-27", "price": 2010}
-        ]},
-        {"mandi": "Chintamani", "prices_7d": [
-          {"date": "2026-11-21", "price": 2000}, {"date": "2026-11-22", "price": 2010},
-          {"date": "2026-11-23", "price": 2025}, {"date": "2026-11-24", "price": 2035},
-          {"date": "2026-11-25", "price": 2045}, {"date": "2026-11-26", "price": 2060},
-          {"date": "2026-11-27", "price": 2100}
-        ]},
-        {"mandi": "Srinivaspur", "prices_7d": [
-          {"date": "2026-11-21", "price": 1880}, {"date": "2026-11-22", "price": 1890},
-          {"date": "2026-11-23", "price": 1895}, {"date": "2026-11-24", "price": 1905},
-          {"date": "2026-11-25", "price": 1910}, {"date": "2026-11-26", "price": 1920},
-          {"date": "2026-11-27", "price": 1930}
-        ]},
-        {"mandi": "Mulbagal", "prices_7d": [
-          {"date": "2026-11-21", "price": 1830}, {"date": "2026-11-22", "price": 1845},
-          {"date": "2026-11-23", "price": 1850}, {"date": "2026-11-24", "price": 1860},
-          {"date": "2026-11-25", "price": 1875}, {"date": "2026-11-26", "price": 1885},
-          {"date": "2026-11-27", "price": 1900}
-        ]},
-        {"mandi": "Bengaluru-Yeshwanthpur", "prices_7d": [
-          {"date": "2026-11-21", "price": 2050}, {"date": "2026-11-22", "price": 2060},
-          {"date": "2026-11-23", "price": 2075}, {"date": "2026-11-24", "price": 2085},
-          {"date": "2026-11-25", "price": 2095}, {"date": "2026-11-26", "price": 2110},
-          {"date": "2026-11-27", "price": 2120}
-        ]}
+        {
+          "mandi": "Kolar",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 1950
+            },
+            {
+              "date": "2026-11-22",
+              "price": 1965
+            },
+            {
+              "date": "2026-11-23",
+              "price": 1955
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1975
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1980
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1990
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2010
+            }
+          ]
+        },
+        {
+          "mandi": "Chintamani",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2000
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2010
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2025
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2035
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2045
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2060
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2100
+            }
+          ]
+        },
+        {
+          "mandi": "Srinivaspur",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 1880
+            },
+            {
+              "date": "2026-11-22",
+              "price": 1890
+            },
+            {
+              "date": "2026-11-23",
+              "price": 1895
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1905
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1910
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1920
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1930
+            }
+          ]
+        },
+        {
+          "mandi": "Mulbagal",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 1830
+            },
+            {
+              "date": "2026-11-22",
+              "price": 1845
+            },
+            {
+              "date": "2026-11-23",
+              "price": 1850
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1860
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1875
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1885
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1900
+            }
+          ]
+        },
+        {
+          "mandi": "Bengaluru-Yeshwanthpur",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2050
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2060
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2075
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2085
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2095
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2110
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2120
+            }
+          ]
+        }
       ]
     },
     {
@@ -119,24 +359,105 @@
       "language": "hi",
       "data_date": "2026-11-27",
       "mandis": [
-        {"mandi": "Lucknow", "prices_7d": [
-          {"date": "2026-11-21", "price": 2320}, {"date": "2026-11-22", "price": 2335},
-          {"date": "2026-11-23", "price": 2340}, {"date": "2026-11-24", "price": 2350},
-          {"date": "2026-11-25", "price": 2365}, {"date": "2026-11-26", "price": 2375},
-          {"date": "2026-11-27", "price": 2390}
-        ]},
-        {"mandi": "Malihabad", "prices_7d": [
-          {"date": "2026-11-21", "price": 2300}, {"date": "2026-11-22", "price": 2310},
-          {"date": "2026-11-23", "price": 2325}, {"date": "2026-11-24", "price": 2330},
-          {"date": "2026-11-25", "price": 2340}, {"date": "2026-11-26", "price": 2355},
-          {"date": "2026-11-27", "price": 2370}
-        ]},
-        {"mandi": "Kakori", "prices_7d": [
-          {"date": "2026-11-21", "price": 2280}, {"date": "2026-11-22", "price": 2290},
-          {"date": "2026-11-23", "price": 2300}, {"date": "2026-11-24", "price": 2315},
-          {"date": "2026-11-25", "price": 2325}, {"date": "2026-11-26", "price": 2335},
-          {"date": "2026-11-27", "price": 2345}
-        ]}
+        {
+          "mandi": "Lucknow",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2320
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2335
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2340
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2350
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2365
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2375
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2390
+            }
+          ]
+        },
+        {
+          "mandi": "Malihabad",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2300
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2310
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2325
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2330
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2340
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2355
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2370
+            }
+          ]
+        },
+        {
+          "mandi": "Kakori",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2280
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2290
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2300
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2315
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2325
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2335
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2345
+            }
+          ]
+        }
       ]
     },
     {
@@ -146,36 +467,495 @@
       "language": "mr",
       "data_date": "2026-11-27",
       "mandis": [
-        {"mandi": "Nashik", "prices_7d": [
-          {"date": "2026-11-21", "price": 2120}, {"date": "2026-11-22", "price": 2100},
-          {"date": "2026-11-23", "price": 2085}, {"date": "2026-11-24", "price": 2070},
-          {"date": "2026-11-25", "price": 2055}, {"date": "2026-11-26", "price": 2040},
-          {"date": "2026-11-27", "price": 2025}
-        ]},
-        {"mandi": "Niphad", "prices_7d": [
-          {"date": "2026-11-21", "price": 2100}, {"date": "2026-11-22", "price": 2080},
-          {"date": "2026-11-23", "price": 2060}, {"date": "2026-11-24", "price": 2045},
-          {"date": "2026-11-25", "price": 2030}, {"date": "2026-11-26", "price": 2015},
-          {"date": "2026-11-27", "price": 2000}
-        ]},
-        {"mandi": "Sinnar", "prices_7d": [
-          {"date": "2026-11-21", "price": 2090}, {"date": "2026-11-22", "price": 2070},
-          {"date": "2026-11-23", "price": 2050}, {"date": "2026-11-24", "price": 2035},
-          {"date": "2026-11-25", "price": 2020}, {"date": "2026-11-26", "price": 2005},
-          {"date": "2026-11-27", "price": 1990}
-        ]},
-        {"mandi": "Dindori", "prices_7d": [
-          {"date": "2026-11-21", "price": 2070}, {"date": "2026-11-22", "price": 2050},
-          {"date": "2026-11-23", "price": 2030}, {"date": "2026-11-24", "price": 2015},
-          {"date": "2026-11-25", "price": 2000}, {"date": "2026-11-26", "price": 1985},
-          {"date": "2026-11-27", "price": 1970}
-        ]},
-        {"mandi": "Malegaon", "prices_7d": [
-          {"date": "2026-11-21", "price": 2150}, {"date": "2026-11-22", "price": 2130},
-          {"date": "2026-11-23", "price": 2110}, {"date": "2026-11-24", "price": 2090},
-          {"date": "2026-11-25", "price": 2070}, {"date": "2026-11-26", "price": 2050},
-          {"date": "2026-11-27", "price": 2030}
-        ]}
+        {
+          "mandi": "Nashik",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2120
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2100
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2085
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2070
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2055
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2040
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2025
+            }
+          ]
+        },
+        {
+          "mandi": "Niphad",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2100
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2080
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2060
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2045
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2030
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2015
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2000
+            }
+          ]
+        },
+        {
+          "mandi": "Sinnar",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2090
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2070
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2050
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2035
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2020
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2005
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1990
+            }
+          ]
+        },
+        {
+          "mandi": "Dindori",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2070
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2050
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2030
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2015
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2000
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1985
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1970
+            }
+          ]
+        },
+        {
+          "mandi": "Malegaon",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2150
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2130
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2110
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2090
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2070
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2050
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2030
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Karnataka",
+      "district": "Chikkaballapur",
+      "crop": "tomato",
+      "language": "kn",
+      "data_date": "2026-11-27",
+      "mandis": [
+        {
+          "mandi": "Chikkaballapur",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 1900
+            },
+            {
+              "date": "2026-11-22",
+              "price": 1910
+            },
+            {
+              "date": "2026-11-23",
+              "price": 1905
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1920
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1930
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1940
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1950
+            }
+          ]
+        },
+        {
+          "mandi": "Bagepalli",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 1860
+            },
+            {
+              "date": "2026-11-22",
+              "price": 1870
+            },
+            {
+              "date": "2026-11-23",
+              "price": 1865
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1880
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1890
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1900
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1910
+            }
+          ]
+        },
+        {
+          "mandi": "Gudibande",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 1820
+            },
+            {
+              "date": "2026-11-22",
+              "price": 1830
+            },
+            {
+              "date": "2026-11-23",
+              "price": 1825
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1840
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1850
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1860
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1870
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Kanpur",
+      "crop": "wheat",
+      "language": "hi",
+      "data_date": "2026-11-27",
+      "mandis": [
+        {
+          "mandi": "Kanpur",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2280
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2290
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2300
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2310
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2320
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2330
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2345
+            }
+          ]
+        },
+        {
+          "mandi": "Bilhaur",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2250
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2260
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2270
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2280
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2290
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2300
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2315
+            }
+          ]
+        },
+        {
+          "mandi": "Ghatampur",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2220
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2230
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2240
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2250
+            },
+            {
+              "date": "2026-11-25",
+              "price": 2260
+            },
+            {
+              "date": "2026-11-26",
+              "price": 2275
+            },
+            {
+              "date": "2026-11-27",
+              "price": 2285
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Maharashtra",
+      "district": "Pune",
+      "crop": "onion",
+      "language": "mr",
+      "data_date": "2026-11-27",
+      "mandis": [
+        {
+          "mandi": "Pune",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2050
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2035
+            },
+            {
+              "date": "2026-11-23",
+              "price": 2020
+            },
+            {
+              "date": "2026-11-24",
+              "price": 2005
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1990
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1975
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1960
+            }
+          ]
+        },
+        {
+          "mandi": "Baramati",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 2020
+            },
+            {
+              "date": "2026-11-22",
+              "price": 2005
+            },
+            {
+              "date": "2026-11-23",
+              "price": 1990
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1975
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1960
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1945
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1930
+            }
+          ]
+        },
+        {
+          "mandi": "Shirur",
+          "prices_7d": [
+            {
+              "date": "2026-11-21",
+              "price": 1990
+            },
+            {
+              "date": "2026-11-22",
+              "price": 1975
+            },
+            {
+              "date": "2026-11-23",
+              "price": 1960
+            },
+            {
+              "date": "2026-11-24",
+              "price": 1945
+            },
+            {
+              "date": "2026-11-25",
+              "price": 1930
+            },
+            {
+              "date": "2026-11-26",
+              "price": 1915
+            },
+            {
+              "date": "2026-11-27",
+              "price": 1900
+            }
+          ]
+        }
       ]
     }
   ]
