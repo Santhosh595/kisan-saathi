@@ -4,8 +4,10 @@ Pure, key-based parsing that works with no API keys. The optional LLM hook
 lives in integrations.py; this module always provides the rule-based path.
 
 Language detection uses Unicode script ranges:
-  Kannada U+0C80-U+0CFF, Telugu U+0C00-U+0C7F, Devanagari U+0900-U+097F,
-  anything else = English. Romanised Kannada falls back to a keyword list.
+  Kannada U+0C80-U+0CFF, Telugu U+0C00-U+0C7F, Devanagari U+0900-U+097F
+  (shared by Hindi and Marathi, disambiguated with keyword lists),
+  anything else = English. Romanised Kannada/Marathi use keyword lists.
+When unsure (no script, no distinguishing keyword) we fall back to English.
 """
 from __future__ import annotations
 
@@ -14,7 +16,7 @@ import json
 import re
 from pathlib import Path
 
-LANGUAGES = ("kn", "te", "hi", "en")
+LANGUAGES = ("kn", "te", "hi", "mr", "en")
 
 # Unicode script ranges (inclusive).
 _KN_RANGE = (0x0C80, 0x0CFF)
@@ -72,31 +74,56 @@ def _script_counts(text: str) -> dict[str, int]:
     return counts
 
 
-def detect_language(text: str, romanized_kannada=None) -> str:
+def _keyword_hits(norm: str, words) -> int:
+    """Count distinct disambiguation keywords present in a normalized utterance."""
+    return sum(1 for kw in (words or []) if match_keyword(norm, str(kw).lower()))
+
+
+def detect_language(text: str, romanized_kannada=None, lang_hint: str | None = None,
+                    disambiguation: dict | None = None) -> str:
     """Detect dominant language of one utterance.
 
-    Returns 'kn' (Kannada), 'te' (Telugu), 'hi' (Hindi) or 'en' (English).
-    Native script with the most characters wins (code-mixing tolerated);
-    Latin-only text is checked against a romanised-Kannada keyword list,
-    else treated as English.
+    Returns 'kn', 'te', 'hi', 'mr' or 'en'. Native script with the most
+    characters wins. Devanagari is shared by Hindi and Marathi, so keyword
+    lists from data/synonyms.json decide (legacy default: hi). Latin-only text
+    is checked against romanised Kannada / Marathi keyword lists; if unsure,
+    return English (an explicit `lang_hint` can break the English tie).
     """
     if not text or not text.strip():
         return "en"
     counts = _script_counts(text)
     total = counts["kn"] + counts["te"] + counts["hi"]
     if total > 0:
-        # dominant native script wins
-        return max(counts.items(), key=lambda kv: kv[1])[0]
-    # Latin-only: romanised Kannada keyword fallback
+        if counts["kn"] > counts["te"] and counts["kn"] > counts["hi"]:
+            return "kn"
+        if counts["te"] > counts["kn"] and counts["te"] > counts["hi"]:
+            return "te"
+        # Devanagari (hi key) present: Marathi/Hindi keyword disambiguation
+        dis = disambiguation or {}
+        norm = normalize(text)
+        mr_hits = _keyword_hits(norm, dis.get("mr"))
+        hi_hits = _keyword_hits(norm, dis.get("hi"))
+        if mr_hits > hi_hits:
+            return "mr"
+        if hi_hits > mr_hits:
+            return "hi"
+        if lang_hint in ("hi", "mr"):
+            return lang_hint
+        return "hi"  # legacy default for Devanagari when no keyword distinguishes
+    # Latin-only: romanised keyword lists. Fall back to English if unsure.
     norm = normalize(text)
+    dis = disambiguation or {}
+    if _keyword_hits(norm, dis.get("roman_mr")) > 0:
+        return "mr"
     words = set(norm.split())
-    kn_words = romanized_kannada or []
-    for kw in kn_words:
-        kw = kw.lower().strip()
+    for kw in (romanized_kannada or []):
+        kw = str(kw).lower().strip()
         if not kw:
             continue
         if kw in words or match_keyword(norm, kw):
             return "kn"
+    if lang_hint in LANGUAGES:
+        return lang_hint
     return "en"
 
 
@@ -124,27 +151,53 @@ def extract_intent(text: str, synonyms: dict) -> str:
     return "unknown"
 
 
-def _crop_synonyms(synonyms: dict) -> list[str]:
+def _crop_synonyms(synonyms: dict, crops: list | None = None) -> dict[str, str]:
+    """synonym -> canonical crop name.
+
+    With `crops` (data/crops.json) all registered crops are matched. Without it,
+    the legacy tomato-only table is used (keeps original callers/tests intact).
+    """
+    if crops:
+        out: dict[str, str] = {}
+        for crop in crops:
+            name = crop.get("name")
+            if not name:
+                continue
+            out[str(name).lower()] = name
+            for lst in (crop.get("synonyms") or {}).values():
+                for s in lst:
+                    out[str(s).lower()] = name
+        return out
+    out = {"tomato": "tomato"}
     crop = synonyms.get("crop", {}).get("tomato", {})
-    out = ["tomato"]
     for lst in crop.values():
-        out.extend(lst)
+        for s in lst:
+            out[str(s).lower()] = "tomato"
     return out
 
 
-def _mandi_synonyms(synonyms: dict, canonical_mandis=None) -> dict[str, list[str]]:
-    """canonical mandi name -> list of synonym spellings (all languages)."""
-    table = synonyms.get("mandi", {})
-    out: dict[str, list[str]] = {}
-    for canon, langs in table.items():
-        variants = [canon]
+def _mandi_synonyms(synonyms: dict, canonical_mandis=None, states: list | None = None) -> dict[str, list[str]]:
+    """canonical mandi name -> list of synonym spellings (all languages).
+
+    Mandis and their spellings come from data/states.json when supplied; the
+    legacy synonyms.json table is kept for original callers/tests.
+    """
+    table = {}
+    if states:
+        for state in states:
+            for district in state.get("districts", []):
+                for mandi in district.get("mandis", []):
+                    variants = [mandi]
+                    table.setdefault(mandi, []).extend(variants)
+                    for lst in (district.get("mandi_synonyms", {}).get(mandi) or {}).values():
+                        table[mandi].extend(lst)
+    for canon, langs in (synonyms.get("mandi", {}) or {}).items():
+        table.setdefault(canon, [canon])
         for lst in langs.values():
-            variants.extend(lst)
-        out[canon] = variants
+            table[canon].extend(lst)
     for m in canonical_mandis or []:
-        out.setdefault(m, [m])
-        out[m] = out.get(m, [m]) + [m]
-    return out
+        table.setdefault(m, [m]).append(m)
+    return table
 
 
 def fuzzy_match(token: str, candidates, cutoff: float = 0.72):
@@ -163,29 +216,31 @@ def fuzzy_match(token: str, candidates, cutoff: float = 0.72):
     return None
 
 
-def extract_crop(text: str, synonyms: dict):
-    """Return canonical crop name ('tomato') or None. Tomato-only for now, fuzzy matched."""
+def extract_crop(text: str, synonyms: dict, crops: list | None = None):
+    """Return canonical crop name from data/crops.json, or None.
+
+    Without `crops` the legacy tomato-only behaviour is kept.
+    """
     norm = normalize(text)
-    syns = _crop_synonyms(synonyms)
-    syns_lower = {s.lower(): "tomato" for s in syns}
-    for s in syns:
+    syns = _crop_synonyms(synonyms, crops)
+    for s, canon in sorted(syns.items(), key=lambda kv: len(kv[0]), reverse=True):
         if match_keyword(norm, s):
-            return "tomato"
+            return canon
     # fuzzy match tokens against synonyms
     for token in re.split(r"[\s,]+", norm):
         token = token.strip("-'")
         if len(token) < 3:
             continue
-        hit = fuzzy_match(token, list(syns_lower.keys()))
+        hit = fuzzy_match(token, list(syns.keys()))
         if hit:
-            return syns_lower[hit]
+            return syns[hit]
     return None
 
 
-def extract_place(text: str, synonyms: dict, canonical_mandis=None):
+def extract_place(text: str, synonyms: dict, canonical_mandis=None, states=None):
     """Return canonical mandi name or None. Substring + fuzzy match, all languages."""
     norm = normalize(text)
-    table = _mandi_synonyms(synonyms, canonical_mandis)
+    table = _mandi_synonyms(synonyms, canonical_mandis, states)
     # 1) substring match of any synonym anywhere in the utterance
     flat = []
     for canon, variants in table.items():
@@ -209,6 +264,47 @@ def extract_place(text: str, synonyms: dict, canonical_mandis=None):
         if hit:
             return variant_to_canon[hit]
     return None
+
+
+def extract_location(text: str, states: list | None = None) -> dict:
+    """Find {state, district} from an utterance using data/states.json.
+
+    District names are more specific than state names. Returns None-valued keys
+    when nothing matches (the caller then asks the farmer once).
+    """
+    found = {"state": None, "district": None}
+    if not states:
+        return found
+    norm = normalize(text)
+    # districts first (longest alias first to avoid partial hits)
+    candidates = []
+    for state in states:
+        for dist in state.get("districts", []):
+            for alias in [dist.get("name") or ""] + sum((lst for lst in (dist.get("synonyms") or {}).values()), []):
+                if alias:
+                    candidates.append((str(alias).lower(), state.get("name"), dist.get("name")))
+    candidates.sort(key=lambda x: len(x[0]), reverse=True)
+    for alias, state_name, dist_name in candidates:
+        if match_keyword(norm, alias):
+            found["state"], found["district"] = state_name, dist_name
+            return found
+    for state in states:
+        for alias in [state.get("name") or ""] + sum((lst for lst in (state.get("synonyms") or {}).values()), []):
+            if alias and match_keyword(norm, str(alias).lower()):
+                found["state"] = state.get("name")
+                return found
+    return found
+
+
+def district_for_mandi(mandi: str | None, states: list | None = None):
+    """Return (state, district) for a canonical mandi name, or (None, None)."""
+    if not mandi or not states:
+        return (None, None)
+    for state in states:
+        for dist in state.get("districts", []):
+            if mandi in dist.get("mandis", []):
+                return (state.get("name"), dist.get("name"))
+    return (None, None)
 
 
 _QUANTITY_UNITS_ALL = (
@@ -260,18 +356,28 @@ def _confirm_list(synonyms: dict, key: str):
 
 
 def parse_utterance(text: str, synonyms: dict, canonical_mandis=None,
-                    confidence: float = 1.0, lang_hint: str | None = None) -> dict:
+                    confidence: float = 1.0, lang_hint: str | None = None,
+                    states: list | None = None, crops: list | None = None) -> dict:
     """Full rule-based parse of one utterance.
 
-    Returns language, intent, entities (crop/place/quantity), confidence_ok,
-    `understood` flag (any intent or entity found) for retry handling.
+    Returns language, intent, entities (crop/place/state/district/quantity),
+    confidence_ok and `understood` (any intent or entity found) for retry handling.
+    `states` = data/states.json, `crops` = data/crops.json. Both optional so the
+    original Kolar/tomato-only callers keep working unchanged.
     """
-    detected = detect_language(text, synonyms.get("romanized_kannada"))
-    # dominant language of the utterance wins; an explicit hint only breaks English-fallback ties
+    detected = detect_language(
+        text, synonyms.get("romanized_kannada"), lang_hint,
+        synonyms.get("language_disambiguation"),
+    )
+    # dominant language of the utterance wins; hint only breaks English ties
     lang = detected if detected != "en" else (lang_hint if lang_hint in LANGUAGES else detected)
     intent = extract_intent(text, synonyms)
-    crop = extract_crop(text, synonyms)
-    place = extract_place(text, synonyms, canonical_mandis)
+    crop = extract_crop(text, synonyms, crops)
+    place = extract_place(text, synonyms, canonical_mandis, states)
+    location = extract_location(text, states)
+    state_from_place, district_from_place = district_for_mandi(place, states)
+    state = location["state"] or state_from_place
+    district = location["district"] or district_from_place
     quantity = extract_quantity(text, synonyms)
     confidence_ok = (confidence is None) or (confidence >= CONFIDENCE_THRESHOLD)
     # a clear scheme/payment question needs no crop or place
@@ -282,6 +388,8 @@ def parse_utterance(text: str, synonyms: dict, canonical_mandis=None,
         "intent": intent,
         "crop": crop,
         "place": place,
+        "state": state,
+        "district": district,
         "quantity": quantity,
         "confidence": confidence,
         "confidence_ok": bool(confidence_ok),
