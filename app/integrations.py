@@ -1,0 +1,300 @@
+"""External integrations: Sarvam voice, data.gov.in Agmarknet, optional OpenAI LLM.
+
+Every external call has a timeout and an automatic fallback to demo behaviour
+(browser speech on the frontend, sample/cached data for prices). Keys are read
+from environment variables, server-side only, never sent to the browser.
+No audio is stored; no transcripts are logged by default.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import time
+from datetime import datetime
+from pathlib import Path
+
+import httpx
+
+SARVAM_STT_URL = "https://api.sarvam.ai/speech-to-text"
+SARVAM_TTS_URL = "https://api.sarvam.ai/text-to-speech"
+OPENAI_CHAT_URL = "https://api.openai.com/v1/chat/completions"
+DATAGOV_URL_TEMPLATE = "https://api.data.gov.in/resource/{resource_id}"
+AGMARKNET_RESOURCE_ID = "9ef84268-d588-465a-a304-0f065b4a54c9"
+
+HTTP_TIMEOUT_SECONDS = 8.0
+CACHE_TTL_SECONDS = 300.0
+
+LANG_TO_SARVAM = {"kn": "kn-IN", "te": "te-IN", "hi": "hi-IN", "en": "en-IN"}
+
+SAMPLE_PRICES_FILENAME = "sample_prices.json"
+SAMPLE_SOURCE_NAME = "SAMPLE DATA (placeholder, not real market prices)"
+
+_price_cache: dict = {"key": None, "at": 0.0, "payload": None}  # last-good live payload
+_ttl_cache: dict[str, tuple[float, object]] = {}
+
+
+# ---------------------------------------------------------------- keys
+def sarvam_key() -> str | None:
+    return os.environ.get("SARVAM_API_KEY", "").strip() or None
+
+
+def data_gov_key() -> str | None:
+    return os.environ.get("DATA_GOV_API_KEY", "").strip() or None
+
+
+def openai_key() -> str | None:
+    return os.environ.get("OPENAI_API_KEY", "").strip() or None
+
+
+def transport_threshold() -> float:
+    raw = os.environ.get("TRANSPORT_THRESHOLD", "").strip()
+    try:
+        return float(raw) if raw else 150.0
+    except ValueError:
+        return 150.0
+
+
+def data_dir() -> Path:
+    env = os.environ.get("DATA_DIR", "").strip()
+    if env:
+        return Path(env)
+    repo_data = Path(__file__).resolve().parent.parent / "data"
+    if repo_data.exists():
+        return repo_data
+    return Path("/data")
+
+
+# ---------------------------------------------------------------- sample data
+def load_sample_prices() -> dict:
+    with open(data_dir() / SAMPLE_PRICES_FILENAME, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _sample_payload(fallback_reason: str | None = None) -> dict:
+    sample = load_sample_prices()
+    return {
+        "source_name": sample.get("source_name", SAMPLE_SOURCE_NAME),
+        "is_sample": True,
+        "mode": "demo",
+        "data_source": "sample",
+        "data_date": sample.get("data_date"),
+        "mandis": sample.get("mandis", []),
+        "fallback_reason": fallback_reason,
+    }
+
+
+# ---------------------------------------------------------------- tiny TTL cache
+def cache_get(key: str):
+    hit = _ttl_cache.get(key)
+    if hit and (time.time() - hit[0]) < CACHE_TTL_SECONDS:
+        return hit[1]
+    return None
+
+
+def cache_set(key: str, value) -> None:
+    _ttl_cache[key] = (time.time(), value)
+
+
+# ---------------------------------------------------------------- Agmarknet (data.gov.in)
+def _get_ci(record: dict, *names):
+    lower = {str(k).lower(): v for k, v in record.items()}
+    for n in names:
+        v = lower.get(n.lower())
+        if v not in (None, ""):
+            return v
+    return None
+
+
+def _parse_ddmmyyyy(s):
+    s = str(s or "").strip()
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y", "%d.%m.%Y"):
+        try:
+            return datetime.strptime(s, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
+
+def _agmarknet_records_to_mandis(records: list, limit_days: int = 7) -> list[dict]:
+    """Group raw Agmarknet records into mandi -> last N days modal prices. No fabrication."""
+    per_market: dict[str, dict[str, float]] = {}
+    for rec in records:
+        if not isinstance(rec, dict):
+            continue
+        commodity = str(_get_ci(rec, "commodity", "Commodity") or "").lower()
+        if commodity and "tomato" not in commodity:
+            continue
+        market = str(_get_ci(rec, "market", "Market", "mandi") or "").strip()
+        price_raw = _get_ci(rec, "modal_price", "Modal_Price", "modal price", "price")
+        day = _parse_ddmmyyyy(_get_ci(rec, "arrival_date", "Arrival_Date", "date"))
+        if not market or price_raw in (None, "") or day is None:
+            continue
+        try:
+            price = float(str(price_raw).replace(",", ""))
+        except ValueError:
+            continue
+        if price <= 0:
+            continue
+        per_market.setdefault(market, {})[day] = price  # last record for a day wins
+    mandis = []
+    for market, days in per_market.items():
+        ordered = sorted(days.items())[-limit_days:]
+        mandis.append({
+            "mandi": market,
+            "prices_7d": [{"date": d, "price": p} for d, p in ordered],
+        })
+    return mandis
+
+
+async def fetch_agmarknet_prices() -> dict | None:
+    """Fetch tomato prices from data.gov.in Agmarknet; None on any failure."""
+    key = data_gov_key()
+    if not key:
+        return None
+    cache_key = "agmarknet_tomato"
+    cached = cache_get(cache_key)
+    if cached is not None:
+        return cached
+    resource = os.environ.get("AGMARKNET_RESOURCE_ID", "").strip() or AGMARKNET_RESOURCE_ID
+    url = DATAGOV_URL_TEMPLATE.format(resource_id=resource)
+    params = {
+        "api-key": key,
+        "format": "json",
+        "limit": "200",
+        "filters[commodity]": "Tomato",
+        "filters[state]": os.environ.get("AGMARKNET_STATE", "Karnataka"),
+    }
+    try:
+        async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_SECONDS) as client:
+            resp = await client.get(url, params=params)
+            resp.raise_for_status()
+            body = resp.json()
+        records = body.get("records", []) if isinstance(body, dict) else []
+        mandis = _agmarknet_records_to_mandis(records)
+        if not mandis:
+            return None
+        latest = max(
+            (d for m in mandis for d in [p["date"] for p in m["prices_7d"]]),
+            default=None,
+        )
+        payload = {
+            "source_name": "Agmarknet (data.gov.in), Government of India",
+            "is_sample": False,
+            "mode": "live",
+            "data_source": "agmarknet",
+            "data_date": latest,
+            "mandis": mandis,
+            "fallback_reason": None,
+        }
+        cache_set(cache_key, payload)
+        return payload
+    except Exception:
+        return None  # caller falls back to cached / sample data
+
+
+async def get_prices() -> dict:
+    """Price fetch with fallback chain: live Agmarknet -> last-good cache -> sample data."""
+    if data_gov_key():
+        live = await fetch_agmarknet_prices()
+        if live is not None:
+            _price_cache["payload"] = live
+            _price_cache["at"] = time.time()
+            return live
+        # automatic fallback with visible reason
+        cached = _price_cache.get("payload")
+        if cached is not None:
+            out = dict(cached)
+            out["fallback_reason"] = "live data unavailable, showing last cached data with its date"
+            return out
+        return _sample_payload(fallback_reason="live data unavailable, showing sample data")
+    return _sample_payload()
+
+
+# ---------------------------------------------------------------- Sarvam voice
+async def sarvam_stt(audio_bytes: bytes, filename: str, content_type: str | None,
+                     language_code: str) -> str | None:
+    """Proxy audio to Sarvam speech-to-text. None on any failure. Audio not stored."""
+    key = sarvam_key()
+    if not key:
+        return None
+    try:
+        async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_SECONDS) as client:
+            resp = await client.post(
+                SARVAM_STT_URL,
+                headers={"api-subscription-key": key},
+                files={"file": (filename or "audio.webm", audio_bytes, content_type or "audio/webm")},
+                data={"language_code": language_code, "model": "saarika:v2.5"},
+            )
+            resp.raise_for_status()
+            body = resp.json()
+        transcript = body.get("transcript") or body.get("text") or ""
+        return transcript.strip() or None
+    except Exception:
+        return None
+
+
+async def sarvam_tts(text: str, target_language_code: str) -> bytes | None:
+    """Proxy text to Sarvam text-to-speech; returns audio bytes (wav). None on failure."""
+    key = sarvam_key()
+    if not key:
+        return None
+    try:
+        async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_SECONDS) as client:
+            resp = await client.post(
+                SARVAM_TTS_URL,
+                headers={"api-subscription-key": key, "Content-Type": "application/json"},
+                json={
+                    "inputs": [text[:1500]],
+                    "target_language_code": target_language_code,
+                    "speaker": "anushka",
+                    "model": "bulbul:v2",
+                    "enable_preprocessing": True,
+                },
+            )
+            resp.raise_for_status()
+            body = resp.json()
+        audios = body.get("audios") or []
+        if not audios:
+            return None
+        return base64.b64decode(audios[0])
+    except Exception:
+        return None
+
+
+# ---------------------------------------------------------------- optional OpenAI LLM
+_LLM_PROMPT = (
+    "You extract farmer intent. Reply ONLY with JSON keys: intent (one of "
+    "price, sell_or_wait, scheme, payment_problem, out_of_scope, unknown), "
+    "crop (tomato or null), place (mandi name or null), lang (kn, te, hi, en), "
+    "quantity_value (number or null), quantity_unit (kg, quintal, tonne or null). "
+    "No other text."
+)
+
+
+async def llm_parse_hints(text: str, lang: str) -> dict | None:
+    """Optional LLM enrichment; rule-based parsing always remains the fallback."""
+    key = openai_key()
+    if not key:
+        return None
+    try:
+        async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_SECONDS) as client:
+            resp = await client.post(
+                OPENAI_CHAT_URL,
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                json={
+                    "model": os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
+                    "messages": [
+                        {"role": "system", "content": _LLM_PROMPT},
+                        {"role": "user", "content": text[:1000]},
+                    ],
+                    "response_format": {"type": "json_object"},
+                    "temperature": 0,
+                },
+            )
+            resp.raise_for_status()
+            content = resp.json()["choices"][0]["message"]["content"]
+        hints = json.loads(content)
+        return hints if isinstance(hints, dict) else None
+    except Exception:
+        return None
