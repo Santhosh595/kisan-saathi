@@ -12,12 +12,75 @@
       "msp_note": "Tomato is not an MSP crop. State or central market-intervention / price-stabilisation schemes may exist; check the official site and your local agriculture office. No MSP amount is stored here.",
       "verify_flag": true,
       "synonyms": {
-        "en": ["tomato", "tomatoes", "tomoto", "tomate", "tamatar", "tamata"],
-        "kn": ["ಟೊಮೆಟೊ", "ಟೊಮ್ಯಾಟೊ", "ಟೊಮಟೊ", "ಟಮಾಟೊ", "ಟಮಾಟ", "ಟೊಮಾಟೊ"],
-        "te": ["టమాటా", "టమాట", "టమటా", "తమటా"],
-        "hi": ["टमाटर", "टमाटरा", "टमटर"],
-        "mr": ["टोमॅटो", "टॉमेटो", "टमाटर"],
-        "roman": ["tomato", "tomate", "tometo", "tomoto", "tamatar", "tamata", "tomata"]
+        "en": [
+          "tomato",
+          "tomatoes",
+          "tomoto",
+          "tomate",
+          "tamatar",
+          "tamata",
+          "tomatoe",
+          "tomatos",
+          "tomattos",
+          "tomata",
+          "thomato",
+          "tomat",
+          "tomato ",
+          "tomatoos"
+        ],
+        "kn": [
+          "ಟೊಮೆಟೊ",
+          "ಟೊಮ್ಯಾಟೊ",
+          "ಟೊಮಟೊ",
+          "ಟಮಾಟೊ",
+          "ಟಮಾಟ",
+          "ಟೊಮಾಟೊ",
+          "ಟೊಮಾಟ",
+          "ಟೊಮಟ",
+          "ಟೊಮಟಿ",
+          "ಟಮಟಿ"
+        ],
+        "te": [
+          "టమాటా",
+          "టమాట",
+          "టమటా",
+          "తమటా",
+          "టమట",
+          "టమాటం",
+          "టొమాటో"
+        ],
+        "hi": [
+          "टमाटर",
+          "टमाटरा",
+          "टमटर",
+          "टमाट",
+          "टमाटर "
+        ],
+        "mr": [
+          "टोमॅटो",
+          "टॉमेटो",
+          "टमाटर",
+          "टमाटे",
+          "टोमेटो",
+          "टोमेटोस"
+        ],
+        "roman": [
+          "tomato",
+          "tomate",
+          "tometo",
+          "tomoto",
+          "tamatar",
+          "tamata",
+          "tomata",
+          "tomatoe",
+          "tomattos",
+          "thomato",
+          "tomat",
+          "tomatoos",
+          "tamato",
+          "tameto",
+          "tomatee"
+        ]
       }
     },
     {
@@ -30,12 +93,52 @@
       "msp_note": "Wheat is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms on the government portal or at your local agriculture office.",
       "verify_flag": true,
       "synonyms": {
-        "en": ["wheat", "wheats"],
-        "kn": ["ಗೋಧಿ", "ಗೋಧಿ ಬೆಳೆ"],
-        "te": ["గోధుమ", "గోధుమలు"],
-        "hi": ["गेहूँ", "गेहूं", "गहूं", "गेहू"],
-        "mr": ["गहू", "गव्हा", "गहूँ"],
-        "roman": ["wheat", "gehu", "gehun", "gahu", "gavha"]
+        "en": [
+          "wheat",
+          "wheats",
+          "wheet",
+          "whait",
+          "wheat "
+        ],
+        "kn": [
+          "ಗೋಧಿ",
+          "ಗೋಧಿ ಬೆಳೆ",
+          "ಗೋಹುಲಿ"
+        ],
+        "te": [
+          "గోధుమ",
+          "గోధుమలు",
+          "గోధుమల"
+        ],
+        "hi": [
+          "गेहूँ",
+          "गेहूं",
+          "गहूं",
+          "गेहू",
+          "गहूँ",
+          "गहुँ"
+        ],
+        "mr": [
+          "गहू",
+          "गव्हा",
+          "गहूँ",
+          "गव्हे"
+        ],
+        "roman": [
+          "wheat",
+          "gehu",
+          "gehun",
+          "gahu",
+          "gavha",
+          "wheet",
+          "whait",
+          "gehoon",
+          "gahun",
+          "gavhan",
+          "ghahu",
+          "godu",
+          "godhuma"
+        ]
       }
     },
     {
@@ -48,12 +151,58 @@
       "msp_note": "Onion is not an MSP crop here; state or central market-intervention / price-stabilisation schemes may exist. Check the official site and your local agriculture office. No MSP amount is stored here.",
       "verify_flag": true,
       "synonyms": {
-        "en": ["onion", "onions"],
-        "kn": ["ಈರುಳ್ಳಿ", "ಉಳ್ಳಾಗಡ್ಡಿ"],
-        "te": ["ఉల్లిపాయ", "ఉల్లి"],
-        "hi": ["प्याज़", "प्याज", "पियाज"],
-        "mr": ["कांदा", "कांदे", "कांद्या", "कांद्याचा", "कांद्याची"],
-        "roman": ["onion", "kanda", "kande", "pyaz", "piyaj", "ulli"]
+        "en": [
+          "onion",
+          "onions",
+          "onin",
+          "onion ",
+          "onian",
+          "union"
+        ],
+        "kn": [
+          "ಈರುಳ್ಳಿ",
+          "ಉಳ್ಳಾಗಡ್ಡಿ",
+          "ಈರುಳ್ಳಿ "
+        ],
+        "te": [
+          "ఉల్లిపాయ",
+          "ఉల్లి",
+          "ఉల్లిపాయలు"
+        ],
+        "hi": [
+          "प्याज़",
+          "प्याज",
+          "पियाज",
+          "प्याज़ा",
+          "प्याजम"
+        ],
+        "mr": [
+          "कांदा",
+          "कांदे",
+          "कांद्या",
+          "कांद्याचा",
+          "कांद्याची",
+          "कांदा ",
+          "कandem"
+        ],
+        "roman": [
+          "onion",
+          "kanda",
+          "kande",
+          "pyaz",
+          "piyaj",
+          "ulli",
+          "onins",
+          "onian",
+          "unian",
+          "kandya",
+          "kandhe",
+          "kandem",
+          "pyaj",
+          "pyaaj",
+          "ullipaya",
+          "ulli paya"
+        ]
       }
     }
   ]
