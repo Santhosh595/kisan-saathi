@@ -1,7 +1,8 @@
 """Kisan Saathi - FastAPI backend.
 
-Voice-first tomato-selling assistant for small farmers in Kolar district, Karnataka.
-One core flow, no database, JSON data files, no API keys required (demo mode).
+Voice-first selling assistant for small farmers. Demo slice: Karnataka/tomato,
+Uttar Pradesh/wheat, Maharashtra/onion. Registries live in data/*.json; one core
+flow, no database, no API keys required (demo mode).
 
 Keys are read from environment variables, server-side only. They are never sent
 to the browser, never logged, and no audio or transcripts are stored.
@@ -36,14 +37,42 @@ _rate_buckets: dict[str, list[float]] = defaultdict(list)
 app = FastAPI(title=APP_TITLE, version=VERSION)
 
 # ------------------------------------------------------------ load data (JSON files, no DB)
+def _load_json(filename: str):
+    import json
+    with open(DATA_DIR / filename, encoding="utf-8") as f:
+        return json.load(f)
+
+
 SYNONYMS = parsing.load_synonyms(DATA_DIR)
 KB = knowledge.load_knowledge_base(DATA_DIR)
+STATES = _load_json("states.json").get("states", [])
+CROPS = _load_json("crops.json").get("crops", [])
+CROP_BY_NAME = {str(c.get("name", "")).lower(): c for c in CROPS}
 try:
     _sample = integrations.load_sample_prices()
     _sample_mandis = [m.get("mandi") for m in _sample.get("mandis", []) if m.get("mandi")]
 except Exception:
     _sample_mandis = []
-CANONICAL_MANDIS = sorted(set(list(SYNONYMS.get("mandi", {}).keys()) + _sample_mandis))
+_all_mandis = [m for s in STATES for d in s.get("districts", []) for m in d.get("mandis", [])]
+CANONICAL_MANDIS = sorted(set(list(SYNONYMS.get("mandi", {}).keys()) + _sample_mandis + _all_mandis))
+
+
+def crop_info(name: str | None) -> dict:
+    return CROP_BY_NAME.get(str(name or "").lower(), {})
+
+
+def baseline_for(district: str | None, state: str | None) -> str:
+    """Baseline mandi = the district's own mandi if it exists, else its first mandi."""
+    for s in STATES:
+        if state and s.get("name", "").lower() != str(state).lower():
+            continue
+        for d in s.get("districts", []):
+            if district and d.get("name", "").lower() == str(district).lower():
+                mandis = d.get("mandis", [])
+                if district in mandis:
+                    return district
+                return mandis[0] if mandis else DEFAULT_PLACE
+    return DEFAULT_PLACE
 
 
 # ------------------------------------------------------------ rate limiting (simple per-IP)
@@ -70,7 +99,9 @@ class ParseRequest(BaseModel):
 
 class RecommendRequest(BaseModel):
     crop: str = "tomato"
-    place: str | None = DEFAULT_PLACE
+    place: str | None = None
+    state: str | None = None
+    district: str | None = None
     can_store: bool | None = None
     transport_threshold: float | None = None
 
@@ -122,8 +153,11 @@ async def health():
         "integrations": st,
         "transport_threshold": integrations.transport_threshold(),
         "default_place": DEFAULT_PLACE,
-        "crop": "tomato",
+        "crops": [c.get("name") for c in CROPS],
+        "states": [s.get("name") for s in STATES],
         "languages": list(parsing.LANGUAGES),
+        "translation_review": "not native-speaker reviewed",
+        "data_date": _sample.get("data_date"),
         "data_source": "sample" if not st["agmarknet_active"] else "agmarknet-with-sample-fallback",
         "demo_mode_message": DEMO_MODE_MESSAGE,
     }
@@ -138,12 +172,14 @@ async def config():
         "version": VERSION,
         "mode": _mode(),
         "languages": list(parsing.LANGUAGES),
-        "language_names": {"kn": "ಕನ್ನಡ", "te": "తెలుగు", "hi": "हिन्दी", "en": "English"},
-        "speech_langs": {"kn": "kn-IN", "te": "te-IN", "hi": "hi-IN", "en": "en-IN"},
+        "language_names": {"kn": "ಕನ್ನಡ", "te": "తెలుగు", "hi": "हिन्दी", "mr": "मराठी", "en": "English"},
+        "speech_langs": integrations.LANG_TO_SARVAM,
         "intents": list(parsing.INTENTS),
+        "states": STATES,
+        "crops": CROPS,
         "mandis": CANONICAL_MANDIS,
         "default_place": DEFAULT_PLACE,
-        "crop": "tomato",
+        "translation_review": "not native-speaker reviewed",
         "transport_threshold": integrations.transport_threshold(),
         "confidence_threshold": parsing.CONFIDENCE_THRESHOLD,
         "sarvam_active": st["sarvam_active"],
@@ -173,14 +209,17 @@ async def parse_endpoint(req: ParseRequest):
     result = parsing.parse_utterance(
         text, SYNONYMS, canonical_mandis=CANONICAL_MANDIS,
         confidence=confidence, lang_hint=req.lang_hint,
+        states=STATES, crops=CROPS,
     )
     # optional LLM enrichment; rule-based result is always the fallback
     hints = await integrations.llm_parse_hints(text, result["lang"])
     if hints:
         if hints.get("intent") in parsing.INTENTS and result["intent"] == "unknown":
             result["intent"] = hints["intent"]
-        if hints.get("crop") == "tomato" and result["crop"] is None:
-            result["crop"] = "tomato"
+        if hints.get("crop") and result["crop"] is None:
+            hinted = CROP_BY_NAME.get(str(hints["crop"]).lower())
+            if hinted:
+                result["crop"] = hinted["name"]
         if hints.get("place") and result["place"] is None:
             canon = parsing.extract_place(str(hints["place"]), SYNONYMS, CANONICAL_MANDIS)
             result["place"] = canon or hints["place"]
@@ -203,17 +242,37 @@ async def parse_endpoint(req: ParseRequest):
 
 @app.post("/api/recommend")
 async def recommend_endpoint(req: RecommendRequest):
-    place = req.place or DEFAULT_PLACE
-    canon = parsing.extract_place(place, SYNONYMS, CANONICAL_MANDIS) or place
+    state = req.state
+    district = req.district
+    crop_name = (req.crop or "tomato").lower()
+    info = crop_info(crop_name)
+    if not info:
+        # unknown crop: no fabricated advice, no guessed prices
+        return {"ok": False, "crop": req.crop, "reason_key": "no_data",
+                "reason": "This crop is not in the demo registry.",
+                "action": None, "mandi_table": [], "top3": [], "needs_can_store": False}
+    place = req.place or district or DEFAULT_PLACE
+    canon = parsing.extract_place(place, SYNONYMS, CANONICAL_MANDIS, STATES) or place
+    # if no mandi was spoken, use the district's own mandi as the place
+    if canon == place and district and canon not in [m for s in STATES for d in s.get("districts", [])
+                                                     if d.get("name", "").lower() == str(district).lower()
+                                                     for m in d.get("mandis", [])]:
+        mandis_for_district = next((d.get("mandis", []) for s in STATES for d in s.get("districts", [])
+                                    if d.get("name", "").lower() == str(district).lower()), [])
+        if mandis_for_district:
+            canon = district if district in mandis_for_district else mandis_for_district[0]
     threshold = req.transport_threshold if req.transport_threshold is not None else integrations.transport_threshold()
-    prices = await integrations.get_prices()
+    prices = await integrations.get_prices(state=state, district=district, crop=info.get("name"))
     rec = recommend.recommend(
         prices.get("mandis", []),
-        crop=req.crop or "tomato",
+        crop=info.get("name", req.crop),
         place=canon,
         can_store=req.can_store,
         transport_threshold=threshold,
-        baseline_mandi=DEFAULT_PLACE,
+        baseline_mandi=baseline_for(district, state),
+        is_msp_crop=bool(info.get("is_msp_crop")),
+        msp_value=info.get("msp_value"),
+        msp_note=info.get("msp_note"),
     )
     rec["source_name"] = prices.get("source_name")
     rec["source"] = prices.get("source_name")
@@ -222,7 +281,10 @@ async def recommend_endpoint(req: RecommendRequest):
     rec["mode"] = prices.get("mode", "demo")
     rec["data_source"] = prices.get("data_source", "sample")
     rec["fallback_reason"] = prices.get("fallback_reason")
-    rec["unit"] = "INR per quintal"
+    rec["unit"] = info.get("unit", "INR per quintal")
+    rec["crop_emoji"] = info.get("emoji", "🌱")
+    rec["state"] = state
+    rec["district"] = district
     rec["sample_label"] = "SAMPLE DATA" if prices.get("is_sample") else None
     return rec
 
@@ -231,7 +293,10 @@ async def recommend_endpoint(req: RecommendRequest):
 async def knowledge_endpoint(req: KnowledgeRequest):
     lang = req.lang if req.lang in parsing.LANGUAGES else None
     if lang is None:
-        lang = parsing.detect_language(req.query, SYNONYMS.get("romanized_kannada"))
+        lang = parsing.detect_language(
+            req.query, SYNONYMS.get("romanized_kannada"),
+            disambiguation=SYNONYMS.get("language_disambiguation"),
+        )
     return knowledge.answer_query(req.query, KB, lang=lang)
 
 
