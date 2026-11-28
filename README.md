@@ -32,8 +32,21 @@ Without Docker: `pip install -r requirements.txt` then
 
 ### Voice troubleshooting (read this before judging the mic)
 **Use Google Chrome on desktop for voice; allow the microphone; internet is
-needed for browser speech.** Browsers do speech recognition in the cloud; this
-app never sends audio anywhere itself in demo mode.
+needed for browser speech.** Chrome's Web Speech API sends audio to **Google's
+online speech service** (no API key, no billing for this app). Firefox/Safari
+often lack or limit it; typing and tapping still work. This app does not store
+audio or transcripts.
+
+### Guided Voice check (do this first)
+Tap the big **"Check voice"** button under the mic. The app **says a short
+sentence** and shows the same text; repeat it aloud. It then listens **once**
+with the selected language and shows an honest result:
+- **PASS** — what it heard matched the phrase;
+- **FAIL** — the exact error ("No sound detected…", "Microphone is blocked…",
+  low confidence, or a percentage match) **plus what it actually heard**.
+Nothing is simulated. The check uses Google Chrome's speech service, so it
+needs internet; audio is never stored. If it fails, try another language chip
+or type/tap below.
 
 - Open **http://localhost:8000** (or an HTTPS deployment). Browsers block the
   mic on plain-HTTP LAN addresses. Chrome asks for mic permission — click Allow.
@@ -43,7 +56,9 @@ app never sends audio anywhere itself in demo mode.
   or "No sound detected…" — in the selected language **and English**.
 - If a specific language (`kn-IN`, `mr-IN`, `te-IN`, `hi-IN`) errors or hears
   nothing, the app retries once (no-speech auto-restart), then tries
-  `hi-IN`/`en-IN` and tells you which recognition language was used.
+  `hi-IN`/`en-IN` and tells you which recognition language was used. That is
+  the "Trying Hindi/English recognition" message — you can also tap a language
+  chip or type at any time; you are not required to switch.
 - If browser recognition is missing or keeps failing, the mic records up to
   ~8 seconds and posts it to `/api/stt`. With no key that endpoint honestly
   returns **501 "key not set"** and the UI shows the tap/type fallback. Audio is
