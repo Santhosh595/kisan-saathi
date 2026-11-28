@@ -25,6 +25,7 @@ const STRINGS = {
     retry: 'ನನಗೆ ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ, ದಯವಿಟ್ಟು ಫೋನ್‌ಗೆ ಹತ್ತಿರ ಮತ್ತೆ ಹೇಳಿ',
     retryBtn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
     retryExtra: 'ನೀವು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಬಹುದು ಅಥವಾ ಚಿತ್ರ ಒತ್ತಿ ಆಯ್ಕೆಮಾಡಬಹುದು.',
+    understood: 'ಅರ್ಥಮಾಡಿಕೊಂಡದ್ದು:',
     checkVoice: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ', checkInstruction: 'ಈ ವಾಕ್ಯವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದಿ:',
     checkPass: 'ಧ್ವನಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ', checkFail: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ ವಿಫಲ',
     checkLowConfidence: 'ಕೇಳಿಸಿದೆ ಆದರೆ ವಿಶ್ವಾಸ ಕಡಿಮೆ', checkHeard: 'ಕೇಳಿದ್ದು:',
@@ -70,6 +71,7 @@ const STRINGS = {
     retry: 'నాకు స్పష్టంగా వినిపించలేదు, దయచేసి ఫోన్ దగ్గరగా మళ్లీ చెప్పండి',
     retryBtn: 'మళ్లీ ప్రయత్నించండి',
     retryExtra: 'మీరు కింద టైప్ చేయవచ్చు లేదా చిత్రాన్ని నొక్కి ఎంచుకోవచ్చు.',
+    understood: 'అర్థం చేసుకున్నది:',
     checkVoice: 'వాయిస్ తనిఖీ', checkInstruction: 'ఈ వాక్యాన్ని గట్టిగా చదవండి:',
     checkPass: 'వాయిస్ పనిచేస్తోంది', checkFail: 'వాయిస్ తనిఖీ విఫలమైంది',
     checkLowConfidence: 'వినిపించింది కానీ విశ్వాసం తక్కువ', checkHeard: 'విన్నది:',
@@ -110,6 +112,7 @@ const STRINGS = {
     send: 'भेजें', speak: 'बोलें',
     retry: 'मुझे साफ़ नहीं सुनाई दिया, कृपया फ़ोन के पास फिर से बोलें', retryBtn: 'फिर कोशिश करें',
     retryExtra: 'आप नीचे टाइप कर सकते हैं या चित्र दबाकर चुन सकते हैं।',
+    understood: 'समझा गया:',
     checkVoice: 'आवाज़ जाँच', checkInstruction: 'यह वाक्य जोर से पढ़ें:',
     checkPass: 'आवाज़ काम कर रही है', checkFail: 'आवाज़ जाँच विफल',
     checkLowConfidence: 'सुना गया पर भरोसा कम है', checkHeard: 'सुना गया:',
@@ -149,6 +152,7 @@ const STRINGS = {
     send: 'Send', speak: 'Speak',
     retry: "I couldn't hear clearly, please say it again closer to the phone", retryBtn: 'Try again',
     retryExtra: 'You can also type below or tap a picture to choose.',
+    understood: 'Understood:',
     checkVoice: 'Check voice', checkInstruction: 'Read this sentence out loud:',
     checkPass: 'Voice is working', checkFail: 'Voice check failed',
     checkLowConfidence: 'Heard it, but confidence is low', checkHeard: 'Heard:',
@@ -187,6 +191,7 @@ const STRINGS = {
     send: 'पाठवा', speak: 'बोला',
     retry: 'मला स्पष्ट ऐकू आले नाही, कृपया फोनजवळून पुन्हा बोला', retryBtn: 'पुन्हा प्रयत्न करा',
     retryExtra: 'तुम्ही खाली टाइप करू शकता किंवा चित्र दाबून निवडू शकता.',
+    understood: 'समजलेले:',
     checkVoice: 'व्हॉइस तपासणी', checkInstruction: 'हा वाक्य मोठ्याने वाचा:',
     checkPass: 'व्हॉइस काम करत आहे', checkFail: 'व्हॉइस तपासणी अयशस्वी',
     checkLowConfidence: 'ऐकले, पण विश्वास कमी आहे', checkHeard: 'ऐकलेले:',
@@ -809,9 +814,10 @@ async function handleUserText(rawText, confidence, preparsed) {
   const text = (rawText || '').trim();
   $('micBtn').classList.remove('listening'); $('hintText').textContent = t('hint');
 
-  // empty transcript or low confidence -> retry flow
+  // empty transcript or genuinely low confidence -> retry flow.
+  // Chrome often reports confidence 0 (= not supplied); the parser decides then.
   if (!text) { onUnclear(); return; }
-  if (typeof confidence === 'number' && confidence < CONFIDENCE_THRESHOLD) { onUnclear(); return; }
+  if (typeof confidence === 'number' && confidence > 0 && confidence < CONFIDENCE_THRESHOLD) { onUnclear(); return; }
 
   // confirmation stages
   if (stage === 'confirm') { await handleConfirmation(text); return; }
@@ -825,8 +831,13 @@ async function handleUserText(rawText, confidence, preparsed) {
 
   // a successful parse clears any earlier voice-error banner
   if (parsed.understood) { lastMicError = ''; const b = $('voiceBanner'); if (b) b.hidden = true; debugUpdate(); }
-  // always reply in the language actually used (dominant script / romanised kn / mr)
+  // always reply in the language actually used (dominant script / romanised kn / hi / mr / te)
   if (parsed.lang && STRINGS[parsed.lang] && parsed.lang !== lang) { lang = parsed.lang; applyLang(); }
+  // show what the fuzzy parser understood, so slips are visible and honest
+  const understoodBits = [];
+  if (parsed.crop) understoodBits.push(cropLabel(parsed.crop));
+  if (parsed.place) understoodBits.push(parsed.place);
+  if (understoodBits.length) setMicStatus(t('understood') + ' ' + understoodBits.join(', '));
 
   // location question asked once on open: answer by voice or tap (tap handled in askDistrictQuestion)
   if (stage === 'location') {
@@ -1201,7 +1212,7 @@ function finishVoiceCheck(result, expected) {
     heardEl.textContent = '';
   } else {
     const score = phraseScore(expected, result.transcript);
-    const confidence = typeof result.confidence === 'number' ? result.confidence : 1;
+    const confidence = (typeof result.confidence === 'number' && result.confidence > 0) ? result.confidence : 1;
     heardEl.textContent = t('checkHeard') + ' “' + result.transcript + '”';
     if (confidence < CONFIDENCE_THRESHOLD) {
       el.className = 'check-result fail'; el.textContent = t('checkLowConfidence') + ' (' + confidence.toFixed(2) + ')';
