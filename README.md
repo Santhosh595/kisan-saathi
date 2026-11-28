@@ -91,6 +91,16 @@ data **with its date** → SAMPLE DATA; LLM down → rule-based. Rate limiting
 (per-IP), 8s timeouts and price caching keep costs bounded. No audio stored,
 no transcripts logged, keys server-side only and never sent to the browser.
 
+### Slips, accents and confidence 0
+The parser is deliberately tolerant. Romanised/misheard words such as
+`kollar tamato belee`, `nashikk kandy bhav kiti`, `lakhnow gehu bhav kya`,
+`wheet bhav lakhnow` and `onins bhav nashik` resolve to the right crop, mandi
+and language via expanded synonym tables plus `difflib` fuzzy matching. Chrome
+often reports speech confidence as **0** ("not supplied"); the app does not
+treat that as a failure — it checks whether a real intent/entity was found. A
+genuine low score (`0 < confidence < 0.6`) still triggers the honest retry.
+What was understood is shown next to the mic (`Understood: …`).
+
 ## 3. Three demo combos (typed input works without a mic)
 
 1. **Karnataka / tomato / ಕನ್ನಡ:** type `Kolar tomato bele` → confirm ✓ →
@@ -152,7 +162,7 @@ languages, mandis, no secrets), `POST /api/parse`, `POST /api/recommend`,
 `POST /api/knowledge`, `POST /api/stt`, `POST /api/tts`, `GET /`.
 `app/parsing.py` (language/intent/entities/fuzzy), `app/recommend.py` (pure
 rules), `app/knowledge.py` (KB + disclaimer), `app/integrations.py` (live APIs,
-timeouts, cache, fallbacks). `tests/` = 58 pytest cases, including one per demo
+timeouts, cache, fallbacks). `tests/` = 63 pytest cases, including one per demo
 slice, Devanagari disambiguation and MSP handling.
 
 ## 7. Environment variables
