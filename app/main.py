@@ -311,14 +311,14 @@ async def stt_endpoint(file: UploadFile, language_code: str = Form(default="kn-I
         )
     audio = await file.read()  # audio is forwarded in-memory only; never stored or logged
     lang_code = language_code if language_code.endswith("-IN") else integrations.LANG_TO_SARVAM.get(language_code, "kn-IN")
-    transcript = await integrations.sarvam_stt(audio, file.filename or "audio.webm", file.content_type, lang_code)
-    if transcript is None:
+    result = await integrations.sarvam_stt(audio, file.filename or "audio.webm", file.content_type, lang_code)
+    if result is None:
         return JSONResponse(
             status_code=503,
             content={"detail": "Sarvam speech-to-text unavailable, falling back to demo mode.",
                      "fallback": "browser_speech"},
         )
-    return {"transcript": transcript, "language_code": lang_code}
+    return result
 
 
 @app.post("/api/tts")
