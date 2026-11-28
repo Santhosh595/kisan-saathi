@@ -41,6 +41,15 @@
       <!-- live interim recognition text, shown while speaking -->
       <p class="live-text" id="liveText" hidden></p>
       <p class="hint" id="hintText"></p>
+      <!-- guided voice self-check: speak a phrase, repeat it, see an honest PASS/FAIL -->
+      <button type="button" class="big secondary check-btn" id="voiceCheckBtn"></button>
+      <section class="card voice-check" id="voiceCheckCard" hidden>
+        <p class="check-phrase" id="checkPhrase"></p>
+        <p class="check-result" id="checkResult"></p>
+        <p class="check-heard" id="checkHeard"></p>
+        <p class="source" id="checkNote"></p>
+        <button type="button" class="big secondary" id="checkAgainBtn"></button>
+      </section>
     </section>
 
     <!-- typed input always works -->
