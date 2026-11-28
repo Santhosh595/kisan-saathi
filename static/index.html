@@ -35,6 +35,11 @@
       <button type="button" class="mic" id="micBtn" aria-label="Speak">
         <span class="mic-icon" aria-hidden="true">🎤</span>
       </button>
+      <!-- live microphone level from getUserMedia + AnalyserNode -->
+      <div class="mic-meter" id="micMeter" hidden><div class="mic-meter-fill" id="micMeterFill"></div></div>
+      <p class="mic-status" id="micStatus" hidden></p>
+      <!-- live interim recognition text, shown while speaking -->
+      <p class="live-text" id="liveText" hidden></p>
       <p class="hint" id="hintText"></p>
     </section>
 
@@ -107,6 +112,21 @@
       <button type="button" class="big secondary" id="anythingBtn"></button>
     </section>
   </main>
+
+  <!-- diagnostics: open the app at /?debug=1 -->
+  <section class="debug" id="debugPanel" hidden aria-label="Voice diagnostics">
+    <h2>Voice debug</h2>
+    <dl>
+      <dt>Browser</dt><dd id="dbgBrowser">—</dd>
+      <dt>SpeechRecognition</dt><dd id="dbgSupport">—</dd>
+      <dt>Mic permission</dt><dd id="dbgPermission">—</dd>
+      <dt>Selected language</dt><dd id="dbgLang">—</dd>
+      <dt>Last error</dt><dd id="dbgError">—</dd>
+      <dt>Recognition language used</dt><dd id="dbgUsedLang">—</dd>
+    </dl>
+    <button type="button" class="big secondary" id="testMicBtn">Test mic (en / hi / kn / mr / te)</button>
+    <pre id="debugResults">Not run yet.</pre>
+  </section>
 
   <!-- visible disclaimer -->
   <footer class="disclaimer" id="disclaimer"></footer>
