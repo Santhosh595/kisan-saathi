@@ -2,6 +2,24 @@
 
 One-screen explanations of every module. All code is hand-written for this prototype.
 
+## Round 2 changes (multi-state / multi-crop)
+- **data/states.json** holds states → districts → mandis + spellings; **data/crops.json**
+  holds crop, unit, `storable`, `is_msp_crop`, synonyms and emoji. Python no longer
+  hardcodes Kolar or tomato: `app/main.py` loads both registries and passes them to
+  parsing and recommendation. `app/parsing.py::extract_location` finds district/state;
+  the UI asks once and stores `ks_state` / `ks_district` in browser localStorage.
+- **data/sample_prices.json** has three labelled SAMPLE DATA slices (Karnataka/Kolar/
+  tomato, UP/Lucknow/wheat, Maharashtra/Nashik/onion), 7 days each. Missing slice →
+  no data message, never guessed numbers.
+- **Marathi** uses Devanagari like Hindi; `data/synonyms.json` keyword lists decide
+  (`language_disambiguation`), English remains the fallback when unsure. Browser
+  voice codes include `mr-IN`. All added translations are flagged
+  "not native-speaker reviewed".
+- **`app/recommend.py` stays pure** and adds `msp_advice` for MSP crops. Every
+  `msp_value` in the registry is `null` with `verify_flag: true`: the app tells the
+  farmer to check the official MSP. If a caller ever supplies a real value, a price
+  near/below it adds "check official procurement". Non-MSP crops keep old rules.
+
 ---
 
 ## app/main.py
