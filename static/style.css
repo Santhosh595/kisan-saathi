@@ -129,6 +129,8 @@ html, body {
 .result-action { font-size: 28px; margin: 0; text-transform: uppercase; }
 .result-mandi { font-size: 22px; font-weight: 700; margin: 8px 0 4px; }
 .result-reason { font-size: 18px; margin: 8px 0; }
+.msp-note { font-size: 17px; font-weight: 600; color: var(--amber); background: #fff8ec; border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+.msp-note[hidden] { display: none; }
 
 .price-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 .price-pill {
