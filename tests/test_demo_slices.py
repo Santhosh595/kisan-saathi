@@ -123,24 +123,51 @@ def test_msp_near_or_below_when_value_supplied():
 
 
 def test_no_slice_never_fabricates_prices():
-    payload = integrations._sample_payload(state="Uttar Pradesh", district="Kanpur", crop="wheat")
+    # Meerut is in the registry but has no SAMPLE DATA slice.
+    payload = integrations._sample_payload(state="Uttar Pradesh", district="Meerut", crop="wheat")
     assert payload["mandis"] == []
     assert payload["data_date"] is None
     assert payload["fallback_reason"]
-    rec = recommend.recommend(payload["mandis"], crop="wheat", place="Kanpur")
+    rec = recommend.recommend(payload["mandis"], crop="wheat", place="Meerut")
     assert rec["ok"] is False and rec["mandi_table"] == []
 
 
 # ------------------------------------------------------------------ registry-driven data
-def test_registries_cover_three_slices():
+def test_registries_cover_all_slices():
     assert {s["name"] for s in STATES} == {"Karnataka", "Uttar Pradesh", "Maharashtra"}
     assert {c["name"] for c in CROPS} == {"tomato", "wheat", "onion"}
     assert {(s["state"], s["district"], s["crop"]) for s in SAMPLE["slices"]} == {
         ("Karnataka", "Kolar", "tomato"),
+        ("Karnataka", "Chikkaballapur", "tomato"),
         ("Uttar Pradesh", "Lucknow", "wheat"),
+        ("Uttar Pradesh", "Kanpur", "wheat"),
         ("Maharashtra", "Nashik", "onion"),
+        ("Maharashtra", "Pune", "onion"),
     }
     for s in SAMPLE["slices"]:
         for m in s["mandis"]:
             assert len(m["prices_7d"]) == 7
             assert all(isinstance(p["price"], (int, float)) and p["price"] > 0 for p in m["prices_7d"])
+
+
+def test_extra_slices_are_usable():
+    for state, district, crop in [
+        ("Karnataka", "Chikkaballapur", "tomato"),
+        ("Uttar Pradesh", "Kanpur", "wheat"),
+        ("Maharashtra", "Pune", "onion"),
+    ]:
+        payload = slice_for(state, district, crop)
+        assert payload["fallback_reason"] is None
+        assert payload["data_date"] == "2026-11-27"
+        rec = recommend.recommend(payload["mandis"], crop=crop, place=district,
+                                  baseline_mandi=district)
+        assert rec["ok"] and rec["action"] == recommend.ACTION_SELL_TODAY
+
+
+def test_second_payment_rights_entry():
+    from app import knowledge
+    kb = load("knowledge_base.json")
+    ans = knowledge.answer_query("no receipt and unexplained deduction", kb, lang="en")
+    assert ans["matched"] and ans["id"] == "payment_receipt_deduction"
+    assert ans["source_name"] and ans["last_checked"] and ans["verify_flag"] is True
+    assert ans["disclaimer"].endswith("your local Raitha Samparka Kendra.")
