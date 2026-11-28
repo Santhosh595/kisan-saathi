@@ -258,23 +258,46 @@ async def get_prices(state: str | None = None, district: str | None = None,
 
 # ---------------------------------------------------------------- Sarvam voice
 async def sarvam_stt(audio_bytes: bytes, filename: str, content_type: str | None,
-                     language_code: str) -> str | None:
-    """Proxy audio to Sarvam speech-to-text. None on any failure. Audio not stored."""
+                     language_code: str) -> dict | None:
+    """Proxy audio to Sarvam speech-to-text (saaras:v4, current REST API).
+
+    Returns {transcript, language_code, detected_language, language_probability}
+    or None on any failure. Audio is forwarded in memory only, never stored.
+    """
     key = sarvam_key()
     if not key:
         return None
+    mime = (content_type or "audio/webm").split(";")[0].strip().lower()
+    codec = "webm" if "webm" in mime else (
+        "wav" if "wav" in mime or "x-wav" in mime or "wave" in mime else
+        "mp3" if "mp3" in mime or "mpeg" in mime else None
+    )
+    form = {
+        "language_code": language_code,
+        "model": "saaras:v4",
+        "mode": "transcribe",
+    }
+    if codec:
+        form["input_audio_codec"] = codec
     try:
         async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_SECONDS) as client:
             resp = await client.post(
                 SARVAM_STT_URL,
                 headers={"api-subscription-key": key},
                 files={"file": (filename or "audio.webm", audio_bytes, content_type or "audio/webm")},
-                data={"language_code": language_code, "model": "saarika:v2.5"},
+                data=form,
             )
             resp.raise_for_status()
             body = resp.json()
-        transcript = body.get("transcript") or body.get("text") or ""
-        return transcript.strip() or None
+        transcript = str(body.get("transcript") or "").strip()
+        if not transcript:
+            return None
+        return {
+            "transcript": transcript,
+            "language_code": language_code,
+            "detected_language": body.get("language_code"),
+            "language_probability": body.get("language_probability"),
+        }
     except Exception:
         return None
 
@@ -290,11 +313,10 @@ async def sarvam_tts(text: str, target_language_code: str) -> bytes | None:
                 SARVAM_TTS_URL,
                 headers={"api-subscription-key": key, "Content-Type": "application/json"},
                 json={
-                    "inputs": [text[:1500]],
-                    "target_language_code": target_language_code,
-                    "speaker": "anushka",
-                    "model": "bulbul:v2",
-                    "enable_preprocessing": True,
+                    "text": text[:1500],
+                    "language_code": target_language_code,
+                    "speaker": "simran_en_customer",
+                    "model": "bulbul:v4-flash",
                 },
             )
             resp.raise_for_status()
@@ -302,7 +324,7 @@ async def sarvam_tts(text: str, target_language_code: str) -> bytes | None:
         audios = body.get("audios") or []
         if not audios:
             return None
-        return base64.b64decode(audios[0])
+        return base64.b64decode("".join(audios))
     except Exception:
         return None
 
