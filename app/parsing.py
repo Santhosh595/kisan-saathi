@@ -49,8 +49,32 @@ def match_keyword(text_lower: str, keyword: str) -> bool:
     return kw in text_lower
 
 
-def _matches_any(text_lower: str, keywords) -> bool:
-    return any(match_keyword(text_lower, kw) for kw in keywords)
+def _matches_any(text_lower: str, keywords, fuzzy: bool = False) -> bool:
+    if any(match_keyword(text_lower, kw) for kw in keywords):
+        return True
+    if not fuzzy:
+        return False
+    # Slips / misheard romanised words: "belee", "bhaav", "tometo", "kolaar"
+    ascii_kws = [str(k).lower() for k in keywords
+                 if str(k).isascii() and len(str(k)) >= 3 and " " not in str(k)]
+    for token in re.split(r"[\s,]+", text_lower):
+        token = token.strip("-'?")
+        if len(token) < 3:
+            continue
+        if difflib.get_close_matches(token, ascii_kws, n=1, cutoff=0.82):
+            return True
+    return False
+
+
+def _strip_suffix(token: str) -> str:
+    """Remove common spoken case-markers from romanised words before fuzzy matching."""
+    suffixes = ("allige", "yalli", "alli", "madhe", "mein", "wala", "wali",
+                "indda", "nalli", "kadu", "undi", "te", "lo", "la", "le",
+                "me", "ke", "ki", "ka", "ce", "cha", "chi", "se", "ta")
+    for suf in suffixes:
+        if token.endswith(suf) and len(token) >= len(suf) + 3:
+            return token[:-len(suf)]
+    return token
 
 
 def normalize(text: str) -> str:
@@ -77,6 +101,21 @@ def _script_counts(text: str) -> dict[str, int]:
 def _keyword_hits(norm: str, words) -> int:
     """Count distinct disambiguation keywords present in a normalized utterance."""
     return sum(1 for kw in (words or []) if match_keyword(norm, str(kw).lower()))
+
+
+def _fuzzy_list_hit(norm: str, words, cutoff: float = 0.82) -> bool:
+    """True if a spoken token closely matches a romanised language keyword."""
+    candidates = [str(k).lower() for k in (words or [])
+                  if len(str(k)) >= 3 and " " not in str(k)]
+    if not candidates:
+        return False
+    for token in re.split(r"[\s,]+", norm):
+        token = _strip_suffix(token.strip("-'"))
+        if len(token) < 3:
+            continue
+        if difflib.get_close_matches(token, candidates, n=1, cutoff=cutoff):
+            return True
+    return False
 
 
 def detect_language(text: str, romanized_kannada=None, lang_hint: str | None = None,
@@ -110,11 +149,14 @@ def detect_language(text: str, romanized_kannada=None, lang_hint: str | None = N
         if lang_hint in ("hi", "mr"):
             return lang_hint
         return "hi"  # legacy default for Devanagari when no keyword distinguishes
-    # Latin-only: romanised keyword lists. Fall back to English if unsure.
+    # Latin-only: romanised keyword lists (including slips). Fall back to English if unsure.
     norm = normalize(text)
     dis = disambiguation or {}
-    if _keyword_hits(norm, dis.get("roman_mr")) > 0:
-        return "mr"
+    # Marathi and Kannada have distinctive markers; check them before Hindi/Telugu.
+    for key, code in (("roman_mr", "mr"), ("kn", "kn"), ("roman_hi", "hi"), ("roman_te", "te")):
+        words = (romanized_kannada or []) if key == "kn" else dis.get(key)
+        if _keyword_hits(norm, words) > 0 or _fuzzy_list_hit(norm, words):
+            return code
     words = set(norm.split())
     for kw in (romanized_kannada or []):
         kw = str(kw).lower().strip()
@@ -122,6 +164,8 @@ def detect_language(text: str, romanized_kannada=None, lang_hint: str | None = N
             continue
         if kw in words or match_keyword(norm, kw):
             return "kn"
+    if _keyword_hits(norm, dis.get("roman_kn")) > 0 or _fuzzy_list_hit(norm, dis.get("roman_kn")):
+        return "kn"
     if lang_hint in LANGUAGES:
         return lang_hint
     return "en"
@@ -146,7 +190,7 @@ def extract_intent(text: str, synonyms: dict) -> str:
     if not norm:
         return "unknown"
     for intent in ("scheme", "payment_problem", "out_of_scope", "sell_or_wait", "price"):
-        if _matches_any(norm, _all_keywords(kw, intent)):
+        if _matches_any(norm, _all_keywords(kw, intent), fuzzy=True):
             return intent
     return "unknown"
 
@@ -226,12 +270,12 @@ def extract_crop(text: str, synonyms: dict, crops: list | None = None):
     for s, canon in sorted(syns.items(), key=lambda kv: len(kv[0]), reverse=True):
         if match_keyword(norm, s):
             return canon
-    # fuzzy match tokens against synonyms
+    # fuzzy match tokens against synonyms (tolerant of slips / mispronunciation)
     for token in re.split(r"[\s,]+", norm):
-        token = token.strip("-'")
+        token = _strip_suffix(token.strip("-'"))
         if len(token) < 3:
             continue
-        hit = fuzzy_match(token, list(syns.keys()))
+        hit = fuzzy_match(token, list(syns.keys()), cutoff=0.74)
         if hit:
             return syns[hit]
     return None
@@ -257,10 +301,10 @@ def extract_place(text: str, synonyms: dict, canonical_mandis=None, states=None)
     variant_names = [v for v, _ in all_variants]
     variant_to_canon = {v: c for v, c in all_variants}
     for token in re.split(r"[\s,]+", norm):
-        token = token.strip("-'")
+        token = _strip_suffix(token.strip("-'"))
         if len(token) < 3:
             continue
-        hit = fuzzy_match(token, variant_names)
+        hit = fuzzy_match(token, variant_names, cutoff=0.74)
         if hit:
             return variant_to_canon[hit]
     return None
@@ -379,7 +423,9 @@ def parse_utterance(text: str, synonyms: dict, canonical_mandis=None,
     state = location["state"] or state_from_place
     district = location["district"] or district_from_place
     quantity = extract_quantity(text, synonyms)
-    confidence_ok = (confidence is None) or (confidence >= CONFIDENCE_THRESHOLD)
+    # Chrome often reports confidence 0 (= not supplied). Treat 0/None as
+    # unknown, not 'unclear'; the parser must still find a real intent/entity.
+    confidence_ok = (confidence is None) or (confidence == 0) or (confidence >= CONFIDENCE_THRESHOLD)
     # a clear scheme/payment question needs no crop or place
     topical = intent in ("scheme", "payment_problem", "out_of_scope")
     understood = topical or (intent != "unknown") or crop is not None or place is not None
@@ -392,6 +438,7 @@ def parse_utterance(text: str, synonyms: dict, canonical_mandis=None,
         "district": district,
         "quantity": quantity,
         "confidence": confidence,
+        "confidence_reported": bool(confidence and confidence > 0),
         "confidence_ok": bool(confidence_ok),
         "understood": bool(understood and confidence_ok and text.strip() != ""),
     }
