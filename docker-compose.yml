@@ -1,0 +1,15 @@
+# Kisan Saathi - one service, port 8000, NO API keys required.
+# Starts with no .env file; env_file is optional.
+#   docker compose up --build
+# then open http://localhost:8000
+services:
+  kisan-saathi:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+    restart: unless-stopped
