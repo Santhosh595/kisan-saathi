@@ -15,6 +15,9 @@ Show: mic button, language chips (kn/te/hi/mr/en), **"Demo mode, sample data"**,
 key-not-set notice, disclaimer, and the one-time district prompt.
 
 ## 0:30–2:00 — Live flow (90s)
+0. **Voice check** (first, 10s): tap **Check voice**, hear and read the phrase,
+   repeat it aloud → PASS/FAIL with exactly what was heard (Google Chrome
+   speech service, internet needed). This proves voice before the main demo.
 1. **District** (first open): say "Kolar" or tap 📍 Kolar. Stored in browser
    localStorage only. Mic pulses, greeting spoken.
 2. **Karnataka / tomato / Kannada** (≈30s): type or say `Kolar tomato bele`
