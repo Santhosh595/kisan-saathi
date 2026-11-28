@@ -1,14 +1,16 @@
-# Kisan Saathi (ಕಿಸಾನ್ ಸಾಥಿ)
+# Kisan Saathi (किसान साथी / किसान साथी)
 
 **Repo:** https://github.com/Santhosh595/kisan-saathi
 
-**Voice-first assistant for small tomato farmers in Kolar district, Karnataka.**
-Ask — by voice or by tapping — *where and when to sell your tomato*, get a clear
-SELL TODAY / WAIT / GO TO [mandi] answer with reasons, plus basic scheme and
-payment-rights questions. Works offline-first in **demo mode with no API keys**.
+**Voice-first "where and when to sell" assistant for small farmers.** Round 2 demo
+slice covers three farmer contexts — **Karnataka / Kannada / tomato (Kolar)**,
+**Uttar Pradesh / Hindi / wheat (Lucknow)** and **Maharashtra / Marathi / onion
+(Nashik)** — driven by data files, not hardcoded in code. ONE core flow only:
+voice (or typed/tapped) question → confirmation → colour-coded advice card with
+7-day chart, top-3 mandis, source + date, replay/share, then "Anything else?".
+Scheme and payment-rights questions come from a local knowledge base only.
 
-Kannada (primary), Telugu, Hindi, English — with code-mixing. One large mic
-button; typed input and tap-to-choose always work. Spoken answer == shown text.
+**Voice is primary.** Typing and tapping are fallbacks. No API keys are needed.
 
 ---
 
@@ -21,196 +23,125 @@ docker compose up --build
 # open http://localhost:8000
 ```
 
-That's it. **No `.env` file is needed** — the app starts with no API keys in
-demo mode. (Compose `env_file` is marked optional.)
+`docker compose up` also works: no `.env` file, no real keys. If a live feature
+needs a key, the UI shows **"API key not set, running in demo mode"** and keeps
+working with browser speech + SAMPLE DATA.
 
-**Quick typed demo (no mic needed):** type `Kolar tomato bele` → confirm ✓ →
-SELL TODAY card in Kannada (the UI follows the utterance language); then type
-`PMFBY crop insurance scheme` → knowledge answer with source, date and helpline.
-Native script works too: `ನಾಳೆ ಕೋಲಾರಲ್ಲಿ ಟೊಮೆಟೊ ಬೆಲೆ ಎಷ್ಟು?`.
-See [DEMO_SCRIPT.md](DEMO_SCRIPT.md) for the full 3-minute script.
+Without Docker: `pip install -r requirements.txt` then
+`uvicorn app.main:app --host 0.0.0.0 --port 8000`.
 
-Running without Docker (Python 3.11+):
+Tests: `pytest -q` (or `docker compose exec kisan-saathi pytest -q`).
 
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 8000
-```
+## 2. Demo mode vs live mode
 
-Run the tests:
-
-```bash
-pytest -q                      # local
-docker compose exec kisan-saathi pytest -q   # inside the container
-```
-
----
-
-## 2. Demo mode (default, no keys)
-
-With **no keys set** the app is fully usable:
-
-- Voice input: **browser Web Speech API** (`SpeechRecognition`, lang `kn-IN` /
-  `te-IN` / `hi-IN` / `en-IN`, user-selectable language chips). Low recognition
-  confidence (<0.6), empty transcript, or nothing understood → *"I couldn't hear
-  clearly, please say it again closer to the phone"* + retry; after 2 consecutive
-  failures a **tap-to-choose** screen with crop + mandi icons. Typed input always
-  works. If your browser has no SpeechRecognition, typing/tap still works.
-- Voice output: **browser `speechSynthesis`**. If the device has no voice for
-  the selected language, the text is shown prominently plus a
-  *"voice not available on this device"* note.
-- Prices: `data/sample_prices.json`, **labelled "SAMPLE DATA"** (7 days of
-  placeholder tomato modal prices per quintal for Kolar, Chintamani,
-  Srinivaspur, Mulbagal, Bengaluru-Yeshwanthpur). Source + date always shown.
-- Scheme / payment answers: **only** from `data/knowledge_base.json`, never the
-  open web, with source, last-checked date, "verify on the official site", and
-  the disclaimer below.
-- Status banner shows **"Demo mode, sample data"**, and a
-  **"API key not set, running in demo mode"** notice.
-- `POST /api/stt` / `POST /api/tts` return **HTTP 501** with a clear JSON
-  message (`"fallback": "browser_speech"`) that the frontend handles by falling
-  back to browser speech.
-
-Any missing key **never crashes the app**.
-
-### Live mode (optional keys)
-
-Copy `.env.example` → `.env`, fill in values, restart. Keys are read **server-side
-only from environment variables**; they are never sent to the browser, never
-logged, and `.env` is git-ignored.
-
-| Key | Effect when set |
-|---|---|
-| `SARVAM_API_KEY` | **Sarvam** speech-to-text + text-to-speech via `POST /api/stt` / `POST /api/tts`. On any Sarvam error/timeout → automatic fallback to browser speech + visible note. |
-| `DATA_GOV_API_KEY` | **Agmarknet** mandi prices from the data.gov.in resource (timeout + fallback). Status banner shows **"Live: Sarvam voice / Agmarknet data (date)"**. On error → last cached data with its date → sample data. |
-| `OPENAI_API_KEY` | Optional LLM enrichment of intent parsing. **Rule-based parsing always remains the fallback**; any LLM error/timeout is ignored. |
-| `TRANSPORT_THRESHOLD` | Rupees/quintal; GO TO rule threshold. Default **150**. |
-| `AGMARKNET_RESOURCE_ID`, `AGMARKNET_STATE`, `OPENAI_MODEL`, `DATA_DIR` | Optional overrides. |
-
----
-
-## 3. The core flow (one end-to-end path)
-
-1. **Greeting** spoken in the selected language; mic button pulses.
-2. Farmer speaks/types, e.g. `Naale Kolar-alli tomato bele eshtu?`.
-3. **Language detection** per utterance (Unicode ranges: Kannada U+0C80–U+0CFF,
-   Telugu U+0C00–U+0C7F, Devanagari U+0900–U+097F, else English; romanised
-   Kannada keyword list; dominant script wins; code-mixed accepted; reply in
-   dominant language).
-4. **Rule-based intent + entity extraction**: intent `price`, `sell_or_wait`,
-   `scheme`, `payment_problem`, `out_of_scope`; crop **tomato** only; mandi;
-   quantity (kg/quintal/tonne). Keyword + synonym tables per language
-   (`data/synonyms.json`), **fuzzy matching** (`difflib`). Optional LLM if keyed.
-5. **Exactly one follow-up** if crop or mandi is missing; default place **Kolar**
-   if the farmer agrees. **Confirm before acting**: repeat crop + mandi (and any
-   quantity), big **✓ / ✗**, yes/no by voice.
-6. Per mandi, modal price per quintal, last 7 days: **today**, **7-day average**,
-   **trend** (rising/falling/flat; **±3% over 3 days**).
-7. **Recommendation** (pure, tested `app/recommend.py::recommend`):
-   - **GO TO** — a nearby mandi today ≥ Kolar today + `TRANSPORT_THRESHOLD` (150).
-   - **SELL TODAY** — today ≥ 7-day average and trend not rising.
-   - **WAIT 2-3 days** — trend rising **and** farmer can store (asked once).
-   - **SELL TODAY** otherwise ("prices are weak" note).
-   One-sentence reason always. Kolar baseline.
-8. **Answer spoken <20s + identical shown content**: big colour-coded card, small
-   inline-SVG 7-day chart (no CDN), top-3 mandis, **replay**, **copy/share
-   summary**, **source + date**, **"Anything else?"**.
-9. Scheme/payment follow-ups answered **only** from the knowledge base.
-10. Ends with *"Anything else?"* + button.
-
-### Out of scope
-"I can help with selling price, schemes and payment problems for now" + helpline.
-### Data/network failure
-Cached or sample data **with its date**; guessed numbers are never shown; missing
-data says so.
-
----
-
-## 4. Architecture
-
-Single FastAPI + uvicorn container; plain HTML + CSS + vanilla JS static files;
-JSON data files; **no database, no build step, no npm**.
-
-```
-app/
-  main.py          FastAPI app, endpoints, per-IP rate limit, static hosting, no secret leaks
-  parsing.py       language detection, intent + entity extraction, fuzzy matching, confirmation
-  recommend.py     PURE recommendation engine (trend + 4 rules), no I/O, no keys, fully tested
-  knowledge.py     knowledge_base.json loading + matching + exact disclaimer
-  integrations.py  Sarvam STT/TTS, data.gov.in Agmarknet, optional OpenAI; timeouts; caching; fallbacks
-static/
-  index.html  style.css  app.js    voice UI + state machine (kn/te/hi/en strings, inline SVG chart)
-data/
-  sample_prices.json    SAMPLE DATA, 7 days x 5 mandis, INR/quintal
-  knowledge_base.json   5 entries: tomato price support, PMFBY, PM-Kisan, e-NAM, payment rights
-  synonyms.json         per-language keyword + synonym + romanised-Kannada tables
-tests/  pytest: recommend rules, language detection, intent extraction, fuzzy matching
-```
-
-### HTTP API
-| Method | Path | Purpose |
+| | Demo (default, no keys) | Live (optional keys) |
 |---|---|---|
-| GET | `/api/health` | status, mode, which integrations are active (no secrets) |
-| GET | `/api/config` | safe public config: languages, mandis, threshold, confirmation words, disclaimer |
-| POST | `/api/parse` | text → `{lang, intent, crop, place, quantity, confidence_ok, understood}` |
-| POST | `/api/recommend` | `{crop, place, can_store}` → recommendation + mandi table + source/date + fallback info |
-| POST | `/api/knowledge` | query → KB entry (localized) + source + disclaimer, or `matched:false` |
-| POST | `/api/stt` | multipart audio → Sarvam STT; **501** in demo mode |
-| POST | `/api/tts` | `{text, lang}` → Sarvam TTS audio; **501** in demo mode |
-| GET | `/` | UI |
+| Voice in | Browser Web Speech API: `kn-IN`, `hi-IN`, `mr-IN`, `te-IN`, `en-IN` (chips; microphone) | Sarvam STT through `POST /api/stt` |
+| Voice out | Browser `speechSynthesis`; if voice/lang unsupported: **"voice not available on this device"** note + same text shown | Sarvam TTS through `POST /api/tts`; on error falls back to browser speech |
+| Prices | `data/sample_prices.json`, **clearly labelled SAMPLE DATA**, 7 days × 5/3/5 mandis with dates | Agmarknet via `DATA_GOV_API_KEY`, timeout + cache |
+| LLM | Rule-based parsing only | Optional OpenAI enrichment; rule-based path always works |
 
-### Fallback chain (documented)
-- **Sarvam down / key missing** → browser Web Speech API + speechSynthesis;
-  `POST /api/stt|tts` 501 handled client-side; visible status note.
-- **Agmarknet down / key missing** → last cached data **with its date** →
-  sample data **labelled**; `fallback_reason` returned. Never guessed numbers.
-- **LLM down / key missing** → pure rule-based parsing.
-- **Costs rising** → simple per-IP **rate limit** (`429`), **request timeouts**
-  (8s), **response caching** for price lookups (TTL 300s + last-good), no audio
-  storage, no transcript logging.
+Status banner: **"Demo mode, sample data"** or **"Live: Sarvam voice / Agmarknet data (date)"**.
+`POST /api/stt` and `/api/tts` return **HTTP 501** when no key is set
+(`{"fallback": "browser_speech"}`), which the UI handles.
 
----
+**Fallback chain:** Sarvam down → browser speech; Agmarknet down → last cached
+data **with its date** → SAMPLE DATA; LLM down → rule-based. Rate limiting
+(per-IP), 8s timeouts and price caching keep costs bounded. No audio stored,
+no transcripts logged, keys server-side only and never sent to the browser.
 
-## 5. Knowledge base & disclaimer
+## 3. Three demo combos (typed input works without a mic)
 
-`data/knowledge_base.json` — 5 entries (tomato price support, PMFBY crop
-insurance, PM-Kisan, e-NAM, payment rights for trader delay/weight cheating),
-each with `id`, `titles`, 2-3 plain sentences in **en/kn/te/hi**, `source_name`,
-`source_url`, `last_checked`, `verify_flag`, keywords. **No invented rupee
-amounts, dates or eligibility rules**; descriptions are qualitative; "verify on
-the official site". **Tomato is not an MSP crop**; state/central market
-intervention or price-stabilisation schemes *may* exist — check your local
-agriculture office.
+1. **Karnataka / tomato / ಕನ್ನಡ:** type `Kolar tomato bele` → confirm ✓ →
+   SELL TODAY card, today ₹2010 vs 7-day avg ₹1975, source + date + SAMPLE DATA.
+2. **Uttar Pradesh / wheat / हिन्दी:** type `कल लखनऊ में गेहूँ की कीमत क्या है?`
+   → SELL TODAY + **"check official MSP"** note (wheat is an MSP crop; no MSP
+   amount is stored).
+3. **Maharashtra / onion / मराठी:** type `नाशिकमध्ये कांद्याचा भाव किती आहे?`
+   → SELL TODAY with "prices are weak" note (falling trend).
 
-**Tomato price support note + every scheme/legal answer ends with:**
-> This is information, not legal advice. For your case contact the Kisan Call
-> Centre 1800-180-1551 or your local Raitha Samparka Kendra.
+Location is asked **once** by voice ("which district?") or tap-to-choose on first
+open and stored in **browser localStorage only** (`ks_state`, `ks_district`,
+`ks_lang`); the server stores no user data. Mandis and crop icons come from the
+registries. Changing a spoken district updates it.
 
-A visible disclaimer is shown in the UI. Scheme questions are answered **only**
-from the local knowledge base; the app **never browses the open web**.
+## 4. Registries and data files
 
----
+- `data/states.json` — states, language codes, districts, mandis per district,
+  name synonyms. Adds Marathi spellings. No location logic in Python.
+- `data/crops.json` — crop, unit, `storable`, `is_msp_crop`, multilingual
+  synonyms and emoji. **`msp_value` is `null` for every crop**, with
+  `verify_flag: true` and a "check official MSP" note — no invented MSP numbers,
+  dates or eligibility rules.
+- `data/sample_prices.json` — 3 labelled SAMPLE DATA slices (state/district/crop),
+  7 days of modal prices per quintal. Missing slice → honest "no sample price
+  data" result, never guessed numbers.
+- `data/knowledge_base.json` — scheme/payment answers in en/kn/te/hi/**mr**,
+  source, last_checked, verify flag and the exact disclaimer + helpline
+  **1800-180-1551**. Includes a generic "check official MSP" entry. Tomato is
+  **not** an MSP crop; state/central intervention schemes may exist — ask your
+  local agriculture office.
+- `data/synonyms.json` — intent keywords, confirmation words, units, romanised
+  Kannada/Marathi and Hindi↔Marathi Devanagari disambiguation lists.
 
-## 6. Safety & privacy
-- Keys **server-side only**, from env vars; `.env.example` (empty) committed,
-  `.env` git-ignored; `grep` confirms no secrets in repo.
-- Simple per-IP rate limit; request timeouts; price caching.
-- **No audio stored; no transcripts logged by default.**
-- All user text rendered escaped (DOM `textContent`, no `innerHTML` injection).
+All human translations are flagged **`"not native-speaker reviewed"`** in the
+data and `/api/config`. If language is unsure (no script, no distinguishing
+keyword), detection falls back to English.
 
-## 7. Limitations (honest)
-- Hackathon **one core flow**, not a full product; crop = tomato only; Kolar focus.
-- Price data in demo mode is **SAMPLE DATA**, not live; live mode needs keys and
-  hasn't been verified against the real Sarvam/Agmarknet/OpenAI services offline
-  (field names are best-effort; robust fallbacks). Knowledge base couldn't be
-  re-verified online here; entries are qualitative + `verify_flag`.
-- Machine translations (kn/te/hi) not reviewed by native speakers.
-- Browser voice quality/availability varies; patchy data/noise handled by retry +
-  tap-to-choose, not perfect recognition. Mandi synonym/fuzzy matching is heuristic.
-- In-memory rate limit + cache (per process); no database; no persistence.
-- **Not legal/financial advice.**
+## 5. Recommendation (pure function, `app/recommend.py`)
 
-## 8. Demo
-See **[DEMO_SCRIPT.md](DEMO_SCRIPT.md)** for a 3-minute script.
-Per-module explanations for viva: **[docs/EXPLAIN.md](docs/EXPLAIN.md)**.
+Per mandi: modal price per quintal, last 7 days → today, 7-day average, trend
+(±3% over 3 days). Rules in order:
+1. **GO TO** a nearby mandi today ≥ baseline mandi + `TRANSPORT_THRESHOLD` (150).
+2. **SELL TODAY** if today ≥ 7-day average and trend is not rising.
+3. **WAIT 2-3 days** if trend rising **and** farmer can store (asked once).
+4. **SELL TODAY** otherwise ("prices are weak" note).
+For **MSP crops**, advice is unchanged plus an extra `msp_advice`: with MSP
+`null`, say to check the official MSP; if a caller supplies a real value and the
+price is near/below it, advise checking official procurement. One-sentence
+reason. Non-MSP crops keep the original logic.
+
+## 6. Architecture
+
+Single FastAPI/uvicorn Docker container; static HTML/CSS/vanilla JS; JSON files;
+no database, no build step, no npm, no CDN (inline SVG chart).
+
+`app/main.py` endpoints: `GET /api/health`, `GET /api/config` (registries,
+languages, mandis, no secrets), `POST /api/parse`, `POST /api/recommend`,
+`POST /api/knowledge`, `POST /api/stt`, `POST /api/tts`, `GET /`.
+`app/parsing.py` (language/intent/entities/fuzzy), `app/recommend.py` (pure
+rules), `app/knowledge.py` (KB + disclaimer), `app/integrations.py` (live APIs,
+timeouts, cache, fallbacks). `tests/` = 58 pytest cases, including one per demo
+slice, Devanagari disambiguation and MSP handling.
+
+## 7. Environment variables
+
+All are listed with placeholder values in **`.env.example`** (committed, no real
+keys). Placeholders are treated as "not set". `.env` is git-ignored.
+
+| Variable | Purpose |
+|---|---|
+| `SARVAM_API_KEY` | Sarvam STT/TTS; empty → browser speech |
+| `DATA_GOV_API_KEY` | Agmarknet live prices; empty → SAMPLE DATA |
+| `AGMARKNET_RESOURCE_ID` | data.gov.in resource override |
+| `AGMARKNET_STATE` | state filter override (default Karnataka) |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | optional LLM enrichment; rule-based fallback |
+| `TRANSPORT_THRESHOLD` | GO TO threshold, ₹/quintal (default 150) |
+| `DATA_DIR`, `PORT` | data path (Docker `/data`) and port (8000) |
+
+## 8. Safety, limitations, unverified
+- No secrets in repo or git history; keys read only from env server-side;
+  per-IP rate limit; timeouts; cache; no audio/transcript storage; escaped DOM.
+- Hackathon prototype: 3 demo slices only; other districts/states have registry
+  entries but **no sample prices** (the app says so). One crop flow at a time.
+- **SAMPLE DATA prices are placeholders**, not market quotes. No MSP amount,
+  scheme amount or eligibility rule is stored anywhere.
+- **Unverified here:** Sarvam/Agmarknet/OpenAI live calls (no keys/network in the
+  build environment; field names best-effort), native-speaker quality of
+  translations, microphone/SpeechRecognition voice support per browser
+  (typed/tap fallback always works), official-site re-verification of scheme
+  text (`verify_flag: true`).
+- **Not legal or financial advice** — disclaimer shown in UI and on every
+  scheme/legal answer.
+
+See `DEMO_SCRIPT.md` (3-minute script) and `docs/EXPLAIN.md` (viva notes).
