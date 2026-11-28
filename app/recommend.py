@@ -1,6 +1,6 @@
 """Recommendation engine: pure, deterministic, no I/O, no API keys.
 
-Rules (all per mandi, tomato, modal price per quintal, 7-day series):
+Rules (all per mandi, any registered crop, modal price per quintal, 7-day series):
 
   today      = latest price
   avg_7d     = mean of available prices (up to 7 days)
@@ -17,6 +17,10 @@ Rules (all per mandi, tomato, modal price per quintal, 7-day series):
                   (caller asks once) with provisional action SELL_TODAY.
   4. SELL TODAY - otherwise; 'prices are weak' note when today < 7-day average.
 
+MSP crops: the existing advice is unchanged, but an extra `msp_advice` is added.
+No MSP amount is stored in this demo (msp_value is always null): we tell the
+farmer to check the official MSP. If a real value is supplied by a caller and
+today's price is near/below it, we advise checking official procurement.
 Always exactly one sentence of reason. Never fabricates numbers: mandis with no
 usable price series are dropped; empty data -> error result, not guessed numbers.
 """
@@ -111,10 +115,12 @@ def mandi_stats(mandi: dict) -> dict | None:
 
 def recommend(mandis, crop: str = "tomato", place: str | None = None,
               can_store=None, transport_threshold: float = TRANSPORT_THRESHOLD_DEFAULT,
-              baseline_mandi: str = BASELINE_MANDI) -> dict:
+              baseline_mandi: str = BASELINE_MANDI, is_msp_crop: bool = False,
+              msp_value=None, msp_note: str | None = None) -> dict:
     """Pure recommendation. `mandis`: list of {mandi, prices_7d:[{date,price}...]}.
 
     can_store: True / False / None (None => needs_can_store when trend rising).
+    msp_value is never invented: None means 'check the official MSP'.
     """
     place = (place or baseline_mandi or "").strip()
     stats = []
@@ -128,6 +134,10 @@ def recommend(mandis, crop: str = "tomato", place: str | None = None,
             "ok": False, "action": None, "crop": crop, "place": place,
             "reason": "No price data available right now; please check again later.",
             "reason_key": "no_data", "mandi_table": [], "top3": [], "needs_can_store": False,
+            "is_msp_crop": is_msp_crop, "msp_value": None,
+            "msp_reason_key": "msp_check_official" if is_msp_crop else None,
+            "msp_advice": (msp_note or "Official MSP is not stored here; check the official MSP and procurement option.")
+                          if is_msp_crop else None,
         }
 
     def find(name):
@@ -196,6 +206,25 @@ def recommend(mandis, crop: str = "tomato", place: str | None = None,
             if can_store is None and trend == "rising":
                 needs_can_store = True
 
+    # ---- MSP handling: no invented amounts; advice is in addition to the sale rule
+    msp_reason_key, msp_advice = None, None
+    if is_msp_crop:
+        if msp_value is None:
+            msp_reason_key = "msp_check_official"
+            msp_advice = (msp_note or "Official MSP is not stored here; check the official MSP and procurement option.")
+        else:
+            try:
+                official = float(msp_value)
+                if chosen["today"] <= official * 1.05:
+                    msp_reason_key = "msp_near_or_below"
+                    msp_advice = "Today's price is near or below the official MSP; check the official procurement option."
+                else:
+                    msp_reason_key = "msp_above"
+                    msp_advice = "Today's price is above the official MSP; you may also check official procurement terms."
+            except (TypeError, ValueError):
+                msp_reason_key = "msp_check_official"
+                msp_advice = "Official MSP is not available; check the official MSP and procurement option."
+
     src_series = chosen["series"]
     return {
         "ok": True,
@@ -222,4 +251,8 @@ def recommend(mandis, crop: str = "tomato", place: str | None = None,
         # comparison + chart data
         "mandi_table": public_table,
         "top3": public_table[:3],
+        "is_msp_crop": is_msp_crop,
+        "msp_value": msp_value if is_msp_crop else None,
+        "msp_reason_key": msp_reason_key,
+        "msp_advice": msp_advice,
     }
