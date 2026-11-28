@@ -92,6 +92,30 @@ html, body {
 
 .hint { color: var(--muted); font-size: 18px; min-height: 1.5em; }
 
+/* live mic level meter (getUserMedia + AnalyserNode) */
+.mic-meter {
+  width: 240px; max-width: 80%; height: 14px;
+  margin: 6px auto; border: 2px solid var(--green-dark);
+  border-radius: 999px; background: #fff; overflow: hidden;
+}
+.mic-meter[hidden], .mic-status[hidden], .live-text[hidden] { display: none; }
+.mic-meter-fill { height: 100%; width: 0%; background: var(--green); transition: width 80ms linear; }
+.mic-status { color: var(--red); font-weight: 600; font-size: 15px; margin: 4px 0; }
+.live-text { min-height: 1.4em; font-size: 18px; font-weight: 600; color: var(--green-dark); }
+
+.debug {
+  max-width: 760px; margin: 16px auto; padding: 16px;
+  border: 2px dashed var(--border); border-radius: 14px; background: #fff;
+  font-size: 15px;
+}
+.debug[hidden] { display: none; }
+.debug h2 { font-size: 19px; margin: 0 0 8px; }
+.debug dl { display: grid; grid-template-columns: 220px 1fr; gap: 4px 10px; margin: 0 0 12px; }
+.debug dt { font-weight: 700; }
+.debug dd { margin: 0; overflow-wrap: anywhere; }
+.debug pre { white-space: pre-wrap; background: #f4f7f4; padding: 10px; border-radius: 10px; max-height: 320px; overflow: auto; }
+@media (max-width: 480px) { .debug dl { grid-template-columns: 1fr; } }
+
 .type-area { margin: 8px 0 16px; }
 .type-area form { display: flex; gap: 8px; }
 .type-input {
