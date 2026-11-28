@@ -191,6 +191,88 @@ const STRINGS = {
   },
 };
 
+// ------------------------------------------------------------------ voice errors (local language + English)
+// Honest, specific messages. Nothing here fakes a successful recognition.
+const VOICE_MESSAGES = {
+  en: {
+    'not-allowed': 'Microphone is blocked, allow it in the address bar',
+    'service-not-allowed': 'Microphone permission was refused by the browser',
+    'audio-capture': 'No microphone found, or it is being used by another app',
+    'no-speech': 'No sound detected, check your microphone',
+    network: 'Speech service unreachable, use Google Chrome and check internet',
+    'language-not-supported': 'This language is not supported by your browser, use tap or type',
+    aborted: 'Listening stopped, please try again',
+    'error-default': 'Voice input failed, use tap or type',
+    'trying-hi': 'Trying Hindi recognition now',
+    'trying-en': 'Trying English recognition now',
+    'used-hi': 'Used Hindi recognition',
+    'used-en': 'Used English recognition',
+  },
+  kn: {
+    'not-allowed': 'ಮೈಕ್ರೊಫೋನ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ; ವಿಳಾಸ ಪಟ್ಟಿಯಲ್ಲಿ ಅನುಮತಿ ನೀಡಿ',
+    'service-not-allowed': 'ಬ್ರೌಸರ್ ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಿದೆ',
+    'audio-capture': 'ಮೈಕ್ರೊಫೋನ್ ಕಂಡುಬಂದಿಲ್ಲ ಅಥವಾ ಬೇರೆ ಆಪ್ ಬಳಸುತ್ತಿದೆ',
+    'no-speech': 'ಶಬ್ದ ಕಂಡುಬಂದಿಲ್ಲ; ಮೈಕ್ರೊಫೋನ್ ಪರಿಶೀಲಿಸಿ',
+    network: 'ಧ್ವನಿ ಸೇವೆ ಸಿಗಲಿಲ್ಲ; Google Chrome ಬಳಸಿ ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ',
+    'language-not-supported': 'ಈ ಭಾಷೆ ಬ್ರೌಸರ್ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ; ಒತ್ತಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ',
+    aborted: 'ಆಲಿಸುವುದು ನಿಲ್ಲಿಸಲಾಯಿತು; ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
+    'error-default': 'ಧ್ವನಿ ಇನ್‍ಪುಟ್ ವಿಫಲ; ಒತ್ತಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ',
+    'trying-hi': 'ಹಿಂದಿ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದೇನೆ',
+    'trying-en': 'ಇಂಗ್ಲಿಷ್ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದೇನೆ',
+    'used-hi': 'ಹಿಂದಿ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಬಳಸಲಾಯಿತು',
+    'used-en': 'ಇಂಗ್ಲಿಷ್ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಬಳಸಲಾಯಿತು',
+  },
+  te: {
+    'not-allowed': 'మైక్రోఫోన్ నిరోధించబడింది; చిరునామా పట్టీలో అనుమతి ఇవ్వండి',
+    'service-not-allowed': 'బ్రౌజర్ మైక్రోఫోన్ అనుమతిని తిరస్కరించింది',
+    'audio-capture': 'మైక్రోఫోన్ కనుక్కోలేదు లేదా మరో యాప్ వాడుతోంది',
+    'no-speech': 'శబ్దం రాలేదు; మైక్రోఫోన్ తనిఖీ చేయండి',
+    network: 'వాయిస్ సర్వీస్ అందలేదు; Google Chrome వాడి ఇంటర్నెట్ తనిఖీ చేయండి',
+    'language-not-supported': 'ఈ భాష బ్రౌజర్\u200Cకు మద్దతు లేదు; నొక్కండి లేదా టైప్ చేయండి',
+    aborted: 'వినడం ఆగిపోయింది; మళ్లీ ప్రయత్నించండి',
+    'error-default': 'వాయిస్ ఇన్\u200Cపుట్ విఫలమైంది; నొక్కండి లేదా టైప్ చేయండి',
+    'trying-hi': 'హిందీ వాయిస్ గుర్తింపు ప్రయత్నిస్తున్నాను',
+    'trying-en': 'ఇంగ్లీష్ వాయిస్ గుర్తింపు ప్రయత్నిస్తున్నాను',
+    'used-hi': 'హిందీ వాయిస్ గుర్తింపు వాడాను',
+    'used-en': 'ఇంగ్లీష్ వాయిస్ గుర్తింపు వాడాను',
+  },
+  hi: {
+    'not-allowed': 'माइक्रोफ़ोन ब्लॉक है; एड्रेस बार में अनुमति दें',
+    'service-not-allowed': 'ब्राउज़र ने माइक्रोफ़ोन की अनुमति नहीं दी',
+    'audio-capture': 'माइक्रोफ़ोन नहीं मिला या दूसरा ऐप उसका उपयोग कर रहा है',
+    'no-speech': 'कोई आवाज़ नहीं मिली; माइक्रोफ़ोन जाँचें',
+    network: 'वॉइस सेवा नहीं मिली; Google Chrome इस्तेमाल करें और इंटरनेट जाँचें',
+    'language-not-supported': 'यह भाषा ब्राउज़र समर्थित नहीं है; दबाएँ या टाइप करें',
+    aborted: 'सुनना रोक दिया गया; फिर कोशिश करें',
+    'error-default': 'वॉइस इनपुट विफल; दबाएँ या टाइप करें',
+    'trying-hi': 'हिंदी वॉइस पहचान आज़मा रहा हूँ',
+    'trying-en': 'अंग्रेज़ी वॉइस पहचान आज़मा रहा हूँ',
+    'used-hi': 'हिंदी वॉइस पहचान इस्तेमाल की गई',
+    'used-en': 'अंग्रेज़ी वॉइस पहचान इस्तेमाल की गई',
+  },
+  mr: {
+    'not-allowed': 'मायक्रोफोन अडवला आहे; पत्त्याच्या पट्टीत परवानगी द्या',
+    'service-not-allowed': 'ब्राउझरने मायक्रोफोनची परवानगी नाकारली',
+    'audio-capture': 'मायक्रोफोन सापडला नाही किंवा दुसरा अॅप वापरत आहे',
+    'no-speech': 'आवाज आली नाही; मायक्रोफोन तपासा',
+    network: 'व्हॉइस सेवा मिळाली नाही; Google Chrome वापरा व इंटरनेट तपासा',
+    'language-not-supported': 'ही भाषा ब्राउझरला समर्थित नाही; दाबा किंवा टाइप करा',
+    aborted: 'ऐकणे थांबवले; पुन्हा प्रयत्न करा',
+    'error-default': 'व्हॉइस इनपुट अयशस्वी; दाबा किंवा टाइप करा',
+    'trying-hi': 'हिंदी व्हॉइस ओळख पुन्हा करत आहे',
+    'trying-en': 'इंग्रजी व्हॉइस ओळख पुन्हा करत आहे',
+    'used-hi': 'हिंदी व्हॉइस ओळख वापरली',
+    'used-en': 'इंग्रजी व्हॉइस ओळख वापरली',
+  },
+};
+
+function voiceMsg(key) {
+  const en = VOICE_MESSAGES.en[key] || VOICE_MESSAGES.en['error-default'];
+  if (lang === 'en') return en;
+  const local = (VOICE_MESSAGES[lang] || {})[key];
+  return local ? local + ' — ' + en : en;
+}
+
 // ------------------------------------------------------------------ state
 let lang = localStorage.getItem('ks_lang') || 'kn';
 if (!STRINGS[lang]) lang = 'kn';
@@ -207,6 +289,18 @@ let lastSummary = '';
 let forceBrowserSpeech = false;
 let listening = false;
 let recognition = null;
+
+// voice diagnostics / recognition robustness
+let recognitionLang = null;        // language code currently being tried
+let recognitionUsed = null;        // language code of the last successful attempt
+let recognitionAttempt = 0;        // 0 = chosen language, 1 = fallback language
+let noSpeechRetries = 0;
+let silenceTimer = null;
+let attemptToken = 0;              // stale events from a stopped recognition are ignored
+let userStopped = false;
+let lastMicError = '';
+let meterStream = null, meterCtx = null, meterRaf = null;
+let sttRecorder = null, sttChunks = [], sttTimer = null;
 
 const $ = (id) => document.getElementById(id);
 const t = (key, vars) => {
@@ -323,81 +417,281 @@ async function speak(text) {
   browserSpeak(text);
 }
 
-// ------------------------------------------------------------------ speech input
-function setupRecognition() {
+// ------------------------------------------------------------------ speech input (real errors only)
+function speechSupported() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+
+function setLiveText(text) {
+  const el = $('liveText'); if (!el) return;
+  el.textContent = text || ''; el.hidden = !text;
+}
+function setMicStatus(text) {
+  const el = $('micStatus'); if (!el) return;
+  el.textContent = text || ''; el.hidden = !text;
+}
+function errorCodeToKey(code) {
+  const known = ['not-allowed', 'service-not-allowed', 'audio-capture', 'no-speech',
+                 'network', 'language-not-supported', 'aborted'];
+  return known.includes(code) ? code : 'error-default';
+}
+function showVoiceError(code, detail) {
+  const key = errorCodeToKey(code);
+  let msg = voiceMsg(key);
+  if (key === 'error-default' && detail) msg += ' (' + detail + ')';
+  lastMicError = msg;
+  const b = $('voiceBanner'); if (b) { b.hidden = false; b.textContent = msg; }
+  $('hintText').textContent = msg;
+  setMicStatus('');
+  debugUpdate();
+  return msg;
+}
+
+// ---- mic level meter: getUserMedia + AnalyserNode (no audio is stored)
+function mediaErrorKey(err) {
+  const n = (err && err.name) || '';
+  if (['NotAllowedError', 'PermissionDeniedError', 'SecurityError'].includes(n)) return 'not-allowed';
+  if (['NotFoundError', 'DevicesNotFoundError', 'NotReadableError', 'TrackStartError',
+       'OverconstrainedError'].includes(n)) return 'audio-capture';
+  return 'error-default';
+}
+async function startMeter() {
+  const meter = $('micMeter');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    setMicStatus(t('noVoiceSupport'));
+    return false;
+  }
+  try {
+    meterStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) { stopMeter(); return true; } // recognition can still work without a meter
+    meterCtx = new Ctx();
+    const source = meterCtx.createMediaStreamSource(meterStream);
+    const analyser = meterCtx.createAnalyser();
+    analyser.fftSize = 512;
+    source.connect(analyser);
+    const data = new Uint8Array(analyser.fftSize);
+    if (meter) meter.hidden = false;
+    const tick = () => {
+      analyser.getByteTimeDomainData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
+      const level = Math.sqrt(sum / data.length);
+      const fill = $('micMeterFill');
+      if (fill) fill.style.width = Math.min(100, Math.round(level * 350)) + '%';
+      meterRaf = requestAnimationFrame(tick);
+    };
+    tick();
+    return true;
+  } catch (err) {
+    const key = mediaErrorKey(err);
+    lastMicError = voiceMsg(key) + ' (' + (err && err.name ? err.name : 'getUserMedia') + ')';
+    setMicStatus(lastMicError);
+    debugUpdate();
+    return false;
+  }
+}
+function stopMeter() {
+  if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; }
+  if (meterStream) { meterStream.getTracks().forEach(tr => tr.stop()); meterStream = null; }
+  if (meterCtx) { try { meterCtx.close(); } catch (e) {} meterCtx = null; }
+  const meter = $('micMeter'); if (meter) { meter.hidden = true; }
+  const fill = $('micMeterFill'); if (fill) fill.style.width = '0%';
+}
+
+// ---- generic failure handling: specific error -> no-speech retry once -> language fallback -> STT fallback
+let errorHandled = false, finalReceived = false;
+
+function clearSilence() { if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; } }
+function armSilence(ms) {
+  clearSilence();
+  silenceTimer = setTimeout(() => {
+    if (!finalReceived && !errorHandled) handleFailure('no-speech');
+  }, ms);
+}
+function cleanStop() {
+  attemptToken += 1; clearSilence(); stopMeter(); setLiveText('');
+  if (recognition) {
+    try { recognition.onresult = null; recognition.onerror = null; recognition.onend = null; recognition.abort(); } catch (e) {}
+    recognition = null;
+  }
+  if (sttTimer) { clearTimeout(sttTimer); sttTimer = null; }
+  listening = false; $('micBtn').classList.remove('listening');
+}
+function fallbackLang() {
+  const chosen = SPEECH_LANGS[lang] || 'en-IN';
+  return (chosen === 'hi-IN' || chosen === 'en-IN') ? 'en-IN' : 'hi-IN';
+}
+function handleFailure(code) {
+  if (errorHandled) return;
+  errorHandled = true;
+  const msg = showVoiceError(code, code);
+  cleanStop();
+  if (code === 'no-speech' && noSpeechRetries < 1) {
+    noSpeechRetries += 1;
+    setTimeout(() => startRecognition(recognitionLang || (SPEECH_LANGS[lang] || 'en-IN'), recognitionAttempt), 400);
+    return;
+  }
+  if (recognitionAttempt === 0) {
+    const code2 = fallbackLang();
+    recognitionAttempt = 1;
+    setMicStatus(voiceMsg(code2 === 'en-IN' ? 'trying-en' : 'trying-hi'));
+    setTimeout(() => startRecognition(code2, 1), 600);
+    return;
+  }
+  debugLog('recognition failed: ' + msg + ' -> MediaRecorder STT');
+  recordAndTranscribe();
+}
+
+async function parseAlternative(alt) {
+  try {
+    return await api('/api/parse', {
+      text: alt.transcript, confidence: alt.confidence, lang_hint: lang,
+    });
+  } catch (e) { return null; }
+}
+function setupRecognition(code, token) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return null;
   const r = new SR();
-  r.interimResults = false; r.maxAlternatives = 3; r.continuous = false;
-  r.lang = SPEECH_LANGS[lang] || 'en-IN';
-  r.onresult = (event) => {
-    const result = event.results[event.results.length - 1];
-    const best = result[0] || { transcript: '', confidence: 0 };
-    let transcript = (best.transcript || '').trim();
-    let confidence = typeof best.confidence === 'number' ? best.confidence : 1;
-    if (!transcript && result.length > 1) { transcript = (result[1].transcript || '').trim(); confidence = 1; }
-    handleUserText(transcript, confidence);
+  r.continuous = false; r.interimResults = true; r.maxAlternatives = 3; r.lang = code;
+  r.onstart = () => { if (token !== attemptToken) return; debugEvent('onstart ' + code); armSilence(9000); };
+  r.onaudiostart = () => { if (token !== attemptToken) return; debugEvent('onaudiostart ' + code); };
+  r.onspeechstart = () => { if (token !== attemptToken) return; debugEvent('onspeechstart ' + code); armSilence(12000); };
+  r.onspeechend = () => { if (token !== attemptToken) return; debugEvent('onspeechend ' + code); };
+  r.onaudioend = () => { if (token !== attemptToken) return; debugEvent('onaudioend ' + code); stopMeter(); };
+  r.onresult = async (event) => {
+    if (token !== attemptToken) return;
+    armSilence(12000);
+    let interim = '';
+    const candidates = [];
+    for (let i = 0; i < event.results.length; i++) {
+      const result = event.results[i];
+      if (result.isFinal) {
+        for (let j = 0; j < result.length; j++) {
+          const alt = {
+            transcript: (result[j].transcript || '').trim(),
+            confidence: typeof result[j].confidence === 'number' ? result[j].confidence : 1,
+          };
+          if (!alt.transcript) continue;
+          const parsed = await parseAlternative(alt);
+          candidates.push({ ...alt, parsed });
+          debugEvent('onresult alt' + j + ' conf=' + alt.confidence + ' text=' + alt.transcript.slice(0, 60));
+        }
+      } else if (result[0]) {
+        interim = (result[0].transcript || '').trim();
+      }
+    }
+    if (interim) setLiveText(interim + ' …');
+    if (!candidates.length) return;
+    // first alternative that parses to an intent; otherwise first non-empty, honestly
+    const stageNeedsNoIntent = ['confirm', 'can_store'].includes(stage);
+    const chosen = candidates.find(c => c.parsed && (c.parsed.understood || stageNeedsNoIntent))
+                || candidates[0];
+    finalReceived = true;
+    recognitionUsed = code;
+    recognitionLang = code;
+    lastMicError = '';
+    const banner = $('voiceBanner'); if (banner) banner.hidden = true;
+    if (recognitionAttempt === 1) setMicStatus(voiceMsg(code === 'en-IN' ? 'used-en' : 'used-hi'));
+    setLiveText(chosen.transcript);
+    debugUpdate();
+    cleanStop();
+    if (chosen.parsed && chosen.parsed.confidence_ok === false) {
+      onUnclear(voiceMsg('no-speech'));
+      return;
+    }
+    handleUserText(chosen.transcript, chosen.confidence, chosen.parsed);
   };
-  r.onerror = () => { stopListening(); onUnclear(); };
-  r.onend = () => stopListening();
+  r.onerror = (event) => {
+    if (token !== attemptToken) return;
+    const code = event.error || 'error-default';
+    debugEvent('onerror ' + code);
+    if (code === 'aborted' && userStopped) { cleanStop(); return; }
+    handleFailure(code);
+  };
+  r.onend = () => {
+    if (token !== attemptToken) return;
+    debugEvent('onend');
+    if (!finalReceived && !errorHandled && !userStopped) handleFailure('no-speech');
+  };
   return r;
 }
 
-function stopListening() { listening = false; $('micBtn').classList.remove('listening'); }
-
-function startBrowserListening() {
-  if (!recognition) recognition = setupRecognition();
-  if (!recognition) { // browser lacks SpeechRecognition: typed input + tap-to-choose always work
-    const msg = t('noVoiceSupport');
-    $('voiceBanner').hidden = false; $('voiceBanner').textContent = msg;
-    $('hintText').textContent = msg; showTapChoose(); return;
-  }
-  try {
-    recognition.lang = SPEECH_LANGS[lang] || 'en-IN';
-    listening = true; $('micBtn').classList.add('listening');
-    $('hintText').textContent = t('listening');
-    recognition.start();
-  } catch (e) { stopListening(); }
+async function startRecognition(code, attempt) {
+  cleanStop();
+  const token = attemptToken;
+  userStopped = false; errorHandled = false; finalReceived = false;
+  recognitionLang = code; recognitionAttempt = attempt;
+  listening = true; $('micBtn').classList.add('listening');
+  $('hintText').textContent = t('listening');
+  setMicStatus('');
+  debugUpdate();
+  if (!await startMeter()) { handleFailure('audio-capture'); return; }
+  recognition = setupRecognition(code, token);
+  if (!recognition) { debugLog('SpeechRecognition unsupported -> MediaRecorder STT'); recordAndTranscribe(); return; }
+  try { recognition.start(); }
+  catch (e) { handleFailure('audio-capture'); }
 }
 
-// live mode: record with MediaRecorder -> POST /api/stt (Sarvam); fallback to browser speech
-let mediaRecorder = null, audioChunks = [], recording = false;
-async function sarvamListen() {
-  if (recording) {
-    recording = false; $('micBtn').classList.remove('listening');
-    if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
-    return;
+// ---- MediaRecorder fallback: up to ~8s audio forwarded to /api/stt; never stored
+async function recordAndTranscribe() {
+  cleanStop();
+  if (!await startMeter()) { onUnclear(voiceMsg('audio-capture')); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    stopMeter(); onUnclear(t('noVoiceSupport')); return;
   }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    audioChunks = [];
-    mediaRecorder = new MediaRecorder(stream);
-    mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
-    mediaRecorder.onstop = async () => {
-      stream.getTracks().forEach(tr => tr.stop());
-      const blob = new Blob(audioChunks, { type: (mediaRecorder.mimeType || 'audio/webm') });
-      try {
-        const fd = new FormData();
-        fd.append('file', blob, 'audio.webm');
-        fd.append('language_code', SPEECH_LANGS[lang] || 'kn-IN');
-        const resp = await fetch('/api/stt', { method: 'POST', body: fd });
-        if (!resp.ok) throw new Error('stt ' + resp.status);
-        const data = await resp.json();
-        handleUserText((data.transcript || '').trim(), 1);
-      } catch (e) {
-        forceBrowserSpeech = true; // Sarvam down -> browser speech fallback
-        setBanner(t('demoMode') + ' (Sarvam voice unavailable)');
-        startBrowserListening();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (err) { stopMeter(); onUnclear(voiceMsg(mediaErrorKey(err))); return; }
+  sttChunks = [];
+  try { sttRecorder = new MediaRecorder(stream); }
+  catch (e) { stream.getTracks().forEach(tr => tr.stop()); stopMeter(); onUnclear(voiceMsg('audio-capture')); return; }
+  sttRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) sttChunks.push(e.data); };
+  sttRecorder.onstop = async () => {
+    stopMeter(); clearSilence();
+    stream.getTracks().forEach(tr => tr.stop());
+    listening = false; $('micBtn').classList.remove('listening');
+    if (!sttChunks.length) { onUnclear(voiceMsg('no-speech')); return; }
+    const blob = new Blob(sttChunks, { type: sttRecorder.mimeType || 'audio/webm' });
+    const fd = new FormData();
+    fd.append('file', blob, 'audio.webm');
+    fd.append('language_code', SPEECH_LANGS[lang] || 'en-IN');
+    try {
+      const resp = await fetch('/api/stt', { method: 'POST', body: fd });
+      if (resp.status === 501) {
+        const data = await resp.json().catch(() => ({}));
+        onUnclear((data.detail || voiceMsg('error-default')) + ' — ' + t('noVoiceSupport'));
+        return;
       }
-    };
-    mediaRecorder.start(); recording = true; $('micBtn').classList.add('listening');
-  } catch (e) { startBrowserListening(); }
+      if (!resp.ok) { onUnclear(voiceMsg('network') + ' (' + resp.status + ')'); return; }
+      const data = await resp.json();
+      const text = (data.transcript || '').trim();
+      if (!text) { onUnclear(voiceMsg('no-speech')); return; }
+      recognitionUsed = data.detected_language || data.language_code || SPEECH_LANGS[lang];
+      setMicStatus('STT: ' + recognitionUsed); debugUpdate();
+      handleUserText(text, 1);
+    } catch (e) { onUnclear(voiceMsg('network')); }
+  };
+  sttRecorder.start();
+  listening = true; $('micBtn').classList.add('listening');
+  $('hintText').textContent = t('listening');
+  sttTimer = setTimeout(() => {
+    try { if (sttRecorder && sttRecorder.state !== 'inactive') sttRecorder.stop(); } catch (e) {}
+  }, 8000);
 }
 
 function onMicClick() {
-  if (config && config.sarvam_active && !forceBrowserSpeech) { sarvamListen(); return; }
-  if (listening) { try { recognition.stop(); } catch (e) {} stopListening(); return; }
-  startBrowserListening();
+  if (listening) {
+    userStopped = true;
+    if (sttRecorder && sttRecorder.state === 'recording') {
+      try { sttRecorder.stop(); } catch (e) {}
+    } else cleanStop();
+    $('hintText').textContent = voiceMsg('aborted');
+    return;
+  }
+  noSpeechRetries = 0; recognitionAttempt = 0;
+  // Live mode prefers Sarvam STT; without a key /api/stt returns 501 honestly.
+  if (config && config.sarvam_active && !forceBrowserSpeech) { recordAndTranscribe(); return; }
+  startRecognition(SPEECH_LANGS[lang] || 'en-IN', 0);
 }
 
 // ------------------------------------------------------------------ confirmation words
@@ -410,11 +704,11 @@ function isYes(text) {
 }
 
 // ------------------------------------------------------------------ unclear / retry + tap-to-choose
-function onUnclear() {
-  stopListening();
+function onUnclear(reasonText) {
+  cleanStop();
   failures += 1;
   clearResults(); $('schemeCard').hidden = true;
-  const msg = t('retry');
+  const msg = reasonText || t('retry');
   $('hintText').textContent = msg;
   speak(msg);
   $('retryArea').hidden = false; $('retryBtn').textContent = t('retryBtn');
@@ -471,7 +765,7 @@ function showAnythingElse() {
 }
 
 // ------------------------------------------------------------------ main handler
-async function handleUserText(rawText, confidence) {
+async function handleUserText(rawText, confidence, preparsed) {
   const text = (rawText || '').trim();
   $('micBtn').classList.remove('listening'); $('hintText').textContent = t('hint');
 
@@ -483,10 +777,14 @@ async function handleUserText(rawText, confidence) {
   if (stage === 'confirm') { await handleConfirmation(text); return; }
   if (stage === 'can_store') { await handleCanStore(text); return; }
 
-  let parsed;
-  try { parsed = await api('/api/parse', { text, confidence, lang_hint: lang }); }
-  catch (e) { onUnclear(); return; }
+  let parsed = preparsed || null;
+  if (!parsed) {
+    try { parsed = await api('/api/parse', { text, confidence, lang_hint: lang }); }
+    catch (e) { onUnclear(); return; }
+  }
 
+  // a successful parse clears any earlier voice-error banner
+  if (parsed.understood) { lastMicError = ''; const b = $('voiceBanner'); if (b) b.hidden = true; debugUpdate(); }
   // always reply in the language actually used (dominant script / romanised kn / mr)
   if (parsed.lang && STRINGS[parsed.lang] && parsed.lang !== lang) { lang = parsed.lang; applyLang(); }
 
@@ -836,6 +1134,75 @@ async function refreshStatus() {
   } catch (e) { setBanner(t('demoMode')); }
 }
 
+// ------------------------------------------------------------------ /?debug=1 diagnostics
+const DEBUG_ON = new URLSearchParams(window.location.search).has('debug');
+let debugLines = [];
+function debugLog(msg) {
+  debugLines.push(String(msg));
+  const pre = $('debugResults');
+  if (DEBUG_ON && pre) pre.textContent = debugLines.slice(-25).join('\n');
+}
+function debugEvent(msg) { debugLog('event: ' + msg); }
+function browserName() {
+  const ua = navigator.userAgent;
+  if (/Edg\//.test(ua)) return 'Microsoft Edge';
+  if (/Chrome\//.test(ua)) return 'Google Chrome / Chromium';
+  if (/Firefox\//.test(ua)) return 'Mozilla Firefox';
+  if (/Safari\//.test(ua)) return 'Apple Safari';
+  return 'unknown';
+}
+async function debugUpdate() {
+  if (!DEBUG_ON) return;
+  const set = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+  set('dbgBrowser', browserName());
+  set('dbgSupport', speechSupported() ? 'supported' : 'NOT supported');
+  set('dbgLang', lang + ' (' + (SPEECH_LANGS[lang] || '') + ')');
+  set('dbgError', lastMicError || 'none');
+  set('dbgUsedLang', recognitionUsed || 'none');
+  try {
+    const res = await navigator.permissions.query({ name: 'microphone' });
+    set('dbgPermission', res.state);
+    res.onchange = () => debugUpdate();
+  } catch (e) { set('dbgPermission', 'unknown'); }
+}
+async function testMicLanguages() {
+  const codes = ['en-IN', 'hi-IN', 'kn-IN', 'mr-IN', 'te-IN'];
+  const results = [];
+  for (const code of codes) {
+    let line = code + ': ';
+    if (!speechSupported()) {
+      line += voiceMsg('language-not-supported');
+      results.push(line); debugLog(line); continue;
+    }
+    results.push(line + 'listening 4 seconds…');
+    debugLog(line + 'starting');
+    const heard = await new Promise(resolve => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let r;
+      try { r = new SR(); } catch (e) { resolve(voiceMsg('audio-capture')); return; }
+      r.continuous = false; r.interimResults = false; r.maxAlternatives = 1; r.lang = code;
+      let done = false;
+      const finish = (text) => {
+        if (done) return; done = true; clearTimeout(timer);
+        try { r.onresult = null; r.onerror = null; r.onend = null; r.abort(); } catch (e) {}
+        resolve(text);
+      };
+      const timer = setTimeout(() => finish(voiceMsg('no-speech')), 4000);
+      r.onresult = (e) => {
+        const txt = ((e.results[0] && e.results[0][0] && e.results[0][0].transcript) || '').trim();
+        finish(txt ? 'heard: ' + txt : voiceMsg('no-speech'));
+      };
+      r.onerror = (e) => finish(voiceMsg(e.error || 'error-default'));
+      r.onend = () => finish(voiceMsg('no-speech'));
+      try { r.start(); } catch (e) { finish(voiceMsg('audio-capture')); }
+    });
+    results[results.length - 1] = code + ': ' + heard;
+    debugLog(code + ': ' + heard);
+  }
+  debugUpdate();
+  return results;
+}
+
 // ------------------------------------------------------------------ language
 function applyLang() {
   document.documentElement.lang = lang;
@@ -850,7 +1217,7 @@ function applyLang() {
   $('disclaimer').textContent = t('disclaimer');
   $('confirmYes').setAttribute('aria-label', t('yes')); $('confirmNo').setAttribute('aria-label', t('no'));
   $('storeYes').setAttribute('aria-label', t('yes')); $('storeNo').setAttribute('aria-label', t('no'));
-  if (recognition) recognition.lang = SPEECH_LANGS[lang] || 'en-IN';
+  debugUpdate();
   refreshStatus();
 }
 function setLang(l) { lang = l; localStorage.setItem('ks_lang', l); applyLang(); speak(t('greeting')); }
@@ -870,6 +1237,12 @@ async function init() {
   $('replayBtn').addEventListener('click', () => { try { window.speechSynthesis.cancel(); } catch (e) {} speak(lastResultSpoken); });
   $('shareBtn').addEventListener('click', shareSummary);
   $('anythingBtn').addEventListener('click', () => { const g = t('greeting'); resetConversation(); speak(g); });
+  if (DEBUG_ON) {
+    $('debugPanel').hidden = false;
+    $('testMicBtn').addEventListener('click', () => testMicLanguages());
+    debugLog('debug mode on; browser=' + browserName());
+    debugUpdate();
+  }
   // greeting on open + pulsing mic; ask district ONCE if none saved in localStorage
   $('micBtn').classList.add('pulse'); $('hintText').textContent = t('hint');
   if (!selectedDistrict) askDistrictQuestion(); else speak(t('greeting'));
