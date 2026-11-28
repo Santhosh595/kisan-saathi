@@ -1,0 +1,286 @@
+[
+  {
+    "id": "tomato_price_support",
+    "titles": {
+      "en": "Price support for tomato",
+      "kn": "ಟೊಮೆಟೊಗೆ ಬೆಲೆ ಆಧಾರ",
+      "te": "టమాటాకు ధరా సహాయం",
+      "hi": "टमाटर के लिए मूल्य सहायता"
+    },
+    "texts": {
+      "en": [
+        "Tomato is not an MSP crop; the Minimum Support Price does not cover tomato.",
+        "Some state or central market-intervention or price-stabilisation schemes for tomato may exist.",
+        "Ask your local agriculture office, Raitha Samparka Kendra, or Krishi Vigyan Kendra for current schemes; verify on the official site."
+      ],
+      "kn": [
+        "ಟೊಮೆಟೊಗೆ ಕನಿಷ್ಠ ಬೆಂಬಲ ಬೆಲೆ (MSP) ಅನ್ವಯಿಸುವುದಿಲ್ಲ; ಟೊಮೆಟೊ MSP ಬೆಳೆಯಲ್ಲ.",
+        "ಟೊಮೆಟೊಗೆ ರಾಜ್ಯ ಅಥವಾ ಕೇಂದ್ರ ಮಾರುಕಟ್ಟೆ ಮಧ್ಯಸ್ಥಿಕೆ ಅಥವಾ ಬೆಲೆ ಸ್ಥಿರತೆ ಯೋಜನೆಗಳು ಇರಬಹುದು.",
+        "ಪ್ರಸ್ತುತ ಯೋಜನೆಗಳಿಗೆ ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿ, ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಅಥವಾ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರವನ್ನು ಕೇಳಿ; ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+      ],
+      "te": [
+        "టమాటాకు MSP (కనిష్ట మద్దతు ధర) వర్తించదు; టమాటా MSP పంట కాదు.",
+        "టమాటాకు రాష్ట్ర లేదా కేంద్ర మార్కెట్ జోక్యం లేదా ధర స్థిరీకరణ పథకాలు ఉండవచ్చు.",
+        "ప్రస్తుత పథకాల కోసం స్థానిక వ్యవసాయ కార్యాలయం, రైతు సంపర్క కేంద్రం లేదా కృషి విజ్ఞాన కేంద్రాన్ని అడగండి; అధికారిక సైట్‌లో ధృవీకరించండి."
+      ],
+      "hi": [
+        "टमाटर MSP (न्यूनतम समर्थन मूल्य) फसल नहीं है; टमाटर के लिए MSP लागू नहीं होती।",
+        "टमाटर के लिए राज्य या केंद्रीय बाज़ार हस्तक्षेप या मूल्य स्थिरता योजनाएँ हो सकती हैं।",
+        "वर्तमान योजनाओं के लिए स्थानीय कृषि कार्यालय, रैता संपर्क केंद्र या कृषि विज्ञान केंद्र से पूछें; आधिकारिक साइट पर जाँचें।"
+      ]
+    },
+    "source_name": "Ministry of Agriculture & Farmers Welfare, Government of India",
+    "source_url": "https://agriwelfare.gov.in",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "msp",
+      "minimum support price",
+      "tomato price support",
+      "price support",
+      "price stabilisation",
+      "price stabilization",
+      "market intervention",
+      "ಬೆಲೆ ಆಧಾರ",
+      "ಕನಿಷ್ಠ ಬೆಂಬಲ ಬೆಲೆ",
+      "ಟೊಮೆಟೊ ಬೆಲೆ",
+      "ధరా సహాయం",
+      "కనిష్ఠ మద్దతు ధర",
+      "టమాటా ధర",
+      "मूल्य सहायता",
+      "न्यूनतम समर्थन मूल्य",
+      "टमाटर कीमत"
+    ]
+  },
+  {
+    "id": "crop_insurance_pmfby",
+    "titles": {
+      "en": "Crop insurance (PMFBY)",
+      "kn": "ಬೆಳೆ ವಿಮೆ (ಪಿಎಂಎಫ್‌ಬೈ)",
+      "te": "పంట బీమా (PMFBY)",
+      "hi": "फसल बीमा (PMFBY)"
+    },
+    "texts": {
+      "en": [
+        "PMFBY (Pradhan Mantri Fasal Bima Yojana) is a government crop-insurance scheme for farmers.",
+        "It is meant to protect against losses from natural risks; which crops and conditions qualify must be checked each season.",
+        "Enrol through your bank, insurance company, or local agriculture office within notified dates; verify on the official site."
+      ],
+      "kn": [
+        "ಪಿಎಂಎಫ್‌ಬೈ (ಪ್ರಧಾನ ಮಂತ್ರಿ ಫಸಲ್ ಬೀಮಾ ಯೋಜನೆ) ರೈತರಿಗೆ ಸರ್ಕಾರಿ ಬೆಳೆ ವಿಮೆ ಯೋಜನೆ.",
+        "ನೈಸರ್ಗಿಕ ಅಪಾಯಗಳಿಂದ ಆದ ನಷ್ಟಕ್ಕೆ ರಕ್ಷಣೆ ನೀಡುವುದು ಉದ್ದೇಶ; ಯಾವ ಬೆಳೆ ಮತ್ತು ಸ್ಥಿತಿಗಳು ಅರ್ಹವೆಂಬುದನ್ನು ಪ್ರತಿ ಸೀಸನ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+        "ನಿಗದಿತ ದಿನಗಳೊಳಗೆ ನಿಮ್ಮ ಬ್ಯಾಂಕ್, ವಿಮಾ ಕಂಪನಿ ಅಥವಾ ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿಯಲ್ಲಿ ನೋಂದಾಯಿಸಿಕೊಳ್ಳಿ; ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+      ],
+      "te": [
+        "PMFBY (ప్రధాన్మంత్రి ఫసల్ బీమా యోజన) రైతులకు ప్రభుత్వ పంట బీమా పథకం.",
+        "సహజ ప్రమాదాల నుండి నష్టాన్ని కలుగనివ్వడం లక్ష్యం; ఏ పంటలు, ఏ పరిస్థితులు అర్హమో ప్రతి సీజన్ తనిఖీ చేయండి.",
+        "నిర్దేశిత తేదీల్లోగా మీ బ్యాంక్, ఇన్షూరెన్స్ కంపెనీ లేదా స్థానిక వ్యవసాయ కార్యాలయంలో నమోదు చేసుకోండి; అధికారిక సైట్‌లో ధృవీకరించండి."
+      ],
+      "hi": [
+        "PMFBY (प्रधानमंत्री फसल बीमा योजना) किसानों के लिए सरकारी फसल बीमा योजना है।",
+        "प्राकृतिक जोखिमों से हुए नुकसान से बचाव हेतु है; कौन सी फसल और कौन सी स्थितियाँ मान्य हैं, हर मौसम जाँचें।",
+        "तय तारीखों के भीतर अपने बैंक, बीमा कंपनी या स्थानीय कृषि कार्यालय में पंजीकरण कराएँ; आधिकारिक साइट पर जाँचें।"
+      ]
+    },
+    "source_name": "PMFBY - Government of India",
+    "source_url": "https://pmfby.gov.in",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "pmfby",
+      "crop insurance",
+      "fasal bima",
+      "bima",
+      "insurance",
+      "vime",
+      "ಬೆಳೆ ವಿಮೆ",
+      "ಫಸಲ್ ಬೀಮಾ",
+      "ಬೀಮಾ",
+      "ವಿಮೆ",
+      "పంట బీమా",
+      "బీమా",
+      "ఇన్షూరెన్స్",
+      "फसल बीमा",
+      "बीमा"
+    ]
+  },
+  {
+    "id": "pm_kisan",
+    "titles": {
+      "en": "PM-Kisan income support",
+      "kn": "ಪಿಎಂ-ಕಿಸಾನ್ ಆದಾಯ ಸಹಾಯ",
+      "te": "PM-కిసాన్ ఆదాయ సహాయం",
+      "hi": "पीएम-किसान आय सहायता"
+    },
+    "texts": {
+      "en": [
+        "PM-Kisan is a government scheme that provides income support to eligible farmer families.",
+        "Payments, if any, are made directly to the bank account registered in the scheme.",
+        "Check your eligibility, land records, and bank details on the official portal; verify on the official site."
+      ],
+      "kn": [
+        "ಪಿಎಂ-ಕಿಸಾನ್ ಅರ್ಹ ರೈತ ಕುಟುಂಬಗಳಿಗೆ ಆದಾಯ ಸಹಾಯ ನೀಡುವ ಸರ್ಕಾರಿ ಯೋಜನೆ.",
+        "ಪಾವತಿಗಳು, ಯಾವುದಾದರೂ ಇದ್ದಲ್ಲಿ, ಯೋಜನೆಯಲ್ಲಿ ನೋಂದಾಯಿತ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ನೇರವಾಗಿ ಮಾಡಲಾಗುತ್ತದೆ.",
+        "ಅರ್ಹತೆ, ಭೂಮಿ ದಾಖಲೆ ಮತ್ತು ಬ್ಯಾಂಕ್ ವಿವರಗಳನ್ನು ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+      ],
+      "te": [
+        "PM-కిసాన్ అర్హులైన రైతు కుటుంబాలకు ఆదాయ సహాయం అందించే ప్రభుత్వ పథకం.",
+        "చెల్లింపులు, ఏవైనా ఉంటే, పథకంలో నమోదు చేసిన బ్యాంక్ ఖాతాకు నేరుగా జరుగుతాయి.",
+        "అర్హత, భూమి రికార్డులు, బ్యాంక్ వివరాలు అధికారిక సైట్‌లో తనిఖీ చేయండి."
+      ],
+      "hi": [
+        "पीएम-किसान अर्ह किसान परिवारों को आय सहायता देने वाली सरकारी योजना है।",
+        "भुगतान, यदि कोई हो, योजना में पंजीकृत बैंक खाते में सीधे जाता है।",
+        "अर्हता, भूमि रिकॉर्ड और बैंक विवरण आधिकारिक पोर्टल पर जाँचें।"
+      ]
+    },
+    "source_name": "PM-KISAN - Government of India",
+    "source_url": "https://pmkisan.gov.in",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "pm-kisan",
+      "pm kisan",
+      "pmkisan",
+      "kisan samman",
+      "income support",
+      "ಪಿಎಂ ಕಿಸಾನ್",
+      "ಪಿಎಂ-ಕಿಸಾನ್",
+      "ಆದಾಯ ಸಹಾಯ",
+      "PM-కిసాన్",
+      "ఆదాయ సహాయం",
+      "పీఎం కిసాన్",
+      "पीएम किसान",
+      "पीएम-किसान",
+      "आय सहायता"
+    ]
+  },
+  {
+    "id": "enam",
+    "titles": {
+      "en": "e-NAM national agriculture market",
+      "kn": "ಇ-ನಾಮ್ ರಾಷ್ಟ್ರೀಯ ಕೃಷಿ ಮಾರುಕಟ್ಟೆ",
+      "te": "ఇ-నామ్ జాతీయ వ్యవసాయ మార్కెట్",
+      "hi": "ई-नाम राष्ट्रीय कृषि बाज़ार"
+    },
+    "texts": {
+      "en": [
+        "e-NAM is a government online trading platform that links regulated mandis across states.",
+        "It aims to give farmers wider market access and transparent prices; which crops and markets are linked varies.",
+        "Register your mandi and farmer ID to use it; verify on the official site."
+      ],
+      "kn": [
+        "ಇ-ನಾಮ್ ರಾಜ್ಯಗಳಾದ್ಯಂತ ನಿಯಂತ್ರಿತ ಮಂಡಿಗಳನ್ನು ಸಂಪರ್ಕಿಸುವ ಸರ್ಕಾರಿ ಆನ್‌ಲೈನ್ ವ್ಯಾಪಾರ ವೇದಿಕೆ.",
+        "ರೈತರಿಗೆ ವಿಶಾಲ ಮಾರುಕಟ್ಟೆ ಪ್ರವೇಶ ಮತ್ತು ಪಾರದರ್ಶಕ ಬೆಲೆಗಳನ್ನು ನೀಡುವುದು ಉದ್ದೇಶ; ಯಾವ ಬೆಳೆ-ಮಾರುಕಟ್ಟೆಗಳು ಲಿಂಕ್ ಆಗಿವೆ ಎಂಬುದು ಬದಲಾಗುತ್ತದೆ.",
+        "ಬಳಸಲು ನಿಮ್ಮ ಮಂಡಿ ಮತ್ತು ರೈತ ಐಡಿಯನ್ನು ನೋಂದಾಯಿಸಿ; ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+      ],
+      "te": [
+        "ఇ-నామ్ రాష్ట్రాల అంతటా నియంత్రిత మండీలను అనుసంధానించే ప్రభుత్వ ఆన్‌లైన్ వాణిజ్య వేదిక.",
+        "రైతులకు విస్తృత మార్కెట్ ప్రవేశం, పారదర్శక ధరలు అందించడం లక్ష్యం; ఏ పంటలు-మార్కెట్లు అనుసంధానమైనాయో మారుతుంది.",
+        "వాడడానికి మీ మండి, రైతు ID నమోదు చేయండి; అధికారిక సైట్‌లో ధృవీకరించండి."
+      ],
+      "hi": [
+        "ई-नाम राज्यों में विनियमित मंडियों को जोड़ने वाला सरकारी ऑनलाइन व्यापार मंच है।",
+        "किसानों को व्यापक बाज़ार पहुँच और पारदर्शी कीमतें देना लक्ष्य है; कौन सी फसल-मंडियाँ जुड़ी हैं बदलता है।",
+        "इस्तेमाल के लिए अपनी मंडी और किसान आईडी पंजीकृत करें; आधिकारिक साइट पर जाँचें।"
+      ]
+    },
+    "source_name": "e-NAM - Government of India",
+    "source_url": "https://www.enam.gov.in",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "enam",
+      "e-nam",
+      "national agriculture market",
+      "online trading",
+      "ಇ-ನಾಮ್",
+      "ಎನಾಮ್",
+      "ರಾಷ್ಟ್ರೀಯ ಕೃಷಿ ಮಾರುಕಟ್ಟೆ",
+      "ఇ-నామ్",
+      "జాతీయ వ్యవసాయ మార్కెట్",
+      "ई-नाम",
+      "राष्ट्रीय कृषि बाज़ार"
+    ]
+  },
+  {
+    "id": "payment_rights",
+    "titles": {
+      "en": "Payment rights: trader delays payment or cheats on weight",
+      "kn": "ಪಾವತಿ ಹಕ್ಕುಗಳು: ವ್ಯಾಪಾರಿ ಪಾವತಿ ವಿಳಂಬ ಅಥವಾ ತೂಕ ಮೋಸ",
+      "te": "చెల్లింపు హక్కులు: వ్యాపారి చెల్లింపు ఆలస్యం లేదా తూకంలో మోసం",
+      "hi": "भुगतान अधिकार: व्यापारी देरी या वजन में धोखा"
+    },
+    "texts": {
+      "en": [
+        "Keep the sale slip, bill and weight record; check the weighing scale and ask for a receipt.",
+        "If payment is delayed or weight is disputed, ask the trader, then approach the local mandi committee or APMC office; notified market rules may set payment timelines.",
+        "You can also file a complaint through your local Raitha Samparka Kendra or the Kisan Call Centre; verify on the official site."
+      ],
+      "kn": [
+        "ಮಾರಾಟ ಸ್ಲಿಪ್, ಬಿಲ್ ಮತ್ತು ತೂಕ ದಾಖಲೆ ಇಟ್ಟುಕೊಳ್ಳಿ; ತಕ್ಕಡಿ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ರಸೀದಿ ಕೇಳಿ.",
+        "ಪಾವತಿ ವಿಳಂಬ ಅಥವಾ ತೂಕ ವಿವಾದ ಇದ್ದಲ್ಲಿ, ಮೊದಲು ವ್ಯಾಪಾರಿಯನ್ನು ಕೇಳಿ, ನಂತರ ಸ್ಥಳೀಯ ಮಂಡಿ ಸಮಿತಿ ಅಥವಾ APMC ಕಚೇರಿ ಸಂಪರ್ಕಿಸಿ; ನಿಗದಿತ ಮಾರುಕಟ್ಟೆ ನಿಯಮಗಳಲ್ಲಿ ಪಾವತಿ ಸಮಯಾವಧಿ ಇರಬಹುದು.",
+        "ನಿಮ್ಮ ಸ್ಥಳೀಯ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರ ಅಥವಾ ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ ಮೂಲಕ ದೂರು ಸಲ್ಲಿಸಬಹುದು; ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+      ],
+      "te": [
+        "అమ్మకపు స్లిప్, బిల్లు, తూకం వివరాలు భద్రంగా ఉంచండి; తులాను తనిఖీ చేయండి, రసీదు అడగండి.",
+        "చెల్లింపు ఆలస్యం లేదా తూకం వివాదం ఉంటే, ముందు వ్యాపారిని అడగండి, తర్వాత స్థానిక మండి కమిటీ లేదా APMC కార్యాలయాన్ని సంప్రదించండి; నిర్దేశిత మార్కెట్ నియమాల్లో చెల్లింపు గడువులు ఉండవచ్చు.",
+        "మీ స్థానిక రైతు సంపర్క కేంద్రం లేదా కిసాన్ కాల్ సెంటర్ ద్వారా ఫిర్యాదు చేయవచ్చు; అధికారిక సైట్‌లో ధృవీకరించండి."
+      ],
+      "hi": [
+        "बिक्री रसीद, बिल और वजन रिकॉर्ड रखें; तौल जाँचें और रसीद माँगें।",
+        "भुगतान देरी या वजन विवाद होने पर, पहले व्यापारी से पूछें, फिर स्थानीय मंडी समिति या APMC कार्यालय से संपर्क करें; तय बाज़ार नियमों में भुगतान समय हो सकता है।",
+        "अपने स्थानीय रैता संपर्क केंद्र या किसान कॉल सेंटर से शिकायत कर सकते हैं; आधिकारिक साइट पर जाँचें।"
+      ]
+    },
+    "source_name": "Karnataka APMC / Kisan Call Centre, Government of India",
+    "source_url": "https://www.kisancallcentre.gov.in",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "payment",
+      "not paid",
+      "didn't pay",
+      "cheat",
+      "cheated",
+      "weight",
+      "weighing",
+      "khata",
+      "account",
+      "trader",
+      "delay",
+      "balance",
+      "deduction",
+      "mosa",
+      "vanchana",
+      "tulai",
+      "ಪಾವತಿ",
+      "ಹಣ",
+      "ತೂಕ",
+      "ಮೋಸ",
+      "ಬಾಕಿ",
+      "ಖಾತೆ",
+      "ವ್ಯಾಪಾರಿ",
+      "ವಿಳಂಬ",
+      "చెల్లింపు",
+      "తూకం",
+      "మోసం",
+      "డబ్బు",
+      "ఆలస్యం",
+      "వ్యాపారి",
+      "అకౌంట్",
+      "भुगतान",
+      "वजन",
+      "धोखा",
+      "पैसे",
+      "देरी",
+      "खाता",
+      "व्यापारी"
+    ]
+  }
+]
