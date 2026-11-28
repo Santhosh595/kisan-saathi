@@ -1,18 +1,18 @@
 {
-  "_note": "SAMPLE DATA - placeholder numbers for demo only, NOT real market prices. Prices are modal price in INR per quintal (100 kg). Replace with live Agmarknet data by setting DATA_GOV_API_KEY.",
+  "_note": "SAMPLE DATA - placeholder numbers for the demo ONLY, NOT real market prices. No MSP value or scheme amount is stored here. Prices are modal price in INR per quintal (100 kg). Each slice is one state/district/crop demo; use data.gov.in Agmarknet with a key for live prices.",
   "source_name": "SAMPLE DATA (placeholder, not real market prices)",
   "source": "Kisan Saathi sample data",
   "source_url": "",
   "is_sample": true,
   "commodity": "Tomato",
-  "unit": "INR per quintal (100 kg)",
-  "country": "India",
+  "unit": "INR per quintal",
   "state": "Karnataka",
+  "district": "Kolar",
+  "crop": "tomato",
   "data_date": "2026-11-27",
   "mandis": [
     {
       "mandi": "Kolar",
-      "state": "Karnataka",
       "prices_7d": [
         {"date": "2026-11-21", "price": 1950},
         {"date": "2026-11-22", "price": 1965},
@@ -25,7 +25,6 @@
     },
     {
       "mandi": "Chintamani",
-      "state": "Karnataka",
       "prices_7d": [
         {"date": "2026-11-21", "price": 2000},
         {"date": "2026-11-22", "price": 2010},
@@ -38,7 +37,6 @@
     },
     {
       "mandi": "Srinivaspur",
-      "state": "Karnataka",
       "prices_7d": [
         {"date": "2026-11-21", "price": 1880},
         {"date": "2026-11-22", "price": 1890},
@@ -51,7 +49,6 @@
     },
     {
       "mandi": "Mulbagal",
-      "state": "Karnataka",
       "prices_7d": [
         {"date": "2026-11-21", "price": 1830},
         {"date": "2026-11-22", "price": 1845},
@@ -64,7 +61,6 @@
     },
     {
       "mandi": "Bengaluru-Yeshwanthpur",
-      "state": "Karnataka",
       "prices_7d": [
         {"date": "2026-11-21", "price": 2050},
         {"date": "2026-11-22", "price": 2060},
@@ -73,6 +69,113 @@
         {"date": "2026-11-25", "price": 2095},
         {"date": "2026-11-26", "price": 2110},
         {"date": "2026-11-27", "price": 2120}
+      ]
+    }
+  ],
+  "slices": [
+    {
+      "state": "Karnataka",
+      "district": "Kolar",
+      "crop": "tomato",
+      "language": "kn",
+      "data_date": "2026-11-27",
+      "mandis": [
+        {"mandi": "Kolar", "prices_7d": [
+          {"date": "2026-11-21", "price": 1950}, {"date": "2026-11-22", "price": 1965},
+          {"date": "2026-11-23", "price": 1955}, {"date": "2026-11-24", "price": 1975},
+          {"date": "2026-11-25", "price": 1980}, {"date": "2026-11-26", "price": 1990},
+          {"date": "2026-11-27", "price": 2010}
+        ]},
+        {"mandi": "Chintamani", "prices_7d": [
+          {"date": "2026-11-21", "price": 2000}, {"date": "2026-11-22", "price": 2010},
+          {"date": "2026-11-23", "price": 2025}, {"date": "2026-11-24", "price": 2035},
+          {"date": "2026-11-25", "price": 2045}, {"date": "2026-11-26", "price": 2060},
+          {"date": "2026-11-27", "price": 2100}
+        ]},
+        {"mandi": "Srinivaspur", "prices_7d": [
+          {"date": "2026-11-21", "price": 1880}, {"date": "2026-11-22", "price": 1890},
+          {"date": "2026-11-23", "price": 1895}, {"date": "2026-11-24", "price": 1905},
+          {"date": "2026-11-25", "price": 1910}, {"date": "2026-11-26", "price": 1920},
+          {"date": "2026-11-27", "price": 1930}
+        ]},
+        {"mandi": "Mulbagal", "prices_7d": [
+          {"date": "2026-11-21", "price": 1830}, {"date": "2026-11-22", "price": 1845},
+          {"date": "2026-11-23", "price": 1850}, {"date": "2026-11-24", "price": 1860},
+          {"date": "2026-11-25", "price": 1875}, {"date": "2026-11-26", "price": 1885},
+          {"date": "2026-11-27", "price": 1900}
+        ]},
+        {"mandi": "Bengaluru-Yeshwanthpur", "prices_7d": [
+          {"date": "2026-11-21", "price": 2050}, {"date": "2026-11-22", "price": 2060},
+          {"date": "2026-11-23", "price": 2075}, {"date": "2026-11-24", "price": 2085},
+          {"date": "2026-11-25", "price": 2095}, {"date": "2026-11-26", "price": 2110},
+          {"date": "2026-11-27", "price": 2120}
+        ]}
+      ]
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Lucknow",
+      "crop": "wheat",
+      "language": "hi",
+      "data_date": "2026-11-27",
+      "mandis": [
+        {"mandi": "Lucknow", "prices_7d": [
+          {"date": "2026-11-21", "price": 2320}, {"date": "2026-11-22", "price": 2335},
+          {"date": "2026-11-23", "price": 2340}, {"date": "2026-11-24", "price": 2350},
+          {"date": "2026-11-25", "price": 2365}, {"date": "2026-11-26", "price": 2375},
+          {"date": "2026-11-27", "price": 2390}
+        ]},
+        {"mandi": "Malihabad", "prices_7d": [
+          {"date": "2026-11-21", "price": 2300}, {"date": "2026-11-22", "price": 2310},
+          {"date": "2026-11-23", "price": 2325}, {"date": "2026-11-24", "price": 2330},
+          {"date": "2026-11-25", "price": 2340}, {"date": "2026-11-26", "price": 2355},
+          {"date": "2026-11-27", "price": 2370}
+        ]},
+        {"mandi": "Kakori", "prices_7d": [
+          {"date": "2026-11-21", "price": 2280}, {"date": "2026-11-22", "price": 2290},
+          {"date": "2026-11-23", "price": 2300}, {"date": "2026-11-24", "price": 2315},
+          {"date": "2026-11-25", "price": 2325}, {"date": "2026-11-26", "price": 2335},
+          {"date": "2026-11-27", "price": 2345}
+        ]}
+      ]
+    },
+    {
+      "state": "Maharashtra",
+      "district": "Nashik",
+      "crop": "onion",
+      "language": "mr",
+      "data_date": "2026-11-27",
+      "mandis": [
+        {"mandi": "Nashik", "prices_7d": [
+          {"date": "2026-11-21", "price": 2120}, {"date": "2026-11-22", "price": 2100},
+          {"date": "2026-11-23", "price": 2085}, {"date": "2026-11-24", "price": 2070},
+          {"date": "2026-11-25", "price": 2055}, {"date": "2026-11-26", "price": 2040},
+          {"date": "2026-11-27", "price": 2025}
+        ]},
+        {"mandi": "Niphad", "prices_7d": [
+          {"date": "2026-11-21", "price": 2100}, {"date": "2026-11-22", "price": 2080},
+          {"date": "2026-11-23", "price": 2060}, {"date": "2026-11-24", "price": 2045},
+          {"date": "2026-11-25", "price": 2030}, {"date": "2026-11-26", "price": 2015},
+          {"date": "2026-11-27", "price": 2000}
+        ]},
+        {"mandi": "Sinnar", "prices_7d": [
+          {"date": "2026-11-21", "price": 2090}, {"date": "2026-11-22", "price": 2070},
+          {"date": "2026-11-23", "price": 2050}, {"date": "2026-11-24", "price": 2035},
+          {"date": "2026-11-25", "price": 2020}, {"date": "2026-11-26", "price": 2005},
+          {"date": "2026-11-27", "price": 1990}
+        ]},
+        {"mandi": "Dindori", "prices_7d": [
+          {"date": "2026-11-21", "price": 2070}, {"date": "2026-11-22", "price": 2050},
+          {"date": "2026-11-23", "price": 2030}, {"date": "2026-11-24", "price": 2015},
+          {"date": "2026-11-25", "price": 2000}, {"date": "2026-11-26", "price": 1985},
+          {"date": "2026-11-27", "price": 1970}
+        ]},
+        {"mandi": "Malegaon", "prices_7d": [
+          {"date": "2026-11-21", "price": 2150}, {"date": "2026-11-22", "price": 2130},
+          {"date": "2026-11-23", "price": 2110}, {"date": "2026-11-24", "price": 2090},
+          {"date": "2026-11-25", "price": 2070}, {"date": "2026-11-26", "price": 2050},
+          {"date": "2026-11-27", "price": 2030}
+        ]}
       ]
     }
   ]
