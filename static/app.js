@@ -318,7 +318,8 @@ const VOICE_CHECK_PHRASES = {
 };
 
 // ------------------------------------------------------------------ state
-let lang = localStorage.getItem('ks_lang') || 'kn';
+// English first for a neutral demo start; language chips can change it later.
+let lang = localStorage.getItem('ks_lang') || 'en';
 if (!STRINGS[lang]) lang = 'kn';
 let config = null;
 let stage = 'idle';
@@ -345,6 +346,12 @@ let userStopped = false;
 let lastMicError = '';
 let meterStream = null, meterCtx = null, meterRaf = null;
 let sttRecorder = null, sttChunks = [], sttTimer = null;
+
+// guided setup state
+let setupStage = null;          // 'state' | 'district' | 'crop'
+let setupState = null, setupDistrict = null, setupCrop = null, setupCategory = 'All';
+const STATE_ICONS = {'Karnataka':'🌿','Uttar Pradesh':'🌾','Maharashtra':'🧅','Punjab':'🌾',
+  'Madhya Pradesh':'🌱','Tamil Nadu':'🍌','Telangana':'🌶️','Bihar':'🥔'};
 
 const $ = (id) => document.getElementById(id);
 const t = (key, vars) => {
@@ -381,6 +388,77 @@ function chooseLocation(stateName, districtName) {
   stage = 'idle'; $('schemeCard').hidden = true; $('hintText').textContent = t('hint');
   speak(t('greeting'));
   if (pending) finishPending(); // resume the price flow if this was the one follow-up
+}
+// ---------------- guided setup: state -> district -> crop category/crop
+let setupResumeFlow = false;
+function openSetup(stage, resumeFlow = false) {
+  setupStage = stage; setupResumeFlow = resumeFlow;
+  $('setupPanel').hidden = false;
+  $('stateGrid').hidden = true; $('districtGrid').hidden = true; $('cropSetup').hidden = true;
+  $('setupBackBtn').hidden = (stage === 'state');
+  const label = stage === 'state' ? '1 / 3' : stage === 'district' ? '2 / 3' : '3 / 3';
+  $('setupStepLabel').textContent = label;
+  $('setupTitle').textContent = stage === 'state' ? 'Choose your state'
+    : stage === 'district' ? `Choose your district — ${setupState || ''}` : 'What do you farm?';
+  $('setupSubtitle').textContent = stage === 'state'
+    ? 'Demo price data is available for a few states. Add more in data/states.json.'
+    : stage === 'district' ? 'Mandis for this district come from the state registry.'
+    : 'Pick a category, then a crop. More crops can be added in data/crops.json.';
+  if (stage === 'state') renderStateGrid();
+  if (stage === 'district') renderDistrictGrid();
+  if (stage === 'crop') renderCropSetup();
+}
+function closeSetup() { $('setupPanel').hidden = true; setupStage = null; }
+function choiceButton(icon, title, subtitle, onClick) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'choice';
+  const i = document.createElement('span'); i.className = 'choice-icon'; i.textContent = icon;
+  const l = document.createElement('span'); l.className = 'choice-label'; l.textContent = title;
+  if (subtitle) { const s = document.createElement('span'); s.className = 'choice-sub'; s.textContent = subtitle; l.appendChild(s); }
+  b.appendChild(i); b.appendChild(l); b.addEventListener('click', onClick); return b;
+}
+function renderStateGrid() {
+  const grid = $('stateGrid'); clear(grid); grid.hidden = false;
+  for (const s of statesList()) {
+    grid.appendChild(choiceButton(STATE_ICONS[s.name] || '📍', s.name,
+      (s.languages || []).join(' / ') + ' · demo', () => {
+        setupState = s.name; setupDistrict = null; openSetup('district');
+      }));
+  }
+}
+function renderDistrictGrid() {
+  const grid = $('districtGrid'); clear(grid); grid.hidden = false;
+  const state = statesList().find(s => s.name === setupState);
+  for (const d of ((state && state.districts) || [])) {
+    grid.appendChild(choiceButton('📍', d.name, (d.mandis || []).length + ' mandis', () => {
+      setupDistrict = d.name; saveLocation(setupState, setupDistrict); openSetup('crop', setupResumeFlow);
+    }));
+  }
+}
+function renderCropSetup() {
+  const wrap = $('cropSetup'); wrap.hidden = false;
+  const tabs = $('categoryTabs'); clear(tabs);
+  const cats = ['All'].concat((config && config.categories || []).map(c => c.name));
+  for (const cat of cats) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'cat-chip' + (setupCategory === cat ? ' active' : '');
+    b.textContent = (cat === 'All' ? '✨ ' : '') + cat;
+    b.addEventListener('click', () => { setupCategory = cat; renderCropSetup(); });
+    tabs.appendChild(b);
+  }
+  const grid = $('cropGridSetup'); clear(grid);
+  for (const c of cropsList().filter(c => setupCategory === 'All' || c.category === setupCategory)) {
+    grid.appendChild(choiceButton(c.emoji || '🌱', cropLabel(c.name), c.category,
+      () => chooseSetupCrop(c.name)));
+  }
+}
+function chooseSetupCrop(name) {
+  setupCrop = name; closeSetup();
+  const mandis = mandisForDistrict(setupState, setupDistrict);
+  if (setupResumeFlow && pending) { pending.crop = name; stage = 'idle'; finishPending(); return; }
+  pending = { crop: name, place: mandis[0] || setupDistrict, state: setupState,
+              district: setupDistrict, quantity: null, intent: 'price' };
+  askedFollowup = false; failures = 0;
+  goToConfirm();
 }
 function cropLabel(crop) {
   const c = cropsList().find(x => x.name === crop);
@@ -839,6 +917,23 @@ async function handleUserText(rawText, confidence, preparsed) {
   if (parsed.place) understoodBits.push(parsed.place);
   if (understoodBits.length) setMicStatus(t('understood') + ' ' + understoodBits.join(', '));
 
+  // setup wizard: location/crop spoken or typed here directly advances the flow
+  if (!$('setupPanel').hidden) {
+    setupState = parsed.state || setupState;
+    setupDistrict = parsed.district || setupDistrict;
+    if (setupDistrict) saveLocation(setupState, setupDistrict);
+    if (setupState && setupDistrict && parsed.crop) {
+      const mandis = mandisForDistrict(setupState, setupDistrict);
+      closeSetup();
+      pending = { crop: parsed.crop, place: parsed.place || mandis[0] || setupDistrict,
+                  state: setupState, district: setupDistrict,
+                  quantity: parsed.quantity, intent: parsed.intent || 'price' };
+      askedFollowup = false; failures = 0; await goToConfirm(); return;
+    }
+    if (setupState && setupDistrict) { openSetup('crop', setupResumeFlow); return; }
+    if (setupState) { openSetup('district', setupResumeFlow); return; }
+  }
+
   // location question asked once on open: answer by voice or tap (tap handled in askDistrictQuestion)
   if (stage === 'location') {
     if (parsed.district) { chooseLocation(parsed.state, parsed.district); return; }
@@ -924,12 +1019,8 @@ async function finishPending() {
 async function askFollowupCrop() {
   stage = 'followup_crop'; clearResults(); $('schemeCard').hidden = true;
   const msg = t('askCrop'); $('hintText').textContent = msg; speak(msg);
-  const choices = cropsList().map(c => ({
-    label: cropLabel(c.name), icon: c.emoji || '🌱',
-    onClick: () => { if (pending) pending.crop = c.name; stage = 'idle'; finishPending(); },
-  }));
-  renderSimpleQuestion(msg, choices.length ? choices
-    : [{ label: t('tomato'), icon: '🍅', onClick: () => { if (pending) pending.crop = 'tomato'; stage = 'idle'; finishPending(); } }]);
+  setupState = pending.state || selectedState; setupDistrict = pending.district || selectedDistrict;
+  openSetup('crop', true);
 }
 async function askFollowupPlace() {
   stage = 'followup_place'; clearResults(); $('schemeCard').hidden = true;
@@ -1358,6 +1449,9 @@ function applyLang() {
   $('checkAgainBtn').textContent = t('checkAgain');
   $('confirmYes').setAttribute('aria-label', t('yes')); $('confirmNo').setAttribute('aria-label', t('no'));
   $('storeYes').setAttribute('aria-label', t('yes')); $('storeNo').setAttribute('aria-label', t('no'));
+  if (setupStage === 'state') renderStateGrid();
+  if (setupStage === 'district') renderDistrictGrid();
+  if (setupStage === 'crop') renderCropSetup();
   debugUpdate();
   refreshStatus();
 }
@@ -1380,15 +1474,26 @@ async function init() {
   $('replayBtn').addEventListener('click', () => { try { window.speechSynthesis.cancel(); } catch (e) {} speak(lastResultSpoken); });
   $('shareBtn').addEventListener('click', shareSummary);
   $('anythingBtn').addEventListener('click', () => { const g = t('greeting'); resetConversation(); speak(g); });
+  $('changeLocationBtn').addEventListener('click', () => { setupState = selectedState; setupDistrict = selectedDistrict; openSetup('state'); });
+  $('setupBackBtn').addEventListener('click', () => {
+    if (setupStage === 'crop') openSetup('district', setupResumeFlow);
+    else if (setupStage === 'district') openSetup('state', setupResumeFlow);
+  });
   if (DEBUG_ON) {
     $('debugPanel').hidden = false;
     $('testMicBtn').addEventListener('click', () => testMicLanguages());
     debugLog('debug mode on; browser=' + browserName());
     debugUpdate();
   }
-  // greeting on open + pulsing mic; ask district ONCE if none saved in localStorage
+  // English-first start: guided state -> district -> crop setup if no saved location.
   $('micBtn').classList.add('pulse'); $('hintText').textContent = t('hint');
-  if (!selectedDistrict) askDistrictQuestion(); else speak(t('greeting'));
+  if (!selectedDistrict) {
+    setupState = null; setupDistrict = null; setupCategory = 'All';
+    openSetup('state');
+    $('hintText').textContent = 'Choose your state to begin. You can also type below.';
+  } else {
+    speak(t('greeting'));
+  }
   await refreshStatus();
 }
 
