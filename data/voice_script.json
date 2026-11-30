@@ -1,0 +1,61 @@
+{
+  "_note": "Spoken text for the 4-step demo only. Screen text stays exact; spoken text is short, uses number words and never reads source, date, disclaimer, helpline or sample-data labels.",
+  "templates": {
+    "greeting": {
+      "en": "Hello. Ask me about tomato prices near Kolar.",
+      "kn": "ನಮಸ್ಕಾರ. ಕೋಲಾರ ಹತ್ತಿರದ ಟೊಮೆಟೊ ಬೆಲೆಯನ್ನು ಕೇಳಿ."
+    },
+    "price_sell": {
+      "en": "Today tomato at {mandi} is {price} rupees a quintal. Prices are steady, so selling today is fine.",
+      "kn": "ಇಂದು {mandi} ನಲ್ಲಿ ಟೊಮೆಟೊ ಬೆಲೆ ಪ್ರತಿ ಕ್ವಿಂಟಲ್‍ಗೆ {price} ರೂಪಾಯಿ. ಬೆಲೆ ಸ್ಥಿರವಾಗಿದೆ, ಇಂದೇ ಮಾರಬಹುದು."
+    },
+    "price_falling": {
+      "en": "Today tomato at {mandi} is {price} rupees a quintal. Prices are falling, so selling today is safer.",
+      "kn": "ಇಂದು {mandi} ನಲ್ಲಿ ಟೊಮೆಟೊ ಬೆಲೆ ಪ್ರತಿ ಕ್ವಿಂಟಲ್‍ಗೆ {price} ರೂಪಾಯಿ. ಬೆಲೆ ಇಳಿಯುತ್ತಿದೆ, ಇಂದೇ ಮಾರುವುದು ಸುರಕ್ಷಿತ."
+    },
+    "price_wait": {
+      "en": "Tomato prices have been rising. Store the crop and try again in two days.",
+      "kn": "ಟೊಮೆಟೊ ಬೆಲೆ ಏರುತ್ತಿದೆ. ಬೆಳೆಯನ್ನು ಸಂಗ್ರಹಿಸಿ ಎರಡು ದಿನಗಳ ನಂತರ ಮತ್ತೆ ಕೇಳಿ."
+    },
+    "price_go_to": {
+      "en": "{mandi} is paying {diff} rupees more per quintal. Take your tomato there today.",
+      "kn": "{mandi} ನಲ್ಲಿ ಪ್ರತಿ ಕ್ವಿಂಟಲ್‍ಗೆ {diff} ರೂಪಾಯಿ ಹೆಚ್ಚು ಸಿಗುತ್ತದೆ. ಇಂದೇ ನಿಮ್ಮ ಟೊಮೆಟೊ ಅಲ್ಲಿಗೆ ಒಯ್ಯಿರಿ."
+    },
+    "crop_insurance": {
+      "en": "Crop insurance protects your crop when bad weather damages it. Check the current scheme at your local agriculture office.",
+      "kn": "ಬೆಳೆ ವಿಮೆಯು ಕೆಟ್ಟ ಹವಾಮಾನದಿಂದ ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ರಕ್ಷಿಸುತ್ತದೆ. ಪ್ರಸ್ತುತ ಯೋಜನೆಯನ್ನು ಸ್ಥಳೀಯ ಕೃಷಿ ಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+    },
+    "payment_problem": {
+      "en": "Keep the sale slip and ask the trader for your money. If he still does not pay, contact the mandi office.",
+      "kn": "ಮಾರಾಟದ ಸ್ಲಿಪ್ ಇಟ್ಟುಕೊಂಡು ವ್ಯಾಪಾರಿಯಲ್ಲಿ ಹಣ ಕೇಳಿ. ಅವರು ಇನ್ನೂ ಪಾವತಿಸದಿದ್ದರೆ ಮಂಡಿ ಕಚೇರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ."
+    },
+    "out_of_scope": {
+      "en": "For now I help with tomato prices near Kolar.",
+      "kn": "ಈಗ ನಾನು ಕೋಲಾರ ಹತ್ತಿರದ ಟೊಮೆಟೊ ಬೆಲೆಯಲ್ಲಿ ಮಾತ್ರ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ."
+    },
+    "not_heard": {
+      "en": "I did not hear you clearly. Please come closer and try again.",
+      "kn": "ನಿಮ್ಮ ಮಾತು ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಲಿಲ್ಲ. ಹತ್ತಿರಕ್ಕೆ ಬಂದು ಮತ್ತೆ ಹೇಳಿ."
+    },
+    "mic_blocked": {
+      "en": "The microphone is blocked. Allow it in the address bar and try again.",
+      "kn": "ಮೈಕ್ರೊಫೋನ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ವಿಳಾಸ ಪಟ್ಟಿಯಲ್ಲಿ ಅನುಮತಿ ನೀಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    },
+    "audio_capture": {
+      "en": "No microphone was found. Check your device and try again.",
+      "kn": "ಮೈಕ್ರೊಫೋನ್ ಕಂಡುಬಂದಿಲ್ಲ. ಸಾಧನವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    },
+    "network": {
+      "en": "The speech service is unreachable. Please type your question or try again.",
+      "kn": "ಧ್ವನಿ ಸೇವೆ ಸಿಗಲಿಲ್ಲ. ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+    },
+    "language_not_supported": {
+      "en": "That language is not supported. Use Kannada or English, or type your question.",
+      "kn": "ಆ ಭಾಷೆ ಬೆಂಬಲಿಸಲ್ಪಡುವುದಿಲ್ಲ. ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್ ಬಳಸಿ, ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ."
+    },
+    "uncertain": {
+      "en": "Please say the crop and the mandi again.",
+      "kn": "ಬೆಳೆ ಮತ್ತು ಮಂಡಿಯನ್ನು ಮತ್ತೆ ಹೇಳಿ."
+    }
+  }
+}
