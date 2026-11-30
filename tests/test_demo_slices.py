@@ -119,6 +119,17 @@ def test_missing_slice_never_fabricates_prices():
     assert rec["ok"] is False
 
 
+def test_mango_without_local_slice_has_helpful_fallback():
+    payload = integrations._sample_payload(state="Karnataka", district="Kolar", crop="mango")
+    assert payload["mandis"] == []
+    # Mango has no local slice; the app never invents a price for it.
+    elsewhere = [s for s in SAMPLE["slices"] if s["crop"] == "mango"]
+    assert elsewhere == []  # no invented mango slice exists
+    local = sorted({s["crop"] for s in SAMPLE["slices"]
+                    if s["state"] == "Karnataka" and s["district"] == "Kolar"})
+    assert "tomato" in local and "mango" not in local
+
+
 def test_english_is_safe_default_when_unsure():
     assert parsing.detect_language("what is the price", SYN["romanized_kannada"],
                                    SYN["language_disambiguation"]) == "en"
