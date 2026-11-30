@@ -60,7 +60,7 @@
       <p class="live-text" id="liveText" hidden></p>
       <p class="hint" id="hintText"></p>
       <!-- the exact spoken text is always shown here too (spoken == shown) -->
-      <p class="spoken-text" id="spokenText" hidden><span aria-hidden="true">🔊</span> <span id="spokenTextValue"></span></p>
+      <p class="spoken-text" id="spokenText" hidden><span aria-hidden="true">🔊</span> <span id="spokenTextValue"></span> <button type="button" id="replaySpokenBtn" class="speak-again">Repeat</button></p>
       <!-- guided voice self-check: speak a phrase, repeat it, see an honest PASS/FAIL -->
       <button type="button" class="big secondary check-btn" id="voiceCheckBtn"></button>
       <section class="card voice-check" id="voiceCheckCard" hidden>
@@ -83,6 +83,7 @@
     <!-- confirmation: big tick / cross -->
     <section class="confirm-area" id="confirmArea" hidden>
       <p class="confirm-text" id="confirmText"></p>
+      <p class="confirm-hint" id="confirmHint"></p>
       <div class="confirm-btns">
         <button type="button" class="big yes" id="confirmYes" aria-label="Yes">✓</button>
         <button type="button" class="big no" id="confirmNo" aria-label="No">✗</button>
