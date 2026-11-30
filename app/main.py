@@ -288,6 +288,20 @@ async def recommend_endpoint(req: RecommendRequest):
     rec["state"] = state
     rec["district"] = district
     rec["sample_label"] = "SAMPLE DATA" if prices.get("is_sample") else None
+    # If this crop has no local slice, tell the farmer what IS available here and
+    # where a labelled demo slice for the requested crop exists. Never invent data.
+    if not rec["ok"]:
+        slices = _sample.get("slices", [])
+        rec["available_crops"] = sorted({s.get("crop") for s in slices
+                                         if s.get("state") == state and s.get("district") == district})
+        elsewhere = []
+        for s in slices:
+            if s.get("crop") == info.get("name") and s.get("mandis"):
+                stats = recommend.mandi_stats(s["mandis"][0])
+                if stats:
+                    elsewhere.append({"state": s.get("state"), "district": s.get("district"),
+                                      "today": stats["today"], "data_date": s.get("data_date")})
+        rec["crop_elsewhere"] = elsewhere
     return rec
 
 
