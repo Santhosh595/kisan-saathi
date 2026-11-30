@@ -25,6 +25,16 @@
     <button type="button" class="link-btn" id="changeLocationBtn">📍 Change location</button>
   </header>
 
+  <button type="button" class="ask-help-toggle" id="askHelpToggle">💬 What can I ask?</button>
+  <aside class="ask-column" id="askColumn" aria-label="Example questions for the demo">
+    <div class="ask-head">
+      <h2>What can I ask?</h2>
+      <button type="button" class="ask-close" id="askClose" aria-label="Close">×</button>
+    </div>
+    <p class="ask-intro">Tap any question to try it. Prices are labelled SAMPLE DATA; schemes and legal notes are qualitative, not advice.</p>
+    <div id="askGroups"></div>
+  </aside>
+
   <!-- guided setup: state -> district -> crop category/crop -->
   <section class="setup" id="setupPanel" hidden aria-label="Choose your farm context">
     <div class="setup-head">
