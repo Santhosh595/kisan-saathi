@@ -3,9 +3,9 @@
 **Repo:** https://github.com/Santhosh595/kisan-saathi
 
 **Voice-first "where and when to sell" assistant for small farmers.** Round 2 demo
-slice covers three farmer contexts — **Karnataka / Kannada / tomato (Kolar)**,
-**Uttar Pradesh / Hindi / wheat (Lucknow)** and **Maharashtra / Marathi / onion
-(Nashik)** — driven by data files, not hardcoded in code. ONE core flow only:
+covers **8 states, 19 districts, 25 crops in 5 categories**, driven by registries in
+`data/*.json`, not hardcoded in code. It starts in **English**; language chips switch
+kn/hi/mr/te/en. ONE core flow only:
 voice (or typed/tapped) question → confirmation → colour-coded advice card with
 7-day chart, top-3 mandis, source + date, replay/share, then "Anything else?".
 Scheme and payment-rights questions come from a local knowledge base only.
@@ -91,6 +91,20 @@ data **with its date** → SAMPLE DATA; LLM down → rule-based. Rate limiting
 (per-IP), 8s timeouts and price caching keep costs bounded. No audio stored,
 no transcripts logged, keys server-side only and never sent to the browser.
 
+### State, district and crop selection
+On first open the app shows a clean setup: **state → district → crop category →
+crop**. Mandis come from `data/states.json`; crop categories and synonyms come
+from `data/crops.json`. Type a state/crop at any time to skip taps, or press
+**Change location** to restart setup. Add another state by extending the JSON
+registries; add a sample price slice in `data/sample_prices.json` when ready.
+Prices are always labelled **SAMPLE DATA**; a crop/district without a slice gets
+an honest "no sample price data" result, never a guessed number.
+
+Scheme and legal questions are answered from `data/knowledge_base.json`, which
+includes qualitative **state-specific scheme notes** and a legal/helpline entry.
+No scheme amount, MSP amount, eligibility rule or date is invented; every answer
+says to verify on the official site.
+
 ### Slips, accents and confidence 0
 The parser is deliberately tolerant. Romanised/misheard words such as
 `kollar tamato belee`, `nashikk kandy bhav kiti`, `lakhnow gehu bhav kya`,
@@ -124,10 +138,10 @@ registries. Changing a spoken district updates it.
   synonyms and emoji. **`msp_value` is `null` for every crop**, with
   `verify_flag: true` and a "check official MSP" note — no invented MSP numbers,
   dates or eligibility rules.
-- `data/sample_prices.json` — 6 labelled SAMPLE DATA slices (state/district/crop): Kolar + Chikkaballapur tomato, Lucknow + Kanpur wheat, Nashik + Pune onion,
+- `data/sample_prices.json` — 35 labelled SAMPLE DATA slices (state/district/crop): Kolar + Chikkaballapur tomato, Lucknow + Kanpur wheat, Nashik + Pune onion,
   7 days of modal prices per quintal. Missing slice → honest "no sample price
   data" result, never guessed numbers.
-- `data/knowledge_base.json` — 7 scheme/payment answers in en/kn/te/hi/**mr** (including two payment-rights scenarios),
+- `data/knowledge_base.json` — 16 scheme/payment/state/legal answers in en/kn/te/hi/**mr** (including two payment-rights scenarios),
   source, last_checked, verify flag and the exact disclaimer + helpline
   **1800-180-1551**. Includes a generic "check official MSP" entry. Tomato is
   **not** an MSP crop; state/central intervention schemes may exist — ask your
@@ -162,7 +176,7 @@ languages, mandis, no secrets), `POST /api/parse`, `POST /api/recommend`,
 `POST /api/knowledge`, `POST /api/stt`, `POST /api/tts`, `GET /`.
 `app/parsing.py` (language/intent/entities/fuzzy), `app/recommend.py` (pure
 rules), `app/knowledge.py` (KB + disclaimer), `app/integrations.py` (live APIs,
-timeouts, cache, fallbacks). `tests/` = 65 pytest cases, including one per demo
+timeouts, cache, fallbacks). `tests/` = 63 pytest cases, including one per demo
 slice, Devanagari disambiguation and MSP handling.
 
 ## 7. Environment variables
@@ -183,7 +197,7 @@ keys). Placeholders are treated as "not set". `.env` is git-ignored.
 ## 8. Safety, limitations, unverified
 - No secrets in repo or git history; keys read only from env server-side;
   per-IP rate limit; timeouts; cache; no audio/transcript storage; escaped DOM.
-- Hackathon prototype: **6 demo slices** (2 crops per state); the remaining
+- Hackathon prototype: **35 demo slices** across 8 states; the remaining
   registry districts (e.g. Bengaluru Rural, Meerut, Aurangabad) have **no sample
   prices** and the app says so. One crop flow at a time.
 - **SAMPLE DATA prices are placeholders**, not market quotes. No MSP amount,
