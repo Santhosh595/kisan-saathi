@@ -59,6 +59,8 @@
       <!-- live interim recognition text, shown while speaking -->
       <p class="live-text" id="liveText" hidden></p>
       <p class="hint" id="hintText"></p>
+      <!-- the exact spoken text is always shown here too (spoken == shown) -->
+      <p class="spoken-text" id="spokenText" hidden><span aria-hidden="true">🔊</span> <span id="spokenTextValue"></span></p>
       <!-- guided voice self-check: speak a phrase, repeat it, see an honest PASS/FAIL -->
       <button type="button" class="big secondary check-btn" id="voiceCheckBtn"></button>
       <section class="card voice-check" id="voiceCheckCard" hidden>
