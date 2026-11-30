@@ -60,4 +60,4 @@ key-not-set notice, disclaimer, and the one-time district prompt.
   no audio/transcript storage, visible disclaimer.
 - Launch: pilot with one mandi per state; verify scheme text with Kisan Call
   Centre 1800-180-1551; collect native-speaker translations; add live API keys
-  only after field names are verified. `pytest -q` → 63 tests.
+  only after field names are verified. `pytest -q` → 64 tests.
