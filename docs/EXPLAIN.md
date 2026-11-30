@@ -8,9 +8,11 @@ One-screen explanations of every module. All code is hand-written for this proto
   hardcodes Kolar or tomato: `app/main.py` loads both registries and passes them to
   parsing and recommendation. `app/parsing.py::extract_location` finds district/state;
   the UI asks once and stores `ks_state` / `ks_district` in browser localStorage.
-- **data/sample_prices.json** has three labelled SAMPLE DATA slices (Karnataka/Kolar/
-  tomato, UP/Lucknow/wheat, Maharashtra/Nashik/onion), 7 days each. Missing slice →
-  no data message, never guessed numbers.
+- **data/sample_prices.json** has 35 labelled SAMPLE DATA slices across 8 states,
+  7 days each. Missing slice → no data message, never guessed numbers.
+- **data/crops.json** has categories (Grains, Vegetables, Fruits, Pulses, Cash crops)
+  and 25 crops; the UI setup wizard walks state → district → category → crop.
+  Add a state or crop by extending the JSON registries.
 - **Marathi** uses Devanagari like Hindi; `data/synonyms.json` keyword lists decide
   (`language_disambiguation`), English remains the fallback when unsure. Browser
   voice codes include `mr-IN`. All added translations are flagged
@@ -107,7 +109,7 @@ renders spoken==shown; safe DOM (textContent).
 
 ## data/*.json
 **What it does:** `sample_prices.json` (SAMPLE DATA, 7d × 5 mandis, INR/quintal),
-`knowledge_base.json` (7 entries, 5 languages, source, last_checked, verify),
+`knowledge_base.json` (16 entries incl. state scheme notes + legal help),
 `synonyms.json` (per-language keyword + synonym + romanised-Kannada + units).
 **3 viva questions:**
 1. *Sample vs live?* Clearly labelled SAMPLE; live needs key + fallback. 2. *No
