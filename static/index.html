@@ -126,28 +126,44 @@
     <!-- scheme answer card -->
     <section class="card scheme-card" id="schemeCard" hidden></section>
 
-    <!-- big colour-coded result card -->
-    <section class="card result-card" id="resultCard" hidden>
-      <div class="result-head">
-        <span class="result-icon" id="resultIcon" aria-hidden="true">✅</span>
-        <h2 class="result-action" id="resultAction"></h2>
+    <!-- full-width answer stage: centred cards, auto-scrolled into view -->
+    <section class="answer-stage" id="answerStage" hidden aria-label="Answer">
+      <div class="answer-top">
+        <span class="answer-kicker" id="answerKicker">ANSWER · SAMPLE DATA</span>
+        <button type="button" class="answer-close" id="answerClose" aria-label="Close answer">×</button>
       </div>
-      <p class="result-mandi" id="resultMandi"></p>
-      <p class="result-reason" id="resultReason"></p>
-      <p class="msp-note" id="mspNote" hidden></p>
-      <div class="price-row" id="priceRow"></div>
-      <div class="price-viz">
-        <div class="chart" id="chart"></div>
-        <div class="donut-wrap"><div class="donut" id="donut"></div><p class="donut-label" id="donutLabel"></p></div>
-      </div>
-      <p class="prediction" id="predictionNote"></p>
-      <h3 class="top3-title" id="top3Title"></h3>
-      <div class="mandi-table" id="mandiTable"></div>
-      <p class="source" id="sourceLine"></p>
-      <div class="card-btns">
-        <button type="button" class="big secondary" id="replayBtn"></button>
-        <button type="button" class="big secondary" id="shareBtn"></button>
-      </div>
+      <section class="card result-card" id="resultCard" hidden>
+        <div class="result-grid">
+          <div class="r-hero">
+            <div class="result-head">
+              <span class="result-icon" id="resultIcon" aria-hidden="true">✅</span>
+              <h2 class="result-action" id="resultAction"></h2>
+            </div>
+            <p class="result-mandi" id="resultMandi"></p>
+            <p class="result-reason" id="resultReason"></p>
+            <p class="msp-note" id="mspNote" hidden></p>
+            <div class="price-row" id="priceRow"></div>
+          </div>
+          <div class="r-charts">
+            <div class="price-viz">
+              <div class="chart" id="chart"></div>
+              <div class="donut-wrap"><div class="donut" id="donut"></div><p class="donut-label" id="donutLabel"></p></div>
+            </div>
+            <p class="prediction" id="predictionNote"></p>
+          </div>
+          <div class="r-mandis">
+            <h3 class="top3-title" id="top3Title"></h3>
+            <div class="mandi-table" id="mandiTable"></div>
+          </div>
+          <div class="r-footer">
+            <p class="source" id="sourceLine"></p>
+            <div class="card-btns">
+              <button type="button" class="big secondary" id="replayBtn"></button>
+              <button type="button" class="big secondary" id="shareBtn"></button>
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- Anything else? -->

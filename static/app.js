@@ -1068,6 +1068,17 @@ function mergePending(parsed) {
   if (parsed.quantity && !pending.quantity) pending.quantity = parsed.quantity;
   if (parsed.intent && parsed.intent !== 'unknown') pending.intent = parsed.intent;
 }
+function showAnswerStage() {
+  const stage = $('answerStage'); if (!stage) return;
+  stage.hidden = false; document.body.classList.add('answer-open');
+  try { stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+}
+function closeAnswerStage() {
+  const stage = $('answerStage'); if (stage) stage.hidden = true;
+  document.body.classList.remove('answer-open');
+  const result = $('resultCard'); if (result) result.hidden = true;
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+}
 function revealAnswerCard(card) {
   if (!card) return;
   card.hidden = false;
@@ -1076,7 +1087,7 @@ function revealAnswerCard(card) {
   void card.offsetWidth;              // restart the entrance animation
   card.classList.add('just-answered');
 }
-function clearResults() { $('resultCard').hidden = true; $('confirmArea').hidden = true; $('storeArea').hidden = true; $('anythingArea').hidden = true; if ($('mspNote')) $('mspNote').hidden = true; }
+function clearResults() { $('resultCard').hidden = true; if ($('answerStage')) $('answerStage').hidden = true; document.body.classList.remove('answer-open'); $('confirmArea').hidden = true; $('storeArea').hidden = true; $('anythingArea').hidden = true; if ($('mspNote')) $('mspNote').hidden = true; }
 
 // ------------------------------------------------------------------ exactly ONE follow-up question
 async function finishPending() {
@@ -1291,7 +1302,7 @@ function renderMandiTable(rec) {
 function renderResult(rec) {
   $('schemeCard').hidden = true;
   const info = actionInfo(rec);
-  const card = $('resultCard'); card.className = 'card result-card ' + info.cls; revealAnswerCard(card);
+  const card = $('resultCard'); card.className = 'card result-card ' + info.cls; showAnswerStage(); revealAnswerCard(card);
   $('resultIcon').textContent = info.icon; $('resultAction').textContent = info.label;
   $('resultMandi').textContent = rec.mandi || rec.place || 'Kolar';
 
@@ -1691,7 +1702,8 @@ async function init() {
   $('replayBtn').addEventListener('click', () => { try { window.speechSynthesis.cancel(); } catch (e) {} speak(lastResultSpoken); });
   $('replaySpokenBtn').addEventListener('click', () => { try { window.speechSynthesis.cancel(); } catch (e) {} speak(lastSpoken); });
   $('shareBtn').addEventListener('click', shareSummary);
-  $('anythingBtn').addEventListener('click', () => { const g = t('greeting'); resetConversation(); speak(g); });
+  $('anythingBtn').addEventListener('click', () => { const g = t('greeting'); closeAnswerStage(); resetConversation(); speak(g); });
+  $('answerClose').addEventListener('click', () => { closeAnswerStage(); resetConversation(); });
   // Unlock audio on the first real user gesture (mic/chip/example tap or key).
   ['pointerdown', 'keydown'].forEach(ev =>
     document.addEventListener(ev, primeAudio, { passive: true }));

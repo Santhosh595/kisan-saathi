@@ -249,6 +249,39 @@ body.ask-open .ask-help-toggle { display: none; }
 /* polish the main cards */
 .result-card, .scheme-card, .debug { box-shadow: 0 8px 22px rgba(0,0,0,.08); }
 .banner { letter-spacing: .2px; }
+/* ---------------- answer stage: centred, big, card-based ---------------- */
+.answer-stage {
+  max-width: 1120px; margin: 14px auto 30px; padding: 16px;
+  border-radius: 24px; border: 2px solid var(--green);
+  background: linear-gradient(150deg, #f6fbf7, #e9f5ed 60%, #dff0e5);
+  box-shadow: 0 12px 34px rgba(15,92,38,.14);
+  animation: ksPanelIn .34s cubic-bezier(.2,.8,.2,1) both;
+}
+.answer-stage[hidden] { display: none; }
+.answer-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.answer-kicker { font-size: 14px; font-weight: 900; letter-spacing: 1.2px; color: var(--green-dark); }
+.answer-close { border: 0; background: transparent; font-size: 32px; line-height: 1; cursor: pointer; color: var(--muted); }
+.result-card { max-width: none !important; margin: 0 !important; padding: 22px !important; }
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.r-hero { grid-column: 1; }
+.r-charts { grid-column: 2; }
+.r-mandis, .r-footer { grid-column: 1 / -1; }
+.r-hero .result-action { font-size: 38px; }
+.r-hero .result-mandi { font-size: 26px; }
+.r-hero .result-reason { font-size: 20px; line-height: 1.45; }
+.r-charts .chart svg { height: 180px; }
+.r-mandis .mandi-row { font-size: 18px; padding: 11px 14px; }
+.r-footer { border-top: 2px solid var(--border); padding-top: 12px; }
+body.answer-open .main { max-width: none; }
+body.answer-open .mic-area, body.answer-open .type-area,
+body.answer-open .confirm-area, body.answer-open .setup { opacity: .28; pointer-events: none; }
+@media (max-width: 900px) {
+  .result-grid { grid-template-columns: 1fr; }
+  .r-hero, .r-charts, .r-mandis, .r-footer { grid-column: 1; }
+  .r-hero .result-action { font-size: 30px; }
+  .r-charts .chart svg { height: 130px; }
+}
+
 /* ---------------- cohesive motion: transform + opacity only ---------------- */
 @keyframes ksPanelIn { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
 @keyframes ksCardIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
