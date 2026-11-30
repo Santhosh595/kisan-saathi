@@ -188,6 +188,42 @@ html, body {
 /* polish the main cards */
 .result-card, .scheme-card, .debug { box-shadow: 0 8px 22px rgba(0,0,0,.08); }
 .banner { letter-spacing: .2px; }
+/* ---------------- cohesive motion: transform + opacity only ---------------- */
+@keyframes ksPanelIn { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes ksCardIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes ksReveal { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes ksBannerIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes ksRing { 0% { box-shadow: 0 0 0 0 rgba(26,127,55,.45); } 100% { box-shadow: 0 0 0 22px rgba(26,127,55,0); } }
+@keyframes ksFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.setup:not([hidden]) { animation: ksPanelIn .32s cubic-bezier(.2,.8,.2,1) both; }
+.choice-grid .choice { animation: ksCardIn .34s cubic-bezier(.2,.8,.2,1) both; will-change: transform, opacity; }
+.choice-grid .choice:nth-child(1) { animation-delay: .02s; }
+.choice-grid .choice:nth-child(2) { animation-delay: .05s; }
+.choice-grid .choice:nth-child(3) { animation-delay: .08s; }
+.choice-grid .choice:nth-child(4) { animation-delay: .11s; }
+.choice-grid .choice:nth-child(5) { animation-delay: .14s; }
+.choice-grid .choice:nth-child(6) { animation-delay: .17s; }
+.choice-grid .choice:nth-child(7) { animation-delay: .20s; }
+.choice-grid .choice:nth-child(n+8) { animation-delay: .23s; }
+.cat-chip { animation: ksFade .28s cubic-bezier(.2,.8,.2,1) both; }
+.result-card:not([hidden]), .scheme-card:not([hidden]) { animation: ksReveal .38s cubic-bezier(.2,.8,.2,1) both; }
+.banner:not([hidden]) { animation: ksBannerIn .26s cubic-bezier(.2,.8,.2,1) both; }
+.live-text:not([hidden]) { animation: ksFade .2s ease-out both; }
+.mic.listening { animation: ksRing 1.15s ease-out infinite; }
+
+/* immediate feedback on press, no waiting for click */
+.choice:active, .cat-chip:active, .big:active, .chip:active, .link-btn:active {
+  transform: scale(.97); transition: transform 90ms ease-out;
+}
+.chip, .cat-chip, .big, .choice, .link-btn { transition: transform .16s cubic-bezier(.2,.8,.2,1), background-color .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.step-pill { animation: ksFade .3s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .mic.pulse, .mic.listening { animation: none !important; }
+}
+
 @media (max-width: 480px) {
   .setup { padding: 16px; border-radius: 16px; }
   .setup-head h1 { font-size: 24px; }
