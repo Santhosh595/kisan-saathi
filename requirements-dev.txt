@@ -1,0 +1,2 @@
+# Dev-only: generate the committed demo voice clips. Never installed in Docker.
+edge-tts>=7.0
