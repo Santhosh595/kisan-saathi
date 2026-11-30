@@ -85,7 +85,7 @@ Tests: `pytest -q` (or `docker compose exec kisan-saathi pytest -q`).
 | | Demo (default, no keys) | Live (optional keys) |
 |---|---|---|
 | Voice in | Browser Web Speech API: `kn-IN`, `hi-IN`, `mr-IN`, `te-IN`, `en-IN` (chips; microphone) | Sarvam STT through `POST /api/stt` |
-| Voice out | Browser `speechSynthesis`; if voice/lang unsupported: **"voice not available on this device"** note + same text shown | Sarvam TTS through `POST /api/tts`; on error falls back to browser speech |
+| Voice out | Keyless offline TTS (`espeak-ng`) via `POST /api/local-tts` → browser `speechSynthesis`; exact text always shown in a 🔊 panel with Repeat | Sarvam TTS through `POST /api/tts`; on error falls back to offline/browser speech |
 | Prices | `data/sample_prices.json`, **clearly labelled SAMPLE DATA**, 7 days × 5/3/5 mandis with dates | Agmarknet via `DATA_GOV_API_KEY`, timeout + cache |
 | LLM | Rule-based parsing only | Optional OpenAI enrichment; rule-based path always works |
 
@@ -111,6 +111,12 @@ Scheme and legal questions are answered from `data/knowledge_base.json`, which
 includes qualitative **state-specific scheme notes** and a legal/helpline entry.
 No scheme amount, MSP amount, eligibility rule or date is invented; every answer
 says to verify on the official site.
+
+### Askable questions (side column)
+A side column lists **24 tap-to-try questions** in en/kn/hi/mr/te: prices, sell/wait,
+schemes, payment problems, legal/helpline and out-of-scope. Tap one and the agent
+runs the real flow, speaks the answer and shows the same text in the 🔊 panel.
+This is the "what can I ask" guide for judges and farmers.
 
 ### Slips, accents and confidence 0
 The parser is deliberately tolerant. Romanised/misheard words such as
