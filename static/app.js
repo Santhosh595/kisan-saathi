@@ -1020,7 +1020,7 @@ async function handleUserText(rawText, confidence, preparsed) {
   if (parsed.intent === 'out_of_scope') {
     failures = 0; hideRetry(); clearResults();
     const msg = t('outOfScope') + ' ' + t('helpline');
-    showSimpleCard(t('outOfScope'), [msg]);
+    showSimpleCard(t('outOfScope'), [t('helpline')]);
     speak(msg); showAnythingElse(); return;
   }
 
@@ -1049,6 +1049,14 @@ function mergePending(parsed) {
   if (parsed.state && !pending.state) pending.state = parsed.state;
   if (parsed.quantity && !pending.quantity) pending.quantity = parsed.quantity;
   if (parsed.intent && parsed.intent !== 'unknown') pending.intent = parsed.intent;
+}
+function revealAnswerCard(card) {
+  if (!card) return;
+  card.hidden = false;
+  try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  card.classList.remove('just-answered');
+  void card.offsetWidth;              // restart the entrance animation
+  card.classList.add('just-answered');
 }
 function clearResults() { $('resultCard').hidden = true; $('confirmArea').hidden = true; $('storeArea').hidden = true; $('anythingArea').hidden = true; if ($('mspNote')) $('mspNote').hidden = true; }
 
@@ -1107,6 +1115,7 @@ async function goToConfirm() {
   let msg = t('confirm', { crop: cropLabel(p.crop), place: confirmPlace(p) });
   if (p.quantity) msg += ' ' + t('quantity', { q: quantityLabel(p.quantity) }); // repeat back any quantity
   $('confirmArea').hidden = false; $('confirmText').textContent = msg;
+  try { $('confirmArea').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
   $('confirmYes').textContent = t('yes'); $('confirmNo').textContent = t('no');
   $('confirmHint').textContent = t('confirmHint');
   speak(msg);
@@ -1189,7 +1198,7 @@ function trendLabel(tr) { return tr === 'rising' ? t('trendRising') : tr === 'fa
 // ------------------------------------------------------------------ render big result card
 function renderNoData(rec) {
   clearResults();
-  const card = $('schemeCard'); card.hidden = false; clear(card);
+  const card = $('schemeCard'); clear(card); revealAnswerCard(card);
   const crop = rec.crop || 'this crop';
   const district = rec.district || selectedDistrict || 'your district';
   const h = document.createElement('h2');
@@ -1224,7 +1233,7 @@ function renderNoData(rec) {
 function renderResult(rec) {
   $('schemeCard').hidden = true;
   const info = actionInfo(rec);
-  const card = $('resultCard'); card.hidden = false; card.className = 'card result-card ' + info.cls;
+  const card = $('resultCard'); card.className = 'card result-card ' + info.cls; revealAnswerCard(card);
   $('resultIcon').textContent = info.icon; $('resultAction').textContent = info.label;
   $('resultMandi').textContent = rec.mandi || rec.place || 'Kolar';
 
@@ -1318,7 +1327,7 @@ async function answerScheme(text, useLang) {
   try { ans = await api('/api/knowledge', { query: text, lang: useLang || lang }); }
   catch (e) { onUnclear(); return; }
 
-  const card = $('schemeCard'); card.hidden = false; clear(card); $('resultCard').hidden = true;
+  const card = $('schemeCard'); clear(card); $('resultCard').hidden = true; revealAnswerCard(card);
   const title = ans.title || (ans.matched ? '' : t('outOfScope'));
   const sentences = (ans.matched ? ans.sentences : [t('outOfScope')]).filter(Boolean);
 
@@ -1341,7 +1350,7 @@ async function answerScheme(text, useLang) {
 }
 
 function showSimpleCard(title, sentences) {
-  const card = $('schemeCard'); card.hidden = false; clear(card); $('resultCard').hidden = true;
+  const card = $('schemeCard'); clear(card); $('resultCard').hidden = true; revealAnswerCard(card);
   const h = document.createElement('h2'); h.textContent = title; card.appendChild(h);
   const ul = document.createElement('ul'); ul.className = 'sentences';
   for (const s of sentences) { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); }

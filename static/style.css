@@ -242,6 +242,8 @@ html, body {
 @keyframes ksCardIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes ksReveal { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes ksBannerIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes ksAnswerPop { 0% { opacity: 0; transform: translateY(22px) scale(.97); } 70% { opacity: 1; transform: translateY(-3px) scale(1.005); } 100% { opacity: 1; transform: none; } }
+.card.just-answered { animation: ksAnswerPop .42s cubic-bezier(.2,.8,.2,1) both; border-color: var(--green) !important; }
 @keyframes ksRing { 0% { box-shadow: 0 0 0 0 rgba(26,127,55,.45); } 100% { box-shadow: 0 0 0 22px rgba(26,127,55,0); } }
 @keyframes ksFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
