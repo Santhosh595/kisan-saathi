@@ -16,7 +16,10 @@ Show: mic button, language chips (kn/te/hi/mr/en), **"Demo mode, sample data"**,
 key-not-set notice, disclaimer, and the one-time district prompt.
 
 ## 0:30–2:00 — Live flow (90s)
-0. **Setup + Voice check** (15s): English-first setup shows **state → district →
+0. **Ask-column + Setup + Voice check** (20s): on the right, tap any of the 24
+   example questions in English/Kannada/Hindi/Marathi/Telugu. The agent speaks
+   back through the offline demo voice and shows the same text in the 🔊 panel.
+   Setup: English-first setup shows **state → district →
    crop category → crop**. Tap Punjab → Ludhiana → Grains → rice. Tap **Check
    voice** to hear and read a phrase and repeat it → honest PASS/FAIL. Language
    chips can switch to Kannada, Hindi, Marathi or Telugu at any time.
