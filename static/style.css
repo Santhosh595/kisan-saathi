@@ -103,6 +103,15 @@ html, body {
 .mic-status { color: var(--red); font-weight: 600; font-size: 15px; margin: 4px 0; }
 .live-text { min-height: 1.4em; font-size: 18px; font-weight: 600; color: var(--green-dark); }
 
+.spoken-text {
+  max-width: 720px; margin: 6px auto; padding: 10px 14px;
+  border-radius: 14px; background: #fff8ec; border: 2px solid var(--amber);
+  color: var(--text); font-size: 17px; font-weight: 600;
+  animation: ksFade .22s ease-out both;
+}
+.spoken-text[hidden] { display: none; }
+.no-data-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; justify-content: center; }
+
 .check-btn { display: block; margin: 8px auto; font-size: 18px; }
 .voice-check { border-color: var(--green); margin: 10px auto; max-width: 620px; text-align: center; }
 .voice-check[hidden] { display: none; }
