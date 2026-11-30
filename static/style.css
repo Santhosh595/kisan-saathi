@@ -110,6 +110,12 @@ html, body {
   animation: ksFade .22s ease-out both;
 }
 .spoken-text[hidden] { display: none; }
+.speak-again {
+  margin-left: 8px; min-height: 34px; padding: 4px 10px; border-radius: 999px;
+  border: 2px solid var(--green-dark); background: #fff; color: var(--green-dark);
+  font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.confirm-hint { font-size: 15px; color: var(--muted); margin: 4px 0 0; }
 .no-data-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; justify-content: center; }
 
 .check-btn { display: block; margin: 8px auto; font-size: 18px; }
