@@ -27,6 +27,7 @@ const STRINGS = {
     retryExtra: 'ನೀವು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಬಹುದು ಅಥವಾ ಚಿತ್ರ ಒತ್ತಿ ಆಯ್ಕೆಮಾಡಬಹುದು.',
     understood: 'ಅರ್ಥಮಾಡಿಕೊಂಡದ್ದು:',
     offlineVoice: 'ಆಫ್‍ಲೈನ್ ಡೆಮೋ ಧ್ವನಿ',
+    predRising: '3 ದಿನಗಳಲ್ಲಿ ಬೆಲೆ ಏರಿಕೆಯ ಪ್ರವೃತ್ತಿ', predFalling: '3 ದಿನಗಳಲ್ಲಿ ಬೆಲೆ ಇಳಿಕೆಯ ಪ್ರವೃತ್ತಿ', predFlat: '3 ದಿನಗಳಲ್ಲಿ ಬೆಲೆ ಸ್ಥಿರವಾಗಿದೆ', predDisclaimer: 'ಪ್ರವೃತ್ತಿ ಆಧಾರಿತ ಸೂಚನೆ; ಭವಿಷ್ಯದ ಬೆಲೆ ಅಲ್ಲ.', priceMix: 'ಮಂಡಿ ಬೆಲೆ ಪಾಲು', mandiTitle: 'ಎಲ್ಲಾ ಮಂಡಿಗಳು (SAMPLE DATA)',
     ttsFallback: 'ಈ ಭಾಷೆಗೆ ಧ್ವನಿ ಪ್ಯಾಕ್ ಇಲ್ಲ; ಪಠ್ಯ ಕೆಳಗೆ ತೋರಿಸಲಾಗಿದೆ.', noDataFor: '{crop} ಗೆ {district} ನಲ್ಲಿ ಮಾದರಿ ಬೆಲೆ ಡೇಟಾ ಇಲ್ಲ.', availableHere: 'ಇಲ್ಲಿ ಲಭ್ಯವಿರುವ ಮಾದರಿ ಬೆಳೆಗಳು:', sliceElsewhere: '{crop} ಗೆ ಮಾದರಿ ಡೇಟಾ:', viewSlice: '{district} ಡೆಮೋ ನೋಡಿ',
     checkVoice: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ', checkInstruction: 'ಈ ವಾಕ್ಯವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದಿ:',
     checkPass: 'ಧ್ವನಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ', checkFail: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ ವಿಫಲ',
@@ -76,6 +77,7 @@ const STRINGS = {
     retryExtra: 'మీరు కింద టైప్ చేయవచ్చు లేదా చిత్రాన్ని నొక్కి ఎంచుకోవచ్చు.',
     understood: 'అర్థం చేసుకున్నది:',
     offlineVoice: 'ఆఫ్‍లైన్ డెమో వాయిస్',
+    predRising: '3 రోజుల్లో ధర పెరుగుతోంది', predFalling: '3 రోజుల్లో ధర తగ్గుతోంది', predFlat: '3 రోజుల్లో ధర స్థిరంగా ఉంది', predDisclaimer: 'ధోరణి ఆధారిత సూచన; భవిష్యత్తు ధర కాదు.', priceMix: 'మండీ ధర వాటా', mandiTitle: 'అన్ని మండీలు (SAMPLE DATA)',
     ttsFallback: 'ఈ భాషకు వాయిస్ ప్యాక్ లేదు; టెక్స్ట్ కింద చూపబడింది.', noDataFor: '{district} లో {crop} కు నమూనా ధర డేటా లేదు.', availableHere: 'ఇక్కడ అందుబాటులో ఉన్న నమూనా పంటలు:', sliceElsewhere: '{crop} కు నమూనా డేటా:', viewSlice: '{district} డెమో చూడండి',
     checkVoice: 'వాయిస్ తనిఖీ', checkInstruction: 'ఈ వాక్యాన్ని గట్టిగా చదవండి:',
     checkPass: 'వాయిస్ పనిచేస్తోంది', checkFail: 'వాయిస్ తనిఖీ విఫలమైంది',
@@ -120,6 +122,7 @@ const STRINGS = {
     retryExtra: 'आप नीचे टाइप कर सकते हैं या चित्र दबाकर चुन सकते हैं।',
     understood: 'समझा गया:',
     offlineVoice: 'ऑफ़लाइन डेमो आवाज़',
+    predRising: '3 दिनों में कीमत बढ़ने की प्रवृत्ति', predFalling: '3 दिनों में कीमत घटने की प्रवृत्ति', predFlat: '3 दिनों में कीमत स्थिर', predDisclaimer: 'प्रवृत्ति-आधारित संकेत; भविष्य की कीमत नहीं।', priceMix: 'मंडी कीमत हिस्सा', mandiTitle: 'सभी मंडियाँ (SAMPLE DATA)',
     ttsFallback: 'इस भाषा के लिए वॉइस पैक नहीं है; पाठ नीचे दिखाया गया है।', noDataFor: '{district} में {crop} का सैंपल मूल्य डेटा नहीं है।', availableHere: 'यहाँ उपलब्ध सैंपल फसलें:', sliceElsewhere: '{crop} का सैंपल डेटा:', viewSlice: '{district} डेमो देखें',
     checkVoice: 'आवाज़ जाँच', checkInstruction: 'यह वाक्य जोर से पढ़ें:',
     checkPass: 'आवाज़ काम कर रही है', checkFail: 'आवाज़ जाँच विफल',
@@ -163,6 +166,7 @@ const STRINGS = {
     retryExtra: 'You can also type below or tap a picture to choose.',
     understood: 'Understood:',
     offlineVoice: 'Offline demo voice',
+    predRising: 'Prices rose over the last 3 days', predFalling: 'Prices fell over the last 3 days', predFlat: 'Prices were flat over the last 3 days', predDisclaimer: 'Trend-based indication only; not a price forecast.', priceMix: 'Share of mandi prices', mandiTitle: 'All mandis (SAMPLE DATA)',
     ttsFallback: 'Voice pack missing for this language; text is shown below.', noDataFor: 'No sample price data for {crop} in {district}.', availableHere: 'Sample crops available here:', sliceElsewhere: 'Sample data for {crop}:', viewSlice: 'View {district} demo',
     checkVoice: 'Check voice', checkInstruction: 'Read this sentence out loud:',
     checkPass: 'Voice is working', checkFail: 'Voice check failed',
@@ -205,6 +209,7 @@ const STRINGS = {
     retryExtra: 'तुम्ही खाली टाइप करू शकता किंवा चित्र दाबून निवडू शकता.',
     understood: 'समजलेले:',
     offlineVoice: 'ऑफलाइन डेमो व्हॉइस',
+    predRising: '3 दिवसांत किंमत वाढली', predFalling: '3 दिवसांत किंमत घटली', predFlat: '3 दिवसांत किंमत स्थिर', predDisclaimer: 'कल-आधारित संकेत; भविष्यातील किंमत नाही.', priceMix: 'मंडी किंमतीचा वाटा', mandiTitle: 'सर्व मंड्या (SAMPLE DATA)',
     ttsFallback: 'या भाषेसाठी व्हॉइस पॅक नाही; मजकूर खाली दाखवला आहे.', noDataFor: '{district} मध्ये {crop} साठी नमूना किंमत डेटा नाही.', availableHere: 'येथे उपलब्ध नमूना पिके:', sliceElsewhere: '{crop} साठी नमूना डेटा:', viewSlice: '{district} डेमो पहा',
     checkVoice: 'व्हॉइस तपासणी', checkInstruction: 'हा वाक्य मोठ्याने वाचा:',
     checkPass: 'व्हॉइस काम करत आहे', checkFail: 'व्हॉइस तपासणी अयशस्वी',
@@ -543,6 +548,19 @@ function browserSpeak(text) {
     // Still try to speak even without a listed voice: many engines accept the lang hint.
     window.speechSynthesis.speak(u);
   } catch (e) { showVoiceNote(true, 'tts'); }
+}
+
+// Browsers can block audio after an awaited fetch. Prime audio inside the tap gesture.
+let audioUnlocked = false;
+function primeAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) { const ac = new AC(); ac.resume().then(() => ac.close()).catch(() => {}); }
+    const silent = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
+    new Audio(silent).play().catch(() => {});
+  } catch (e) {}
 }
 
 async function playAudioBlob(blob) {
@@ -1230,6 +1248,46 @@ function renderNoData(rec) {
   speak(spoken);
   stage = 'result'; showAnythingElse();
 }
+function predictionText(rec) {
+  const base = rec.trend === 'rising' ? t('predRising')
+    : rec.trend === 'falling' ? t('predFalling') : t('predFlat');
+  return base + ' — ' + t('predDisclaimer');
+}
+function donutSvg(rows) {
+  if (!rows || !rows.length) return '';
+  const colors = ['#1a7f37', '#b9770e', '#c0392b', '#0b5fff', '#8e44ad'];
+  const total = rows.reduce((s, r) => s + (r.today || 0), 0) || 1;
+  let angle = -90, paths = '';
+  rows.forEach((r, i) => {
+    const sweep = (r.today || 0) / total * 360;
+    const color = colors[i % colors.length];
+    if (sweep >= 359.9) {
+      paths += '<circle cx="60" cy="60" r="48" fill="none" stroke="' + color + '" stroke-width="20"/>';
+    } else {
+      const a = angle * Math.PI / 180, b = (angle + sweep) * Math.PI / 180;
+      const x1 = (60 + 48 * Math.cos(a)).toFixed(2), y1 = (60 + 48 * Math.sin(a)).toFixed(2);
+      const x2 = (60 + 48 * Math.cos(b)).toFixed(2), y2 = (60 + 48 * Math.sin(b)).toFixed(2);
+      paths += '<path d="M60,60 L' + x1 + ',' + y1 + ' A48,48 0 ' + (sweep > 180 ? 1 : 0) + ' 1 ' + x2 + ',' + y2 + ' Z" fill="' + color + '"/>';
+    }
+    angle += sweep;
+  });
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="' + t('priceMix') + '">'
+    + paths + '<circle cx="60" cy="60" r="27" fill="#fff"/></svg>';
+}
+function renderMandiTable(rec) {
+  const table = $('mandiTable'); if (!table) return; clear(table);
+  const base = rec.baseline_today || 0;
+  for (const m of (rec.mandi_table || [])) {
+    const row = document.createElement('div');
+    row.className = 'mandi-row' + (m.mandi === rec.mandi ? ' best' : '');
+    const name = document.createElement('span'); name.textContent = m.mandi;
+    const price = document.createElement('span'); price.className = 'm-price'; price.textContent = fmt(m.today) + ' ' + t('perQuintal');
+    const diff = document.createElement('span'); diff.className = 'm-diff';
+    const d = Math.round((m.today || 0) - base);
+    diff.textContent = (d > 0 ? '+' : '') + fmt(d);
+    row.appendChild(name); row.appendChild(price); row.appendChild(diff); table.appendChild(row);
+  }
+}
 function renderResult(rec) {
   $('schemeCard').hidden = true;
   const info = actionInfo(rec);
@@ -1251,14 +1309,11 @@ function renderResult(rec) {
 
   $('chart').innerHTML = svgChart(rec.series || [], info.cls);  // inline SVG, no CDN
 
-  $('top3Title').textContent = t('top3');
-  const top3 = $('top3'); clear(top3);
-  for (const m of (rec.top3 || [])) {
-    const li = document.createElement('li');
-    const name = document.createElement('span'); name.textContent = m.mandi;
-    const price = document.createElement('span'); price.className = 'price'; price.textContent = fmt(m.today) + ' ' + t('perQuintal');
-    li.appendChild(name); li.appendChild(price); top3.appendChild(li);
-  }
+  $('donut').innerHTML = donutSvg(rec.mandi_table || []);
+  $('donutLabel').textContent = t('priceMix');
+  $('predictionNote').textContent = predictionText(rec);
+  $('top3Title').textContent = t('mandiTitle');
+  renderMandiTable(rec);
 
   let src = rec.source_name || rec.source || '';
   if (rec.is_sample && !/sample data/i.test(src)) src += ' — ' + t('sampleData');
@@ -1266,7 +1321,8 @@ function renderResult(rec) {
   $('sourceLine').textContent = sourceText;                       // Source + date
   $('replayBtn').textContent = t('replay'); $('shareBtn').textContent = t('share');
 
-  const spoken = info.label + '. ' + reason + (msp ? ' ' + msp : '') + ' ' + t('today') + ' ' + fmt(rec.today) + ' ' + t('perQuintal') + '. ' + sourceText;  // <20s
+  const spoken = info.label + '. ' + reason + (msp ? ' ' + msp : '') + ' ' + predictionText(rec)
+    + ' ' + t('today') + ' ' + fmt(rec.today) + ' ' + t('perQuintal') + '. ' + sourceText;
   lastResultSpoken = spoken;
   lastSummary = buildSummary(rec, info);
   speak(spoken);
@@ -1577,12 +1633,13 @@ function renderAskColumn() {
     const box = document.createElement('section'); box.className = 'ask-group';
     const h = document.createElement('h3'); h.textContent = group.name; box.appendChild(h);
     for (const [tag, text] of group.items) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'ask-item';
-      const s = document.createElement('span'); s.className = 'ask-tag'; s.textContent = tag + ' · ';
-      b.appendChild(s); b.appendChild(document.createTextNode(text));
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'ask-item tag-' + tag.toLowerCase();
+      const s = document.createElement('span'); s.className = 'ask-tag'; s.textContent = tag;
+      b.appendChild(s); b.appendChild(document.createTextNode(' ' + text));
       b.addEventListener('click', () => {
         if (lang !== group.lang) setLang(group.lang);
-        if (window.innerWidth < 1100) $('askColumn').hidden = true;
+        if (window.innerWidth < 1100) document.body.classList.remove('ask-open');
         $('typeInput').value = text;
         handleUserText(text, 1);
       });
@@ -1635,10 +1692,13 @@ async function init() {
   $('replaySpokenBtn').addEventListener('click', () => { try { window.speechSynthesis.cancel(); } catch (e) {} speak(lastSpoken); });
   $('shareBtn').addEventListener('click', shareSummary);
   $('anythingBtn').addEventListener('click', () => { const g = t('greeting'); resetConversation(); speak(g); });
+  // Unlock audio on the first real user gesture (mic/chip/example tap or key).
+  ['pointerdown', 'keydown'].forEach(ev =>
+    document.addEventListener(ev, primeAudio, { passive: true }));
   renderAskColumn();
-  $('askColumn').hidden = window.innerWidth < 1100;
-  $('askHelpToggle').addEventListener('click', () => { $('askColumn').hidden = !$('askColumn').hidden; });
-  $('askClose').addEventListener('click', () => { $('askColumn').hidden = true; });
+  document.body.classList.toggle('ask-open', window.innerWidth >= 1100);
+  $('askHelpToggle').addEventListener('click', () => document.body.classList.toggle('ask-open'));
+  $('askClose').addEventListener('click', () => document.body.classList.remove('ask-open'));
   $('changeLocationBtn').addEventListener('click', () => { setupState = selectedState; setupDistrict = selectedDistrict; openSetup('state'); });
   $('setupBackBtn').addEventListener('click', () => {
     if (setupStage === 'crop') openSetup('district', setupResumeFlow);

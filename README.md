@@ -8,6 +8,9 @@ covers **8 states, 19 districts, 25 crops in 5 categories**, driven by registrie
 kn/hi/mr/te/en. ONE core flow only:
 voice (or typed/tapped) question → confirmation → colour-coded advice card with
 7-day chart, top-3 mandis, source + date, replay/share, then "Anything else?".
+The result card also shows **all mandis** with prices and differences, an inline
+7-day line chart, a price-share donut chart, and a clearly labelled trend-based
+indication (never a fabricated forecast).
 Scheme and payment-rights questions come from a local knowledge base only.
 
 **Voice is primary.** Typing and tapping are fallbacks. No API keys are needed.
