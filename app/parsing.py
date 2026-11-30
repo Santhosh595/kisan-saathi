@@ -231,10 +231,13 @@ def _mandi_synonyms(synonyms: dict, canonical_mandis=None, states: list | None =
         for state in states:
             for district in state.get("districts", []):
                 for mandi in district.get("mandis", []):
-                    variants = [mandi]
-                    table.setdefault(mandi, []).extend(variants)
+                    table.setdefault(mandi, [mandi])
                     for lst in (district.get("mandi_synonyms", {}).get(mandi) or {}).values():
                         table[mandi].extend(lst)
+                    # a mandi named after its district inherits the district spellings
+                    if mandi == district.get("name"):
+                        for lst in (district.get("synonyms") or {}).values():
+                            table[mandi].extend(lst)
     for canon, langs in (synonyms.get("mandi", {}) or {}).items():
         table.setdefault(canon, [canon])
         for lst in langs.values():
