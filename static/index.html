@@ -2,195 +2,87 @@
 <html lang="kn">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="Kisan Saathi - voice-first selling assistant for small farmers; demo with Karnataka tomato, Uttar Pradesh wheat, Maharashtra onion">
-  <title>Kisan Saathi - ಕಿಸಾನ್ ಸಾಥಿ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kisan Saathi - voice-first tomato price assistant near Kolar">
+  <title>Kisan Saathi</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%85%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-icon" aria-hidden="true">🍅</span>
-      <span class="brand-name">Kisan Saathi</span>
-    </div>
-    <!-- language chips: kn / te / hi / mr / en -->
+    <div class="brand"><span aria-hidden="true">🍅</span> Kisan Saathi</div>
     <nav class="lang-chips" id="langChips" aria-label="Language">
       <button type="button" class="chip" data-lang="kn">ಕನ್ನಡ</button>
-      <button type="button" class="chip" data-lang="te">తెలుగు</button>
-      <button type="button" class="chip" data-lang="hi">हिन्दी</button>
-      <button type="button" class="chip" data-lang="mr">मराठी</button>
       <button type="button" class="chip" data-lang="en">English</button>
+      <!-- hidden languages: code kept, chips hidden -->
+      <button type="button" class="chip" data-lang="te" hidden>తెలుగు</button>
+      <button type="button" class="chip" data-lang="hi" hidden>हिन्दी</button>
+      <button type="button" class="chip" data-lang="mr" hidden>मराठी</button>
     </nav>
-    <button type="button" class="link-btn" id="changeLocationBtn">📍 Change location</button>
+    <div class="info-wrap">
+      <button type="button" class="demo-chip" id="demoChip" aria-expanded="false">i</button>
+      <div class="info-pop" id="infoPop" hidden>
+        <p id="infoText"></p>
+      </div>
+    </div>
   </header>
 
-  <button type="button" class="ask-help-toggle" id="askHelpToggle">💬 What can I ask?</button>
-  <aside class="ask-column" id="askColumn" aria-label="Example questions for the demo">
-    <div class="ask-head">
-      <h2>What can I ask?</h2>
-      <button type="button" class="ask-close" id="askClose" aria-label="Close">×</button>
-    </div>
-    <p class="ask-intro">Tap any question to try it. Prices are labelled SAMPLE DATA; schemes and legal notes are qualitative, not advice.</p>
-    <div id="askGroups"></div>
-  </aside>
-
-  <!-- guided setup: state -> district -> crop category/crop -->
-  <section class="setup" id="setupPanel" hidden aria-label="Choose your farm context">
-    <div class="setup-head">
-      <span class="step-pill" id="setupStepLabel">1 / 3</span>
-      <h1 id="setupTitle">Choose your state</h1>
-      <p id="setupSubtitle">Demo data is available for a few states. Add more by editing data/states.json.</p>
-      <button type="button" class="text-btn" id="setupBackBtn" hidden>← Back</button>
-    </div>
-    <div class="choice-grid" id="stateGrid"></div>
-    <div class="choice-grid" id="districtGrid" hidden></div>
-    <div class="crop-setup" id="cropSetup" hidden>
-      <div class="cat-tabs" id="categoryTabs"></div>
-      <div class="choice-grid crop-grid" id="cropGridSetup"></div>
-    </div>
-    <p class="setup-note">Voice is primary after setup. You can also type or tap at any time.</p>
-  </section>
-
-  <!-- status banner: Demo mode, sample data  |  Live: Sarvam voice / Agmarknet data (date) -->
-  <div class="banner" id="statusBanner" role="status">Demo mode, sample data</div>
-  <div class="banner warn" id="keyBanner" hidden>API key not set, running in demo mode</div>
-  <div class="banner warn" id="voiceBanner" hidden>voice not available on this device</div>
-
   <main class="main">
-    <!-- one large mic button -->
-    <section class="mic-area">
-      <button type="button" class="mic" id="micBtn" aria-label="Speak">
-        <span class="mic-icon" aria-hidden="true">🎤</span>
+    <section class="voice-area">
+      <button type="button" class="start-btn" id="startBtn"></button>
+      <button type="button" class="mic" id="micBtn" disabled aria-label="Speak">
+        <span id="micIcon" aria-hidden="true">🎤</span>
       </button>
-      <!-- live microphone level from getUserMedia + AnalyserNode -->
-      <div class="mic-meter" id="micMeter" hidden><div class="mic-meter-fill" id="micMeterFill"></div></div>
-      <p class="mic-status" id="micStatus" hidden></p>
-      <!-- live interim recognition text, shown while speaking -->
-      <p class="live-text" id="liveText" hidden></p>
-      <p class="hint" id="hintText"></p>
-      <!-- the exact spoken text is always shown here too (spoken == shown) -->
-      <p class="spoken-text" id="spokenText" hidden><span aria-hidden="true">🔊</span> <span id="spokenTextValue"></span> <button type="button" id="replaySpokenBtn" class="speak-again">Repeat</button></p>
-      <!-- guided voice self-check: speak a phrase, repeat it, see an honest PASS/FAIL -->
-      <button type="button" class="big secondary check-btn" id="voiceCheckBtn"></button>
-      <section class="card voice-check" id="voiceCheckCard" hidden>
-        <p class="check-phrase" id="checkPhrase"></p>
-        <p class="check-result" id="checkResult"></p>
-        <p class="check-heard" id="checkHeard"></p>
-        <p class="source" id="checkNote"></p>
-        <button type="button" class="big secondary" id="checkAgainBtn"></button>
-      </section>
+      <p class="mic-state" id="micState"></p>
+      <p class="hint" id="hint"></p>
+      <p class="voice-note" id="voiceNote" hidden></p>
     </section>
 
-    <!-- typed input always works -->
-    <section class="type-area">
-      <form id="typeForm" autocomplete="off">
-        <input type="text" id="typeInput" class="type-input" aria-label="Type your question">
-        <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">➤</button>
-      </form>
-    </section>
+    <form class="type-form" id="typeForm" autocomplete="off">
+      <input id="typeInput" class="type-input" type="text" aria-label="Type your question">
+      <button id="sendBtn" class="send-btn" type="submit" aria-label="Send">➤</button>
+    </form>
 
-    <!-- confirmation: big tick / cross -->
-    <section class="confirm-area" id="confirmArea" hidden>
-      <p class="confirm-text" id="confirmText"></p>
-      <p class="confirm-hint" id="confirmHint"></p>
-      <div class="confirm-btns">
-        <button type="button" class="big yes" id="confirmYes" aria-label="Yes">✓</button>
-        <button type="button" class="big no" id="confirmNo" aria-label="No">✗</button>
+    <div class="examples" id="examples"></div>
+
+    <section class="confirm" id="confirmBox" hidden>
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button type="button" class="action yes" id="confirmYes"></button>
+        <button type="button" class="action" id="confirmNo"></button>
       </div>
     </section>
 
-    <!-- can you store? big tick / cross -->
-    <section class="confirm-area" id="storeArea" hidden>
-      <p class="confirm-text" id="storeText"></p>
-      <div class="confirm-btns">
-        <button type="button" class="big yes" id="storeYes" aria-label="Yes">✓</button>
-        <button type="button" class="big no" id="storeNo" aria-label="No">✗</button>
+    <section class="card" id="answerCard" hidden>
+      <div class="verdict" id="verdict"></div>
+      <p class="price" id="priceLine"></p>
+      <p class="reason" id="reasonLine"></p>
+      <div class="chart" id="chart"></div>
+      <div class="mandi-rows" id="mandiRows"></div>
+      <p class="source" id="sourceLine"></p>
+      <div class="card-actions">
+        <button type="button" class="action" id="replayBtn"></button>
+        <button type="button" class="action" id="stopBtn"></button>
+        <button type="button" class="action" id="newBtn"></button>
       </div>
     </section>
 
-    <!-- retry after unclear input -->
-    <section class="retry-area" id="retryArea" hidden>
-      <button type="button" class="big retry" id="retryBtn"></button>
+    <section class="card text-card" id="textCard" hidden>
+      <h2 id="textTitle"></h2>
+      <p id="textBody"></p>
+      <p class="source" id="textSource"></p>
+      <p class="helpline" id="textHelpline"></p>
+      <p class="disclaimer" id="textDisclaimer"></p>
     </section>
 
-    <!-- tap-to-choose fallback after 2 failures: crop + mandi icons -->
-    <section class="tap-area" id="tapArea" hidden>
-      <p class="tap-title" id="tapTitle"></p>
-      <div class="tap-grid" id="tapCrops">
-        <button type="button" class="tap crop" id="tapTomato"><span class="tap-icon">🍅</span><span class="tap-label" id="tapTomatoLabel">Tomato</span></button>
-      </div>
-      <div class="tap-grid" id="tapMandis"></div>
-    </section>
-
-    <!-- scheme answer card -->
-    <section class="card scheme-card" id="schemeCard" hidden></section>
-
-    <!-- full-width answer stage: centred cards, auto-scrolled into view -->
-    <section class="answer-stage" id="answerStage" hidden aria-label="Answer">
-      <div class="answer-top">
-        <span class="answer-kicker" id="answerKicker">ANSWER · SAMPLE DATA</span>
-        <button type="button" class="answer-close" id="answerClose" aria-label="Close answer">×</button>
-      </div>
-      <section class="card result-card" id="resultCard" hidden>
-        <div class="result-grid">
-          <div class="r-hero">
-            <div class="result-head">
-              <span class="result-icon" id="resultIcon" aria-hidden="true">✅</span>
-              <h2 class="result-action" id="resultAction"></h2>
-            </div>
-            <p class="result-mandi" id="resultMandi"></p>
-            <p class="result-reason" id="resultReason"></p>
-            <p class="msp-note" id="mspNote" hidden></p>
-            <div class="price-row" id="priceRow"></div>
-          </div>
-          <div class="r-charts">
-            <div class="price-viz">
-              <div class="chart" id="chart"></div>
-              <div class="donut-wrap"><div class="donut" id="donut"></div><p class="donut-label" id="donutLabel"></p></div>
-            </div>
-            <p class="prediction" id="predictionNote"></p>
-          </div>
-          <div class="r-mandis">
-            <h3 class="top3-title" id="top3Title"></h3>
-            <div class="mandi-table" id="mandiTable"></div>
-          </div>
-          <div class="r-footer">
-            <p class="source" id="sourceLine"></p>
-            <div class="card-btns">
-              <button type="button" class="big secondary" id="replayBtn"></button>
-              <button type="button" class="big secondary" id="shareBtn"></button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </section>
-
-    <!-- Anything else? -->
-    <section class="anything" id="anythingArea" hidden>
-      <p class="anything-text" id="anythingText"></p>
-      <button type="button" class="big secondary" id="anythingBtn"></button>
+    <section class="failure" id="failureBox" hidden>
+      <p id="failureText"></p>
+      <button type="button" class="action" id="failureBtn"></button>
     </section>
   </main>
 
-  <!-- diagnostics: open the app at /?debug=1 -->
-  <section class="debug" id="debugPanel" hidden aria-label="Voice diagnostics">
-    <h2>Voice debug</h2>
-    <dl>
-      <dt>Browser</dt><dd id="dbgBrowser">—</dd>
-      <dt>SpeechRecognition</dt><dd id="dbgSupport">—</dd>
-      <dt>Mic permission</dt><dd id="dbgPermission">—</dd>
-      <dt>Selected language</dt><dd id="dbgLang">—</dd>
-      <dt>Last error</dt><dd id="dbgError">—</dd>
-      <dt>Recognition language used</dt><dd id="dbgUsedLang">—</dd>
-    </dl>
-    <button type="button" class="big secondary" id="testMicBtn">Test mic (en / hi / kn / mr / te)</button>
-    <pre id="debugResults">Not run yet.</pre>
-  </section>
-
-  <!-- visible disclaimer -->
-  <footer class="disclaimer" id="disclaimer"></footer>
-
+  <script src="/static/config.js"></script>
+  <script src="/static/audio.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>
