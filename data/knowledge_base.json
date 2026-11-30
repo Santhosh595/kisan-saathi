@@ -451,5 +451,345 @@
       "बिल",
       "कागदपत्रे"
     ]
+  },
+  {
+    "id": "state_scheme_karnataka",
+    "state": "Karnataka",
+    "crops": [
+      "tomato",
+      "onion",
+      "wheat",
+      "brinjal",
+      "banana"
+    ],
+    "titles": {
+      "en": "Karnataka: state market and scheme information (demo note)"
+    },
+    "texts": {
+      "en": [
+        "This demo has qualitative information for Karnataka; it does not store current scheme amounts, dates or eligibility rules.",
+        "For Karnataka crops including tomato, onion, wheat, brinjal, banana, check current state and central schemes on the official government portal or at your local agriculture office.",
+        "Prices shown in this app are SAMPLE DATA only, not official market prices; verify on the official site."
+      ]
+    },
+    "source_name": "Karnataka Agriculture Department (official site - verify)",
+    "source_url": "",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "karnataka",
+      "karnataka scheme",
+      "karnataka mandi",
+      "scheme karnataka",
+      "current scheme",
+      "government scheme",
+      "state scheme",
+      "tomato",
+      "onion",
+      "wheat",
+      "brinjal",
+      "banana"
+    ]
+  },
+  {
+    "id": "state_scheme_uttar_pradesh",
+    "state": "Uttar Pradesh",
+    "crops": [
+      "wheat",
+      "rice",
+      "potato",
+      "mustard",
+      "gram"
+    ],
+    "titles": {
+      "en": "Uttar Pradesh: state market and scheme information (demo note)"
+    },
+    "texts": {
+      "en": [
+        "This demo has qualitative information for Uttar Pradesh; it does not store current scheme amounts, dates or eligibility rules.",
+        "For Uttar Pradesh crops including wheat, rice, potato, mustard, gram, check current state and central schemes on the official government portal or at your local agriculture office.",
+        "Prices shown in this app are SAMPLE DATA only, not official market prices; verify on the official site."
+      ]
+    },
+    "source_name": "Uttar Pradesh Agriculture Department (official site - verify)",
+    "source_url": "",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "uttar pradesh",
+      "uttar pradesh scheme",
+      "uttar pradesh mandi",
+      "scheme uttar pradesh",
+      "current scheme",
+      "government scheme",
+      "state scheme",
+      "wheat",
+      "rice",
+      "potato",
+      "mustard",
+      "gram"
+    ]
+  },
+  {
+    "id": "state_scheme_maharashtra",
+    "state": "Maharashtra",
+    "crops": [
+      "onion",
+      "tomato",
+      "banana",
+      "soybean",
+      "chilli"
+    ],
+    "titles": {
+      "en": "Maharashtra: state market and scheme information (demo note)"
+    },
+    "texts": {
+      "en": [
+        "This demo has qualitative information for Maharashtra; it does not store current scheme amounts, dates or eligibility rules.",
+        "For Maharashtra crops including onion, tomato, banana, soybean, chilli, check current state and central schemes on the official government portal or at your local agriculture office.",
+        "Prices shown in this app are SAMPLE DATA only, not official market prices; verify on the official site."
+      ]
+    },
+    "source_name": "Maharashtra Agriculture Department (official site - verify)",
+    "source_url": "",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "maharashtra",
+      "maharashtra scheme",
+      "maharashtra mandi",
+      "scheme maharashtra",
+      "current scheme",
+      "government scheme",
+      "state scheme",
+      "onion",
+      "tomato",
+      "banana",
+      "soybean",
+      "chilli"
+    ]
+  },
+  {
+    "id": "state_scheme_punjab",
+    "state": "Punjab",
+    "crops": [
+      "wheat",
+      "rice",
+      "maize",
+      "potato"
+    ],
+    "titles": {
+      "en": "Punjab: state market and scheme information (demo note)"
+    },
+    "texts": {
+      "en": [
+        "This demo has qualitative information for Punjab; it does not store current scheme amounts, dates or eligibility rules.",
+        "For Punjab crops including wheat, rice, maize, potato, check current state and central schemes on the official government portal or at your local agriculture office.",
+        "Prices shown in this app are SAMPLE DATA only, not official market prices; verify on the official site."
+      ]
+    },
+    "source_name": "Punjab Agriculture Department (official site - verify)",
+    "source_url": "",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "punjab",
+      "punjab scheme",
+      "punjab mandi",
+      "scheme punjab",
+      "current scheme",
+      "government scheme",
+      "state scheme",
+      "wheat",
+      "rice",
+      "maize",
+      "potato"
+    ]
+  },
+  {
+    "id": "state_scheme_madhya_pradesh",
+    "state": "Madhya Pradesh",
+    "crops": [
+      "soybean",
+      "wheat",
+      "gram",
+      "chilli"
+    ],
+    "titles": {
+      "en": "Madhya Pradesh: state market and scheme information (demo note)"
+    },
+    "texts": {
+      "en": [
+        "This demo has qualitative information for Madhya Pradesh; it does not store current scheme amounts, dates or eligibility rules.",
+        "For Madhya Pradesh crops including soybean, wheat, gram, chilli, check current state and central schemes on the official government portal or at your local agriculture office.",
+        "Prices shown in this app are SAMPLE DATA only, not official market prices; verify on the official site."
+      ]
+    },
+    "source_name": "Madhya Pradesh Agriculture Department (official site - verify)",
+    "source_url": "",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "madhya pradesh",
+      "madhya pradesh scheme",
+      "madhya pradesh mandi",
+      "scheme madhya pradesh",
+      "current scheme",
+      "government scheme",
+      "state scheme",
+      "soybean",
+      "wheat",
+      "gram",
+      "chilli"
+    ]
+  },
+  {
+    "id": "state_scheme_tamil_nadu",
+    "state": "Tamil Nadu",
+    "crops": [
+      "rice",
+      "banana",
+      "tomato",
+      "onion"
+    ],
+    "titles": {
+      "en": "Tamil Nadu: state market and scheme information (demo note)"
+    },
+    "texts": {
+      "en": [
+        "This demo has qualitative information for Tamil Nadu; it does not store current scheme amounts, dates or eligibility rules.",
+        "For Tamil Nadu crops including rice, banana, tomato, onion, check current state and central schemes on the official government portal or at your local agriculture office.",
+        "Prices shown in this app are SAMPLE DATA only, not official market prices; verify on the official site."
+      ]
+    },
+    "source_name": "Tamil Nadu Agriculture Department (official site - verify)",
+    "source_url": "",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "tamil nadu",
+      "tamil nadu scheme",
+      "tamil nadu mandi",
+      "scheme tamil nadu",
+      "current scheme",
+      "government scheme",
+      "state scheme",
+      "rice",
+      "banana",
+      "tomato",
+      "onion"
+    ]
+  },
+  {
+    "id": "state_scheme_telangana",
+    "state": "Telangana",
+    "crops": [
+      "rice",
+      "maize",
+      "chilli",
+      "tomato"
+    ],
+    "titles": {
+      "en": "Telangana: state market and scheme information (demo note)"
+    },
+    "texts": {
+      "en": [
+        "This demo has qualitative information for Telangana; it does not store current scheme amounts, dates or eligibility rules.",
+        "For Telangana crops including rice, maize, chilli, tomato, check current state and central schemes on the official government portal or at your local agriculture office.",
+        "Prices shown in this app are SAMPLE DATA only, not official market prices; verify on the official site."
+      ]
+    },
+    "source_name": "Telangana Agriculture Department (official site - verify)",
+    "source_url": "",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "telangana",
+      "telangana scheme",
+      "telangana mandi",
+      "scheme telangana",
+      "current scheme",
+      "government scheme",
+      "state scheme",
+      "rice",
+      "maize",
+      "chilli",
+      "tomato"
+    ]
+  },
+  {
+    "id": "state_scheme_bihar",
+    "state": "Bihar",
+    "crops": [
+      "wheat",
+      "rice",
+      "potato",
+      "onion"
+    ],
+    "titles": {
+      "en": "Bihar: state market and scheme information (demo note)"
+    },
+    "texts": {
+      "en": [
+        "This demo has qualitative information for Bihar; it does not store current scheme amounts, dates or eligibility rules.",
+        "For Bihar crops including wheat, rice, potato, onion, check current state and central schemes on the official government portal or at your local agriculture office.",
+        "Prices shown in this app are SAMPLE DATA only, not official market prices; verify on the official site."
+      ]
+    },
+    "source_name": "Bihar Agriculture Department (official site - verify)",
+    "source_url": "",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "bihar",
+      "bihar scheme",
+      "bihar mandi",
+      "scheme bihar",
+      "current scheme",
+      "government scheme",
+      "state scheme",
+      "wheat",
+      "rice",
+      "potato",
+      "onion"
+    ]
+  },
+  {
+    "id": "legal_advice_basics",
+    "titles": {
+      "en": "Legal help and helplines (information only)"
+    },
+    "texts": {
+      "en": [
+        "This app gives information, not legal advice.",
+        "For sale disputes, payment problems or scheme questions, contact the Kisan Call Centre 1800-180-1551 or your local Raitha Samparka Kendra / agriculture office.",
+        "Laws and market rules differ by state; verify on the official site before acting."
+      ]
+    },
+    "source_name": "Kisan Call Centre, Government of India",
+    "source_url": "https://www.kisancallcentre.gov.in",
+    "last_checked": "2026-11-27",
+    "checked_online": false,
+    "verify_flag": true,
+    "keywords": [
+      "legal",
+      "legal advice",
+      "law",
+      "helpline",
+      "complaint",
+      "case",
+      "court",
+      "advocate",
+      "kisan call centre",
+      "1800-180-1551"
+    ]
   }
 ]
