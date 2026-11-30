@@ -1,7 +1,8 @@
 # Kisan Saathi — 3-minute Round 2 demo script
 
-**Theme:** livelihoods and small business. One flow, three farmer contexts.
+**Theme:** livelihoods and small business. One flow, eight states, 25 crops.
 Run `docker compose up --build`, open http://localhost:8000. No `.env`, no keys.
+The app starts in English; language chips switch kn/hi/mr/te/en.
 
 ## 0:00–0:30 — Problem (30s)
 > "A small farmer standing in a noisy mandi needs one answer: *should I sell
@@ -15,9 +16,10 @@ Show: mic button, language chips (kn/te/hi/mr/en), **"Demo mode, sample data"**,
 key-not-set notice, disclaimer, and the one-time district prompt.
 
 ## 0:30–2:00 — Live flow (90s)
-0. **Voice check** (first, 10s): tap **Check voice**, hear and read the phrase,
-   repeat it aloud → PASS/FAIL with exactly what was heard (Google Chrome
-   speech service, internet needed). This proves voice before the main demo.
+0. **Setup + Voice check** (15s): English-first setup shows **state → district →
+   crop category → crop**. Tap Punjab → Ludhiana → Grains → rice. Tap **Check
+   voice** to hear and read a phrase and repeat it → honest PASS/FAIL. Language
+   chips can switch to Kannada, Hindi, Marathi or Telugu at any time.
 1. **District** (first open): say "Kolar" or tap 📍 Kolar. Stored in browser
    localStorage only. Mic pulses, greeting spoken.
 2. **Karnataka / tomato / Kannada** (≈30s): type or say `Kolar tomato bele`
@@ -58,4 +60,4 @@ key-not-set notice, disclaimer, and the one-time district prompt.
   no audio/transcript storage, visible disclaimer.
 - Launch: pilot with one mandi per state; verify scheme text with Kisan Call
   Centre 1800-180-1551; collect native-speaker translations; add live API keys
-  only after field names are verified. `pytest -q` → 65 tests.
+  only after field names are verified. `pytest -q` → 63 tests.
