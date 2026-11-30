@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import integrations, knowledge, parsing, recommend
+from . import integrations, knowledge, parsing, recommend, voice
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
@@ -101,6 +101,7 @@ class ParseRequest(BaseModel):
 
 class RecommendRequest(BaseModel):
     crop: str = "tomato"
+    lang: str = "kn"
     place: str | None = None
     state: str | None = None
     district: str | None = None
@@ -181,7 +182,10 @@ async def config():
         "crops": CROPS,
         "categories": _load_json("crops.json").get("categories", []),
         "mandis": CANONICAL_MANDIS,
-        "default_language": "en",
+        "default_language": "kn",
+        "enabled_languages": ["kn", "en"],
+        "always_confirm": False,
+        "demo_scope": {"crop": "tomato", "state": "Karnataka", "district": "Kolar"},
         "default_place": DEFAULT_PLACE,
         "translation_review": "not native-speaker reviewed",
         "transport_threshold": integrations.transport_threshold(),
@@ -204,6 +208,34 @@ def _confirm_words(key: str) -> list[str]:
     for lst in SYNONYMS.get(key, {}).values():
         out.extend(lst)
     return out
+
+
+def add_spoken(data: dict, phrase_id: str, lang: str, **values) -> dict:
+    """Attach the short spoken sentence and its committed clip URL, when present."""
+    lang = lang if lang in voice.SUPPORTED_LANGS else "kn"
+    text = voice.spoken_text(phrase_id, lang, **values)
+    data["phrase_id"] = phrase_id
+    data["spoken_text"] = text
+    data["audio_url"] = voice.clip_url(lang, text)
+    return data
+
+
+def recommendation_phrase(rec: dict) -> tuple[str, dict]:
+    if rec.get("action") == recommend.ACTION_GO_TO:
+        return "price_go_to", {"mandi": rec.get("mandi"),
+                               "diff": rec.get("today", 0) - rec.get("baseline_today", 0)}
+    if rec.get("action") == recommend.ACTION_WAIT:
+        return "price_wait", {}
+    if rec.get("trend") == "falling":
+        return "price_falling", {"mandi": rec.get("series_mandi"), "price": rec.get("today", 0)}
+    return "price_sell", {"mandi": rec.get("series_mandi"), "price": rec.get("today", 0)}
+
+
+@app.get("/api/voice/{phrase_id}")
+async def voice_endpoint(phrase_id: str, lang: str = "kn", request: Request = None):
+    values = dict(request.query_params) if request is not None else {}
+    values.pop("lang", None)
+    return add_spoken({"phrase_id": phrase_id, "lang": lang}, phrase_id, lang, **values)
 
 
 @app.post("/api/parse")
@@ -252,9 +284,10 @@ async def recommend_endpoint(req: RecommendRequest):
     info = crop_info(crop_name)
     if not info:
         # unknown crop: no fabricated advice, no guessed prices
-        return {"ok": False, "crop": req.crop, "reason_key": "no_data",
-                "reason": "This crop is not in the demo registry.",
-                "action": None, "mandi_table": [], "top3": [], "needs_can_store": False}
+        return add_spoken({"ok": False, "crop": req.crop, "reason_key": "no_data",
+                           "reason": "This crop is not in the demo registry.",
+                           "action": None, "mandi_table": [], "top3": [],
+                           "needs_can_store": False}, "out_of_scope", req.lang)
     place = req.place or district or DEFAULT_PLACE
     canon = parsing.extract_place(place, SYNONYMS, CANONICAL_MANDIS, STATES) or place
     # if no mandi was spoken, use the district's own mandi as the place
@@ -304,7 +337,8 @@ async def recommend_endpoint(req: RecommendRequest):
                     elsewhere.append({"state": s.get("state"), "district": s.get("district"),
                                       "today": stats["today"], "data_date": s.get("data_date")})
         rec["crop_elsewhere"] = elsewhere
-    return rec
+    phrase_id, values = recommendation_phrase(rec)
+    return add_spoken(rec, phrase_id, req.lang, **values)
 
 
 @app.post("/api/knowledge")
@@ -315,7 +349,15 @@ async def knowledge_endpoint(req: KnowledgeRequest):
             req.query, SYNONYMS.get("romanized_kannada"),
             disambiguation=SYNONYMS.get("language_disambiguation"),
         )
-    return knowledge.answer_query(req.query, KB, lang=lang)
+    ans = knowledge.answer_query(req.query, KB, lang=lang)
+    phrase_id = "out_of_scope"
+    if ans.get("matched"):
+        entry_id = ans.get("id", "")
+        if "insurance" in entry_id:
+            phrase_id = "crop_insurance"
+        elif "payment" in entry_id:
+            phrase_id = "payment_problem"
+    return add_spoken(ans, phrase_id, lang)
 
 
 @app.post("/api/stt")
