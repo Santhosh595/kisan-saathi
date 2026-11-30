@@ -11,8 +11,11 @@ voice (or typed/tapped) question → confirmation → colour-coded advice card w
 Scheme and payment-rights questions come from a local knowledge base only.
 
 **Voice is primary.** Typing and tapping are fallbacks. No API keys are needed.
-The exact spoken answer is also shown in a highlighted "🔊" text panel, so the
-user can read what was said even when the device has no voice pack. If a crop
+The exact spoken answer is also shown in a highlighted "🔊" text panel with a
+**Repeat** button, so the user can read/replay what was said even when the
+device has no voice pack. Browser speech uses an exact language voice when
+available, otherwise the closest installed voice; audio still depends on the
+device/browser. If a crop
 has no sample price in the chosen district, the app says so and lists the
 sample crops that *are* available there instead of showing nothing.
 
