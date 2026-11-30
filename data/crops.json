@@ -1,207 +1,982 @@
 {
-  "_note": "Crop registry. Prices are read from data/sample_prices.json (SAMPLE DATA) or live Agmarknet; NO MSP amount is stored anywhere. msp_value is always null and verify_flag is true: check the official MSP/procurement site before acting.",
+  "_note": "Crop registry with categories. msp_value is always null; no invented amounts or eligibility rules. Add a crop object to extend.",
   "translation_review": "not native-speaker reviewed",
-  "crops": [
+  "categories": [
     {
-      "name": "tomato",
-      "emoji": "🍅",
-      "unit": "INR per quintal",
-      "storable": false,
-      "is_msp_crop": false,
-      "msp_value": null,
-      "msp_note": "Tomato is not an MSP crop. State or central market-intervention / price-stabilisation schemes may exist; check the official site and your local agriculture office. No MSP amount is stored here.",
-      "verify_flag": true,
-      "synonyms": {
-        "en": [
-          "tomato",
-          "tomatoes",
-          "tomoto",
-          "tomate",
-          "tamatar",
-          "tamata",
-          "tomatoe",
-          "tomatos",
-          "tomattos",
-          "tomata",
-          "thomato",
-          "tomat",
-          "tomato ",
-          "tomatoos"
-        ],
-        "kn": [
-          "ಟೊಮೆಟೊ",
-          "ಟೊಮ್ಯಾಟೊ",
-          "ಟೊಮಟೊ",
-          "ಟಮಾಟೊ",
-          "ಟಮಾಟ",
-          "ಟೊಮಾಟೊ",
-          "ಟೊಮಾಟ",
-          "ಟೊಮಟ",
-          "ಟೊಮಟಿ",
-          "ಟಮಟಿ"
-        ],
-        "te": [
-          "టమాటా",
-          "టమాట",
-          "టమటా",
-          "తమటా",
-          "టమట",
-          "టమాటం",
-          "టొమాటో"
-        ],
-        "hi": [
-          "टमाटर",
-          "टमाटरा",
-          "टमटर",
-          "टमाट",
-          "टमाटर "
-        ],
-        "mr": [
-          "टोमॅटो",
-          "टॉमेटो",
-          "टमाटर",
-          "टमाटे",
-          "टोमेटो",
-          "टोमेटोस"
-        ],
-        "roman": [
-          "tomato",
-          "tomate",
-          "tometo",
-          "tomoto",
-          "tamatar",
-          "tamata",
-          "tomata",
-          "tomatoe",
-          "tomattos",
-          "thomato",
-          "tomat",
-          "tomatoos",
-          "tamato",
-          "tameto",
-          "tomatee"
-        ]
-      }
+      "name": "Grains",
+      "emoji": "🌾",
+      "description": "Cereals and food grains"
     },
     {
+      "name": "Vegetables",
+      "emoji": "🥬",
+      "description": "Daily vegetables"
+    },
+    {
+      "name": "Fruits",
+      "emoji": "🍎",
+      "description": "Fruits"
+    },
+    {
+      "name": "Pulses",
+      "emoji": "🫘",
+      "description": "Dals and pulses"
+    },
+    {
+      "name": "Cash crops",
+      "emoji": "🧵",
+      "description": "Industrial and oilseed crops"
+    }
+  ],
+  "crops": [
+    {
       "name": "wheat",
+      "category": "Grains",
       "emoji": "🌾",
       "unit": "INR per quintal",
       "storable": true,
       "is_msp_crop": true,
       "msp_value": null,
-      "msp_note": "Wheat is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms on the government portal or at your local agriculture office.",
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
       "verify_flag": true,
       "synonyms": {
         "en": [
           "wheat",
           "wheats",
           "wheet",
-          "whait",
-          "wheat "
-        ],
-        "kn": [
-          "ಗೋಧಿ",
-          "ಗೋಧಿ ಬೆಳೆ",
-          "ಗೋಹುಲಿ"
-        ],
-        "te": [
-          "గోధుమ",
-          "గోధుమలు",
-          "గోధుమల"
+          "gehu",
+          "gehun",
+          "gahu"
         ],
         "hi": [
           "गेहूँ",
           "गेहूं",
-          "गहूं",
-          "गेहू",
-          "गहूँ",
-          "गहुँ"
+          "गहूँ"
+        ],
+        "kn": [
+          "ಗೋಧಿ"
         ],
         "mr": [
           "गहू",
-          "गव्हा",
-          "गहूँ",
-          "गव्हे"
+          "गव्हा"
+        ],
+        "te": [
+          "గోధుమ",
+          "గోధుమలు"
         ],
         "roman": [
           "wheat",
+          "wheats",
+          "wheet",
           "gehu",
           "gehun",
-          "gahu",
-          "gavha",
-          "wheet",
-          "whait",
-          "gehoon",
-          "gahun",
-          "gavhan",
-          "ghahu",
-          "godu",
-          "godhuma"
+          "gahu"
+        ]
+      }
+    },
+    {
+      "name": "rice",
+      "category": "Grains",
+      "emoji": "🍚",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "rice",
+          "paddy",
+          "chawal",
+          "chaval"
+        ],
+        "hi": [
+          "चावल",
+          "धान"
+        ],
+        "kn": [
+          "ಅಕ್ಕಿ",
+          "ಭತ್ತ"
+        ],
+        "mr": [
+          "तांदूळ",
+          "भात"
+        ],
+        "te": [
+          "బియ్యం",
+          "వరి"
+        ],
+        "roman": [
+          "rice",
+          "paddy",
+          "chawal",
+          "chaval"
+        ]
+      }
+    },
+    {
+      "name": "maize",
+      "category": "Grains",
+      "emoji": "🌽",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "maize",
+          "corn",
+          "makka",
+          "makai"
+        ],
+        "hi": [
+          "मक्का",
+          "मकई"
+        ],
+        "kn": [
+          "ಮೆಕ್ಕೆ ಜೋಳ"
+        ],
+        "mr": [
+          "मका"
+        ],
+        "te": [
+          "మొక్కజొన్న"
+        ],
+        "roman": [
+          "maize",
+          "corn",
+          "makka",
+          "makai"
+        ]
+      }
+    },
+    {
+      "name": "millet",
+      "category": "Grains",
+      "emoji": "🌱",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "millet",
+          "ragi",
+          "jowar",
+          "bajra",
+          "ragi"
+        ],
+        "hi": [
+          "रागी",
+          "ज्वार",
+          "बाजरा"
+        ],
+        "kn": [
+          "ರಾಗಿ",
+          "ಜೋಳ"
+        ],
+        "mr": [
+          "रागी",
+          "ज्वारी"
+        ],
+        "te": [
+          "రాగి",
+          "జొన్న"
+        ],
+        "roman": [
+          "millet",
+          "ragi",
+          "jowar",
+          "bajra",
+          "ragi"
+        ]
+      }
+    },
+    {
+      "name": "tomato",
+      "category": "Vegetables",
+      "emoji": "🍅",
+      "unit": "INR per quintal",
+      "storable": false,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "tomato",
+          "tomatoes",
+          "tamatar",
+          "tamato",
+          "tometo"
+        ],
+        "hi": [
+          "टमाटर"
+        ],
+        "kn": [
+          "ಟೊಮೆಟೊ",
+          "ಟೊಮ್ಯಾಟೊ"
+        ],
+        "mr": [
+          "टोमॅटो"
+        ],
+        "te": [
+          "టమాటా",
+          "టమాట"
+        ],
+        "roman": [
+          "tomato",
+          "tomatoes",
+          "tamatar",
+          "tamato",
+          "tometo"
         ]
       }
     },
     {
       "name": "onion",
+      "category": "Vegetables",
       "emoji": "🧅",
       "unit": "INR per quintal",
       "storable": true,
       "is_msp_crop": false,
       "msp_value": null,
-      "msp_note": "Onion is not an MSP crop here; state or central market-intervention / price-stabilisation schemes may exist. Check the official site and your local agriculture office. No MSP amount is stored here.",
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
       "verify_flag": true,
       "synonyms": {
         "en": [
           "onion",
           "onions",
-          "onin",
-          "onion ",
-          "onian",
-          "union"
-        ],
-        "kn": [
-          "ಈರುಳ್ಳಿ",
-          "ಉಳ್ಳಾಗಡ್ಡಿ",
-          "ಈರುಳ್ಳಿ "
-        ],
-        "te": [
-          "ఉల్లిపాయ",
-          "ఉల్లి",
-          "ఉల్లిపాయలు"
+          "kanda",
+          "pyaz",
+          "pyaaz"
         ],
         "hi": [
           "प्याज़",
-          "प्याज",
-          "पियाज",
-          "प्याज़ा",
-          "प्याजम"
+          "प्याज"
+        ],
+        "kn": [
+          "ಈರುಳ್ಳಿ"
         ],
         "mr": [
           "कांदा",
-          "कांदे",
-          "कांद्या",
-          "कांद्याचा",
-          "कांद्याची",
-          "कांदा ",
-          "कandem"
+          "कांदे"
+        ],
+        "te": [
+          "ఉల్లిపాయ",
+          "ఉల్లి"
         ],
         "roman": [
           "onion",
+          "onions",
           "kanda",
-          "kande",
           "pyaz",
-          "piyaj",
-          "ulli",
-          "onins",
-          "onian",
-          "unian",
-          "kandya",
-          "kandhe",
-          "kandem",
-          "pyaj",
-          "pyaaj",
-          "ullipaya",
-          "ulli paya"
+          "pyaaz"
+        ]
+      }
+    },
+    {
+      "name": "potato",
+      "category": "Vegetables",
+      "emoji": "🥔",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "potato",
+          "potatoes",
+          "aloo",
+          "alu"
+        ],
+        "hi": [
+          "आलू",
+          "अलू"
+        ],
+        "kn": [
+          "ಆಲೂಗಡ್ಡೆ",
+          "ಆಲೂ"
+        ],
+        "mr": [
+          "बटाटा",
+          "आलू"
+        ],
+        "te": [
+          "బంగాళాదుంప",
+          "ఆలూ"
+        ],
+        "roman": [
+          "potato",
+          "potatoes",
+          "aloo",
+          "alu"
+        ]
+      }
+    },
+    {
+      "name": "brinjal",
+      "category": "Vegetables",
+      "emoji": "🍆",
+      "unit": "INR per quintal",
+      "storable": false,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "brinjal",
+          "eggplant",
+          "baingan",
+          "begun"
+        ],
+        "hi": [
+          "बैंगन"
+        ],
+        "kn": [
+          "ಬದನೆಕಾಯಿ",
+          "ಬದನೆ"
+        ],
+        "mr": [
+          "वांगे"
+        ],
+        "te": [
+          "వంకాయ"
+        ],
+        "roman": [
+          "brinjal",
+          "eggplant",
+          "baingan",
+          "begun"
+        ]
+      }
+    },
+    {
+      "name": "chilli",
+      "category": "Vegetables",
+      "emoji": "🌶️",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "chilli",
+          "chili",
+          "mirchi",
+          "mirch",
+          "mirapakaya",
+          "mirapaka"
+        ],
+        "hi": [
+          "मिर्च",
+          "मिर्ची"
+        ],
+        "kn": [
+          "ಮೆಣಸು",
+          "ಮೆಣಸಿನಕಾಯಿ"
+        ],
+        "mr": [
+          "मिरची"
+        ],
+        "te": [
+          "మిరపకాయ",
+          "కారం",
+          "mirapakaya",
+          "mirapaka",
+          "mirchi"
+        ],
+        "roman": [
+          "chilli",
+          "chili",
+          "mirchi",
+          "mirch",
+          "mirapakaya",
+          "mirapaka"
+        ]
+      }
+    },
+    {
+      "name": "okra",
+      "category": "Vegetables",
+      "emoji": "🥬",
+      "unit": "INR per quintal",
+      "storable": false,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "okra",
+          "bhindi",
+          "lady finger"
+        ],
+        "hi": [
+          "भिंडी"
+        ],
+        "kn": [
+          "ಬೆಂಡೆಕಾಯಿ"
+        ],
+        "mr": [
+          "भेंडी"
+        ],
+        "te": [
+          "బెండకాయ"
+        ],
+        "roman": [
+          "okra",
+          "bhindi",
+          "lady finger"
+        ]
+      }
+    },
+    {
+      "name": "cabbage",
+      "category": "Vegetables",
+      "emoji": "🥬",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "cabbage",
+          "banda",
+          "goshi"
+        ],
+        "hi": [
+          "गोभी",
+          "पत्ता गोभी"
+        ],
+        "kn": [
+          "ಎಲೆಕೋಸು"
+        ],
+        "mr": [
+          "कोबी"
+        ],
+        "te": [
+          "క్యాబేజీ"
+        ],
+        "roman": [
+          "cabbage",
+          "banda",
+          "goshi"
+        ]
+      }
+    },
+    {
+      "name": "cauliflower",
+      "category": "Vegetables",
+      "emoji": "🥦",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "cauliflower",
+          "phool gobhi",
+          "gobhi"
+        ],
+        "hi": [
+          "फूल गोभी"
+        ],
+        "kn": [
+          "ಹೂಕೋಸು"
+        ],
+        "mr": [
+          "फूलकोबी"
+        ],
+        "te": [
+          "కాలీఫ్లవర్"
+        ],
+        "roman": [
+          "cauliflower",
+          "phool gobhi",
+          "gobhi"
+        ]
+      }
+    },
+    {
+      "name": "banana",
+      "category": "Fruits",
+      "emoji": "🍌",
+      "unit": "INR per quintal",
+      "storable": false,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "banana",
+          "keli",
+          "kela"
+        ],
+        "hi": [
+          "केला",
+          "कल"
+        ],
+        "kn": [
+          "ಬಾಳೆಹಣ್ಣು",
+          "ಬಾಳೆ"
+        ],
+        "mr": [
+          "केळी"
+        ],
+        "te": [
+          "అరటి",
+          "అరటిపండు"
+        ],
+        "roman": [
+          "banana",
+          "keli",
+          "kela"
+        ]
+      }
+    },
+    {
+      "name": "mango",
+      "category": "Fruits",
+      "emoji": "🥭",
+      "unit": "INR per quintal",
+      "storable": false,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "mango",
+          "aam",
+          "aam"
+        ],
+        "hi": [
+          "आम"
+        ],
+        "kn": [
+          "ಮಾವು"
+        ],
+        "mr": [
+          "आंबा"
+        ],
+        "te": [
+          "మామిడి"
+        ],
+        "roman": [
+          "mango",
+          "aam",
+          "aam"
+        ]
+      }
+    },
+    {
+      "name": "apple",
+      "category": "Fruits",
+      "emoji": "🍎",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "apple",
+          "seb"
+        ],
+        "hi": [
+          "सेब"
+        ],
+        "kn": [
+          "ಸೇಬು"
+        ],
+        "mr": [
+          "सफरचंद"
+        ],
+        "te": [
+          "యాపిల్"
+        ],
+        "roman": [
+          "apple",
+          "seb"
+        ]
+      }
+    },
+    {
+      "name": "orange",
+      "category": "Fruits",
+      "emoji": "🍊",
+      "unit": "INR per quintal",
+      "storable": false,
+      "is_msp_crop": false,
+      "msp_value": null,
+      "msp_note": "This crop is not an MSP crop; state or central market-intervention schemes may exist. Check the official site and your local agriculture office.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "orange",
+          "santra",
+          "narangi"
+        ],
+        "hi": [
+          "संतरा",
+          "नारंगी"
+        ],
+        "kn": [
+          "ಕಿತ್ತಳೆ"
+        ],
+        "mr": [
+          "संत्रा"
+        ],
+        "te": [
+          "నారింజ"
+        ],
+        "roman": [
+          "orange",
+          "santra",
+          "narangi"
+        ]
+      }
+    },
+    {
+      "name": "gram",
+      "category": "Pulses",
+      "emoji": "🫘",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "gram",
+          "chana",
+          "chickpea"
+        ],
+        "hi": [
+          "चना",
+          "छोला"
+        ],
+        "kn": [
+          "ಕಡಲೆ"
+        ],
+        "mr": [
+          "हमणी",
+          "चणा"
+        ],
+        "te": [
+          "శనగలు"
+        ],
+        "roman": [
+          "gram",
+          "chana",
+          "chickpea"
+        ]
+      }
+    },
+    {
+      "name": "lentil",
+      "category": "Pulses",
+      "emoji": "🫘",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "lentil",
+          "masoor",
+          "masur"
+        ],
+        "hi": [
+          "मसूर"
+        ],
+        "kn": [
+          "ಮಸೂರು"
+        ],
+        "mr": [
+          "मसूर"
+        ],
+        "te": [
+          "మసూర్"
+        ],
+        "roman": [
+          "lentil",
+          "masoor",
+          "masur"
+        ]
+      }
+    },
+    {
+      "name": "redgram",
+      "category": "Pulses",
+      "emoji": "🫘",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "redgram",
+          "pigeon pea",
+          "tur",
+          "arhar",
+          "toor"
+        ],
+        "hi": [
+          "अरहर",
+          "तूर"
+        ],
+        "kn": [
+          "ತೊಗರಿ"
+        ],
+        "mr": [
+          "तूर"
+        ],
+        "te": [
+          "కంది",
+          "తూర్పు"
+        ],
+        "roman": [
+          "redgram",
+          "pigeon pea",
+          "tur",
+          "arhar",
+          "toor"
+        ]
+      }
+    },
+    {
+      "name": "greengram",
+      "category": "Pulses",
+      "emoji": "🫘",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "greengram",
+          "moong",
+          "mung",
+          "mong"
+        ],
+        "hi": [
+          "मूँग"
+        ],
+        "kn": [
+          "ಮುಂಗ್"
+        ],
+        "mr": [
+          "मूग"
+        ],
+        "te": [
+          "పెసర"
+        ],
+        "roman": [
+          "greengram",
+          "moong",
+          "mung",
+          "mong"
+        ]
+      }
+    },
+    {
+      "name": "sugarcane",
+      "category": "Cash crops",
+      "emoji": "🌿",
+      "unit": "INR per quintal",
+      "storable": false,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "sugarcane",
+          "ganna",
+          "sakkar"
+        ],
+        "hi": [
+          "गन्ना"
+        ],
+        "kn": [
+          "ಕಬ್ಬು"
+        ],
+        "mr": [
+          "ऊस"
+        ],
+        "te": [
+          "చెరకు"
+        ],
+        "roman": [
+          "sugarcane",
+          "ganna",
+          "sakkar"
+        ]
+      }
+    },
+    {
+      "name": "cotton",
+      "category": "Cash crops",
+      "emoji": "🧵",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "cotton",
+          "kapas",
+          "kapah"
+        ],
+        "hi": [
+          "कपास"
+        ],
+        "kn": [
+          "ಹತ್ತಿ"
+        ],
+        "mr": [
+          "कापूस"
+        ],
+        "te": [
+          "పత్తి"
+        ],
+        "roman": [
+          "cotton",
+          "kapas",
+          "kapah"
+        ]
+      }
+    },
+    {
+      "name": "soybean",
+      "category": "Cash crops",
+      "emoji": "🫘",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "soybean",
+          "soya"
+        ],
+        "hi": [
+          "सोयाबीन"
+        ],
+        "kn": [
+          "ಸೋಯಾಬೀನ್"
+        ],
+        "mr": [
+          "सोयाबीन"
+        ],
+        "te": [
+          "సోయాబీన్"
+        ],
+        "roman": [
+          "soybean",
+          "soya"
+        ]
+      }
+    },
+    {
+      "name": "groundnut",
+      "category": "Cash crops",
+      "emoji": "🥜",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "groundnut",
+          "peanut",
+          "moongfali"
+        ],
+        "hi": [
+          "मूँगफली"
+        ],
+        "kn": [
+          "ಕಡಲೆಕಾಯಿ",
+          "ಭೂಮಿ ಕಾಯಿ"
+        ],
+        "mr": [
+          "भूमीगडा"
+        ],
+        "te": [
+          "వేరుశనగ"
+        ],
+        "roman": [
+          "groundnut",
+          "peanut",
+          "moongfali"
+        ]
+      }
+    },
+    {
+      "name": "mustard",
+      "category": "Cash crops",
+      "emoji": "🌻",
+      "unit": "INR per quintal",
+      "storable": true,
+      "is_msp_crop": true,
+      "msp_value": null,
+      "msp_note": "This is an MSP crop, but this demo stores NO MSP amount or date. Check the official MSP and procurement terms.",
+      "verify_flag": true,
+      "synonyms": {
+        "en": [
+          "mustard",
+          "sarson",
+          "rai"
+        ],
+        "hi": [
+          "सरसों",
+          "राई"
+        ],
+        "kn": [
+          "ಸಾಸಿವೆ"
+        ],
+        "mr": [
+          "मोहरी"
+        ],
+        "te": [
+          "ఆవalu",
+          "ఆవ"
+        ],
+        "roman": [
+          "mustard",
+          "sarson",
+          "rai"
         ]
       }
     }
