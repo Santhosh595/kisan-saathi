@@ -26,6 +26,7 @@ const STRINGS = {
     retryBtn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
     retryExtra: 'ನೀವು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಬಹುದು ಅಥವಾ ಚಿತ್ರ ಒತ್ತಿ ಆಯ್ಕೆಮಾಡಬಹುದು.',
     understood: 'ಅರ್ಥಮಾಡಿಕೊಂಡದ್ದು:',
+    ttsFallback: 'ಈ ಭಾಷೆಗೆ ಧ್ವನಿ ಪ್ಯಾಕ್ ಇಲ್ಲ; ಪಠ್ಯ ಕೆಳಗೆ ತೋರಿಸಲಾಗಿದೆ.', noDataFor: '{crop} ಗೆ {district} ನಲ್ಲಿ ಮಾದರಿ ಬೆಲೆ ಡೇಟಾ ಇಲ್ಲ.', availableHere: 'ಇಲ್ಲಿ ಲಭ್ಯವಿರುವ ಮಾದರಿ ಬೆಳೆಗಳು:', sliceElsewhere: '{crop} ಗೆ ಮಾದರಿ ಡೇಟಾ:', viewSlice: '{district} ಡೆಮೋ ನೋಡಿ',
     checkVoice: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ', checkInstruction: 'ಈ ವಾಕ್ಯವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದಿ:',
     checkPass: 'ಧ್ವನಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ', checkFail: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ ವಿಫಲ',
     checkLowConfidence: 'ಕೇಳಿಸಿದೆ ಆದರೆ ವಿಶ್ವಾಸ ಕಡಿಮೆ', checkHeard: 'ಕೇಳಿದ್ದು:',
@@ -72,6 +73,7 @@ const STRINGS = {
     retryBtn: 'మళ్లీ ప్రయత్నించండి',
     retryExtra: 'మీరు కింద టైప్ చేయవచ్చు లేదా చిత్రాన్ని నొక్కి ఎంచుకోవచ్చు.',
     understood: 'అర్థం చేసుకున్నది:',
+    ttsFallback: 'ఈ భాషకు వాయిస్ ప్యాక్ లేదు; టెక్స్ట్ కింద చూపబడింది.', noDataFor: '{district} లో {crop} కు నమూనా ధర డేటా లేదు.', availableHere: 'ఇక్కడ అందుబాటులో ఉన్న నమూనా పంటలు:', sliceElsewhere: '{crop} కు నమూనా డేటా:', viewSlice: '{district} డెమో చూడండి',
     checkVoice: 'వాయిస్ తనిఖీ', checkInstruction: 'ఈ వాక్యాన్ని గట్టిగా చదవండి:',
     checkPass: 'వాయిస్ పనిచేస్తోంది', checkFail: 'వాయిస్ తనిఖీ విఫలమైంది',
     checkLowConfidence: 'వినిపించింది కానీ విశ్వాసం తక్కువ', checkHeard: 'విన్నది:',
@@ -113,6 +115,7 @@ const STRINGS = {
     retry: 'मुझे साफ़ नहीं सुनाई दिया, कृपया फ़ोन के पास फिर से बोलें', retryBtn: 'फिर कोशिश करें',
     retryExtra: 'आप नीचे टाइप कर सकते हैं या चित्र दबाकर चुन सकते हैं।',
     understood: 'समझा गया:',
+    ttsFallback: 'इस भाषा के लिए वॉइस पैक नहीं है; पाठ नीचे दिखाया गया है।', noDataFor: '{district} में {crop} का सैंपल मूल्य डेटा नहीं है।', availableHere: 'यहाँ उपलब्ध सैंपल फसलें:', sliceElsewhere: '{crop} का सैंपल डेटा:', viewSlice: '{district} डेमो देखें',
     checkVoice: 'आवाज़ जाँच', checkInstruction: 'यह वाक्य जोर से पढ़ें:',
     checkPass: 'आवाज़ काम कर रही है', checkFail: 'आवाज़ जाँच विफल',
     checkLowConfidence: 'सुना गया पर भरोसा कम है', checkHeard: 'सुना गया:',
@@ -153,6 +156,7 @@ const STRINGS = {
     retry: "I couldn't hear clearly, please say it again closer to the phone", retryBtn: 'Try again',
     retryExtra: 'You can also type below or tap a picture to choose.',
     understood: 'Understood:',
+    ttsFallback: 'Voice pack missing for this language; text is shown below.', noDataFor: 'No sample price data for {crop} in {district}.', availableHere: 'Sample crops available here:', sliceElsewhere: 'Sample data for {crop}:', viewSlice: 'View {district} demo',
     checkVoice: 'Check voice', checkInstruction: 'Read this sentence out loud:',
     checkPass: 'Voice is working', checkFail: 'Voice check failed',
     checkLowConfidence: 'Heard it, but confidence is low', checkHeard: 'Heard:',
@@ -192,6 +196,7 @@ const STRINGS = {
     retry: 'मला स्पष्ट ऐकू आले नाही, कृपया फोनजवळून पुन्हा बोला', retryBtn: 'पुन्हा प्रयत्न करा',
     retryExtra: 'तुम्ही खाली टाइप करू शकता किंवा चित्र दाबून निवडू शकता.',
     understood: 'समजलेले:',
+    ttsFallback: 'या भाषेसाठी व्हॉइस पॅक नाही; मजकूर खाली दाखवला आहे.', noDataFor: '{district} मध्ये {crop} साठी नमूना किंमत डेटा नाही.', availableHere: 'येथे उपलब्ध नमूना पिके:', sliceElsewhere: '{crop} साठी नमूना डेटा:', viewSlice: '{district} डेमो पहा',
     checkVoice: 'व्हॉइस तपासणी', checkInstruction: 'हा वाक्य मोठ्याने वाचा:',
     checkPass: 'व्हॉइस काम करत आहे', checkFail: 'व्हॉइस तपासणी अयशस्वी',
     checkLowConfidence: 'ऐकले, पण विश्वास कमी आहे', checkHeard: 'ऐकलेले:',
@@ -499,26 +504,41 @@ function voiceFor(l) {
   return voices.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(prefix)) || null;
 }
 
-function showVoiceNote(show) {
+function showVoiceNote(show, kind = 'tts') {
   const b = $('voiceBanner'); if (!b) return;
-  b.hidden = !show; b.textContent = show ? (t('voiceNotAvailable') + ' — ' + t('noVoiceSupport')) : '';
+  b.hidden = !show;
+  if (!show) { b.textContent = ''; return; }
+  // Voice output and voice input are different problems; never conflate them.
+  const local = kind === 'stt' ? t('noVoiceSupport') : (t('voiceNotAvailable') + ' — ' + t('ttsFallback'));
+  const en = kind === 'stt'
+    ? 'Voice recognition is not supported in this browser; please type or tap.'
+    : 'Voice pack not installed for this language; the text is shown below.';
+  b.textContent = lang === 'en' ? en : local + ' — ' + en;
 }
 
 function browserSpeak(text) {
-  if (!('speechSynthesis' in window)) { showVoiceNote(true); return; }
+  if (!('speechSynthesis' in window)) { showVoiceNote(true, 'tts'); return; }
   try {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = SPEECH_LANGS[lang] || 'en-IN';
     const v = voiceFor(lang);
-    if (v) u.voice = v; else showVoiceNote(true); // text is shown prominently anyway
-    window.speechSynthesis.speak(u); // queued; not cancelled, so sequences read in order
-  } catch (e) { showVoiceNote(true); }
+    if (v) u.voice = v; else showVoiceNote(true, 'tts');
+    // Still try to speak even without a listed voice: many engines accept the lang hint.
+    window.speechSynthesis.speak(u);
+  } catch (e) { showVoiceNote(true, 'tts'); }
 }
 
 // speak + show same content; Sarvam TTS in live mode, automatic browser fallback
-async function speak(text) {
+async function speak(text, append = false) {
   if (!text) return;
-  lastSpoken = text;
+  lastSpoken = append ? (lastSpoken ? lastSpoken + ' ' + text : text) : text;
+  // Always show the exact spoken words as text too (spoken == shown).
+  const spokenEl = $('spokenText'), spokenVal = $('spokenTextValue');
+  if (spokenEl && spokenVal) {
+    spokenVal.textContent = append && spokenVal.textContent
+      ? spokenVal.textContent + ' ' + text : text;
+    spokenEl.hidden = false;
+  }
   if (config && config.sarvam_active && !forceBrowserSpeech) {
     try {
       const resp = await fetch('/api/tts', {
@@ -884,7 +904,7 @@ function showAnythingElse() {
   $('anythingArea').hidden = false;
   $('anythingText').textContent = t('anythingElse'); $('anythingBtn').textContent = t('anythingBtn');
   $('micBtn').classList.add('pulse');
-  speak(t('anythingElse'));
+  speak(t('anythingElse'), true);
 }
 
 // ------------------------------------------------------------------ main handler
@@ -1008,10 +1028,11 @@ async function finishPending() {
     if (!askedFollowup) { askedFollowup = true; await askFollowupCrop(); return; }
     p.crop = (cropsList()[0] && cropsList()[0].name) || 'tomato';
   }
-  if (!p.place) {                      // missing mandi -> one follow-up, default to district mandi
-    if (!askedFollowup) { askedFollowup = true; await askFollowupPlace(); return; }
+  if (!p.place) {
     const mandis = mandisForDistrict(p.state, p.district);
-    p.place = mandis[0] || 'Kolar';
+    if (mandis.length) { p.place = mandis[0]; }   // setup already chose the district; no re-ask
+    else if (!askedFollowup) { askedFollowup = true; await askFollowupPlace(); return; }
+    else p.place = 'Kolar';
   }
   await goToConfirm();
 }
@@ -1083,7 +1104,7 @@ async function runRecommendation(canStore) {
     });
   } catch (e) { onUnclear(); return; }
 
-  if (!rec.ok) { const msg = t('noData'); $('hintText').textContent = msg; speak(msg); showAnythingElse(); return; }
+  if (!rec.ok) { renderNoData(rec); return; }
 
   if (rec.needs_can_store && canStore === null) {   // rising + unknown -> ask once
     stage = 'can_store';
@@ -1129,6 +1150,40 @@ function actionInfo(rec) {
 function trendLabel(tr) { return tr === 'rising' ? t('trendRising') : tr === 'falling' ? t('trendFalling') : t('trendFlat'); }
 
 // ------------------------------------------------------------------ render big result card
+function renderNoData(rec) {
+  clearResults();
+  const card = $('schemeCard'); card.hidden = false; clear(card);
+  const crop = rec.crop || 'this crop';
+  const district = rec.district || selectedDistrict || 'your district';
+  const h = document.createElement('h2');
+  h.textContent = t('noDataFor', { crop, district }); card.appendChild(h);
+  const lines = [];
+  const local = rec.available_crops || [];
+  if (local.length) lines.push(t('availableHere') + ' ' + local.map(cropLabel).join(', ') + '.');
+  for (const s of (rec.crop_elsewhere || []).slice(0, 3)) {
+    lines.push(t('sliceElsewhere', { crop: cropLabel(crop) }) + ' ' + s.district + ' (' + s.state + '), '
+      + t('today') + ' ' + fmt(s.today) + ' ' + t('perQuintal') + ', ' + (s.data_date || '—') + ' — SAMPLE DATA.');
+  }
+  if (!lines.length) lines.push(t('noData'));
+  const ul = document.createElement('ul'); ul.className = 'sentences';
+  for (const line of lines) { const li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
+  card.appendChild(ul);
+  const actions = document.createElement('div'); actions.className = 'no-data-actions';
+  for (const s of (rec.crop_elsewhere || []).slice(0, 3)) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'big secondary';
+    b.textContent = t('viewSlice', { district: s.district });
+    b.addEventListener('click', () => {
+      saveLocation(s.state, s.district);
+      if (pending) { pending.state = s.state; pending.district = s.district; pending.place = s.district; }
+      runRecommendation(null);
+    });
+    actions.appendChild(b);
+  }
+  if (actions.childElementCount) card.appendChild(actions);
+  const spoken = h.textContent + ' ' + lines.join(' ');
+  speak(spoken);
+  stage = 'result'; showAnythingElse();
+}
 function renderResult(rec) {
   $('schemeCard').hidden = true;
   const info = actionInfo(rec);
