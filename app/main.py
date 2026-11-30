@@ -9,6 +9,8 @@ to the browser, never logged, and no audio or transcripts are stored.
 """
 from __future__ import annotations
 
+import shutil
+import subprocess
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -355,6 +357,32 @@ async def tts_endpoint(req: TTSRequest):
                      "fallback": "browser_speech"},
         )
     return Response(content=audio, media_type="audio/wav")
+
+
+@app.post("/api/local-tts")
+async def local_tts_endpoint(req: TTSRequest):
+    """Keyless offline speech fallback using espeak-ng. No audio is stored.
+
+    Used when no Sarvam key is set and the browser has no voice pack. The voice
+    is robotic, but it lets the agent actually talk back in demo mode.
+    """
+    exe = shutil.which("espeak-ng") or shutil.which("espeak")
+    if not exe:
+        return JSONResponse(status_code=501, content={"detail": "offline TTS not installed",
+                                                      "fallback": "browser_speech"})
+    voices = {"kn": "kn", "hi": "hi", "mr": "mr", "te": "te", "en": "en"}
+    voice = voices.get(req.lang, "en")
+    try:
+        result = subprocess.run(
+            [exe, "--stdout", "-v", voice, "-s", "145", str(req.text)[:800]],
+            capture_output=True, timeout=8, check=False,
+        )
+        if result.returncode != 0 or not result.stdout:
+            raise RuntimeError("espeak-ng produced no audio")
+        return Response(content=result.stdout, media_type="audio/wav")
+    except Exception:
+        return JSONResponse(status_code=503, content={"detail": "offline TTS unavailable",
+                                                      "fallback": "browser_speech"})
 
 
 @app.get("/", include_in_schema=False)
