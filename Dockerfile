@@ -2,6 +2,9 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
+# keyless offline speech fallback (no audio is stored; bytes are generated in memory)
+RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends espeak-ng && rm -rf /var/lib/apt/lists/*
+
 # install Python deps first for layer caching
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
