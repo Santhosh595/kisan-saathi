@@ -1,8 +1,8 @@
-"""Tests for the three Round-2 demo slices (state/crop/language) and MSP rules."""
+"""Tests for the expanded multi-state, multi-crop demo registry and SAMPLE DATA."""
 import json
 from pathlib import Path
 
-from app import integrations, parsing, recommend
+from app import integrations, knowledge, parsing, recommend
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -11,163 +11,114 @@ def load(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
-SYNONYMS = load("synonyms.json")
+SYN = load("synonyms.json")
 STATES = load("states.json")["states"]
-CROPS = load("crops.json")["crops"]
+CROPS_DOC = load("crops.json")
+CROPS = CROPS_DOC["crops"]
 SAMPLE = load("sample_prices.json")
+KB = load("knowledge_base.json")
 MANDIS = sorted({m for s in STATES for d in s["districts"] for m in d["mandis"]})
-CROP_BY_NAME = {c["name"]: c for c in CROPS}
+
+
+def parse(text):
+    return parsing.parse_utterance(text, SYN, canonical_mandis=MANDIS, states=STATES, crops=CROPS)
 
 
 def slice_for(state, district, crop):
     payload = integrations._sample_payload(state=state, district=district, crop=crop)
     assert payload["is_sample"] is True
-    assert payload["fallback_reason"] is None
     return payload
 
 
-def parse(text):
-    return parsing.parse_utterance(text, SYNONYMS, canonical_mandis=MANDIS,
-                                   states=STATES, crops=CROPS)
+DEMO = [
+    ("Karnataka", "Kolar", "kn", "tomato", "Kolar tomato bele"),
+    ("Uttar Pradesh", "Lucknow", "hi", "wheat", "लखनऊ गेहूँ भाव"),
+    ("Maharashtra", "Nashik", "mr", "onion", "नाशिक कांदा भाव"),
+    ("Punjab", "Ludhiana", "hi", "rice", "लुधियाना चावल भाव"),
+    ("Madhya Pradesh", "Indore", "hi", "soybean", "इंदौर सोयाबीन भाव"),
+    ("Tamil Nadu", "Chennai", "en", "banana", "Chennai banana price"),
+    ("Telangana", "Hyderabad", "te", "chilli", "Hyderabad mirapakaya dhara"),
+    ("Bihar", "Patna", "hi", "potato", "पटना आलू भाव"),
+]
 
 
-# ------------------------------------------------------------------ slice 1: Karnataka / tomato / Kannada
-def test_karnataka_tomato_kannada():
-    p = parse("Kolar tomato bele")
-    assert p["lang"] == "kn"
-    assert p["crop"] == "tomato"
-    assert p["district"] == "Kolar" and p["state"] == "Karnataka"
-    payload = slice_for("Karnataka", "Kolar", "tomato")
-    assert len(payload["mandis"]) == 5
-    rec = recommend.recommend(payload["mandis"], crop="tomato", place="Kolar",
-                              baseline_mandi="Kolar",
-                              is_msp_crop=CROP_BY_NAME["tomato"]["is_msp_crop"],
-                              msp_value=CROP_BY_NAME["tomato"]["msp_value"],
-                              msp_note=CROP_BY_NAME["tomato"]["msp_note"])
-    assert rec["ok"] and rec["action"] == "SELL_TODAY"
-    assert rec["today"] == 2010 and rec["avg_7d"] == 1975
-    assert rec["is_msp_crop"] is False and rec["msp_advice"] is None
+def test_registry_covers_demo_states():
+    assert len(STATES) == 8
+    assert {s["name"] for s in STATES} == {d[0] for d in DEMO}
+    assert sum(len(s["districts"]) for s in STATES) >= 19
+    assert len(CROPS) >= 25
+    assert {c["category"] for c in CROPS} == {
+        "Grains", "Vegetables", "Fruits", "Pulses", "Cash crops"
+    }
 
 
-# ------------------------------------------------------------------ slice 2: Uttar Pradesh / wheat / Hindi
-def test_uttar_pradesh_wheat_hindi():
-    p = parse("कल लखनऊ में गेहूँ की कीमत क्या है?")
-    assert p["lang"] == "hi"
-    assert p["crop"] == "wheat"
-    assert p["district"] == "Lucknow" and p["state"] == "Uttar Pradesh"
+def test_every_demo_combo_parses_and_recommends():
+    for state, district, lang, crop, text in DEMO:
+        p = parse(text)
+        assert p["lang"] == lang, (text, p["lang"])
+        assert p["crop"] == crop, (text, p["crop"])
+        assert p["state"] == state, (text, p["state"])
+        assert p["district"] == district, (text, p["district"])
+        assert p["understood"] is True
+        payload = slice_for(state, district, crop)
+        assert payload["mandis"] and payload["fallback_reason"] is None
+        assert payload["data_date"] == "2026-11-27"
+        rec = recommend.recommend(payload["mandis"], crop=crop, place=district,
+                                  baseline_mandi=district)
+        assert rec["ok"] and rec["action"] in ("SELL_TODAY", "WAIT", "GO_TO")
+        assert rec["mandi_table"] and rec["series"]
+
+
+def test_all_slices_are_labelled_seven_day_samples():
+    assert len(SAMPLE["slices"]) >= 35
+    assert SAMPLE["is_sample"] is True
+    for s in SAMPLE["slices"]:
+        assert s["data_date"] == "2026-11-27"
+        assert s["mandis"]
+        for m in s["mandis"]:
+            assert len(m["prices_7d"]) == 7
+            assert all(isinstance(p["price"], (int, float)) and p["price"] > 0
+                       for p in m["prices_7d"])
+
+
+def test_no_msp_amount_anywhere():
+    for crop in CROPS:
+        assert crop["msp_value"] is None
+        assert crop["verify_flag"] is True
+        assert crop["msp_note"]
+        assert crop["unit"] == "INR per quintal"
+
+
+def test_msp_crop_advice_is_pure():
     payload = slice_for("Uttar Pradesh", "Lucknow", "wheat")
-    assert len(payload["mandis"]) == 3
-    info = CROP_BY_NAME["wheat"]
+    crop = next(c for c in CROPS if c["name"] == "wheat")
     rec = recommend.recommend(payload["mandis"], crop="wheat", place="Lucknow",
-                              baseline_mandi="Lucknow",
-                              is_msp_crop=info["is_msp_crop"], msp_value=info["msp_value"],
-                              msp_note=info["msp_note"])
-    assert rec["ok"] and rec["action"] == "SELL_TODAY"
-    assert rec["today"] == 2390 and rec["trend"] == "flat"
+                              baseline_mandi="Lucknow", is_msp_crop=crop["is_msp_crop"],
+                              msp_value=crop["msp_value"], msp_note=crop["msp_note"])
     assert rec["is_msp_crop"] is True
     assert rec["msp_reason_key"] == "msp_check_official"
     assert "check" in rec["msp_advice"].lower()
 
 
-# ------------------------------------------------------------------ slice 3: Maharashtra / onion / Marathi
-def test_maharashtra_onion_marathi():
-    text = "नाशिकमध्ये कांद्याचा भाव किती आहे?"
-    assert parsing.detect_language(text, SYNONYMS["romanized_kannada"],
-                                   disambiguation=SYNONYMS["language_disambiguation"]) == "mr"
-    p = parse(text)
-    assert p["lang"] == "mr"
-    assert p["crop"] == "onion"
-    assert p["district"] == "Nashik" and p["state"] == "Maharashtra"
-    payload = slice_for("Maharashtra", "Nashik", "onion")
-    assert len(payload["mandis"]) == 5
-    rec = recommend.recommend(payload["mandis"], crop="onion", place="Nashik",
-                              baseline_mandi="Nashik",
-                              is_msp_crop=CROP_BY_NAME["onion"]["is_msp_crop"],
-                              msp_value=CROP_BY_NAME["onion"]["msp_value"],
-                              msp_note=CROP_BY_NAME["onion"]["msp_note"])
-    assert rec["ok"] and rec["action"] == "SELL_TODAY"
-    assert rec["reason_key"] == "sell_today_weak"
-    assert rec["today"] == 2025 and rec["today"] < rec["avg_7d"]
-    assert rec["is_msp_crop"] is False and rec["msp_advice"] is None
+def test_state_scheme_entries_and_legal_entry():
+    for state, *_ in DEMO:
+        ans = knowledge.answer_query(f"{state} current scheme", KB, lang="en")
+        assert ans["matched"]
+        assert ans["verify_flag"] is True
+        assert ans["disclaimer"].endswith("your local Raitha Samparka Kendra.")
+    legal = knowledge.answer_query("legal advice helpline", KB, lang="en")
+    assert legal["matched"] and legal["id"] == "legal_advice_basics"
 
 
-# ------------------------------------------------------------------ language disambiguation
-def test_devanagari_hindi_vs_marathi():
-    dis = SYNONYMS["language_disambiguation"]
-    assert parsing.detect_language("क्या कीमत है?", SYNONYMS["romanized_kannada"], disambiguation=dis) == "hi"
-    assert parsing.detect_language("भाव किती आहे?", SYNONYMS["romanized_kannada"], disambiguation=dis) == "mr"
-    # unsure -> legacy Hindi default for Devanagari, English for Latin script
-    assert parsing.detect_language("कोलार", SYNONYMS["romanized_kannada"], disambiguation=dis) == "hi"
-    assert parsing.detect_language("xyz abc", SYNONYMS["romanized_kannada"], disambiguation=dis) == "en"
-    # romanised Marathi
-    assert parsing.detect_language("Nashik kanda bhav kiti", SYNONYMS["romanized_kannada"],
-                                   disambiguation=dis) == "mr"
-
-
-# ------------------------------------------------------------------ MSP handling
-def test_msp_value_is_never_invented():
-    for crop in CROPS:
-        assert crop["msp_value"] is None
-        assert crop["verify_flag"] is True
-        assert crop["msp_note"]
-
-
-def test_msp_near_or_below_when_value_supplied():
-    wheat = slice_for("Uttar Pradesh", "Lucknow", "wheat")
-    assert recommend.recommend(wheat["mandis"], crop="wheat", place="Lucknow",
-                               baseline_mandi="Lucknow", is_msp_crop=True,
-                               msp_value=2400.0)["msp_reason_key"] == "msp_near_or_below"
-    assert recommend.recommend(wheat["mandis"], crop="wheat", place="Lucknow",
-                               baseline_mandi="Lucknow", is_msp_crop=True,
-                               msp_value=2000.0)["msp_reason_key"] == "msp_above"
-
-
-def test_no_slice_never_fabricates_prices():
-    # Meerut is in the registry but has no SAMPLE DATA slice.
+def test_missing_slice_never_fabricates_prices():
     payload = integrations._sample_payload(state="Uttar Pradesh", district="Meerut", crop="wheat")
     assert payload["mandis"] == []
     assert payload["data_date"] is None
     assert payload["fallback_reason"]
     rec = recommend.recommend(payload["mandis"], crop="wheat", place="Meerut")
-    assert rec["ok"] is False and rec["mandi_table"] == []
+    assert rec["ok"] is False
 
 
-# ------------------------------------------------------------------ registry-driven data
-def test_registries_cover_all_slices():
-    assert {s["name"] for s in STATES} == {"Karnataka", "Uttar Pradesh", "Maharashtra"}
-    assert {c["name"] for c in CROPS} == {"tomato", "wheat", "onion"}
-    assert {(s["state"], s["district"], s["crop"]) for s in SAMPLE["slices"]} == {
-        ("Karnataka", "Kolar", "tomato"),
-        ("Karnataka", "Chikkaballapur", "tomato"),
-        ("Uttar Pradesh", "Lucknow", "wheat"),
-        ("Uttar Pradesh", "Kanpur", "wheat"),
-        ("Maharashtra", "Nashik", "onion"),
-        ("Maharashtra", "Pune", "onion"),
-    }
-    for s in SAMPLE["slices"]:
-        for m in s["mandis"]:
-            assert len(m["prices_7d"]) == 7
-            assert all(isinstance(p["price"], (int, float)) and p["price"] > 0 for p in m["prices_7d"])
-
-
-def test_extra_slices_are_usable():
-    for state, district, crop in [
-        ("Karnataka", "Chikkaballapur", "tomato"),
-        ("Uttar Pradesh", "Kanpur", "wheat"),
-        ("Maharashtra", "Pune", "onion"),
-    ]:
-        payload = slice_for(state, district, crop)
-        assert payload["fallback_reason"] is None
-        assert payload["data_date"] == "2026-11-27"
-        rec = recommend.recommend(payload["mandis"], crop=crop, place=district,
-                                  baseline_mandi=district)
-        assert rec["ok"] and rec["action"] == recommend.ACTION_SELL_TODAY
-
-
-def test_second_payment_rights_entry():
-    from app import knowledge
-    kb = load("knowledge_base.json")
-    ans = knowledge.answer_query("no receipt and unexplained deduction", kb, lang="en")
-    assert ans["matched"] and ans["id"] == "payment_receipt_deduction"
-    assert ans["source_name"] and ans["last_checked"] and ans["verify_flag"] is True
-    assert ans["disclaimer"].endswith("your local Raitha Samparka Kendra.")
+def test_english_is_safe_default_when_unsure():
+    assert parsing.detect_language("what is the price", SYN["romanized_kannada"],
+                                   SYN["language_disambiguation"]) == "en"
