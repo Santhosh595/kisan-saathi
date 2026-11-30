@@ -1,30 +1,25 @@
-# Kisan Saathi (किसान साथी / किसान साथी)
+# Kisan Saathi
 
 **Repo:** https://github.com/Santhosh595/kisan-saathi
 
-**Voice-first "where and when to sell" assistant for small farmers.** Round 2 demo
-covers **8 states, 19 districts, 25 crops in 5 categories**, driven by registries in
-`data/*.json`, not hardcoded in code. It starts in **English**; language chips switch
-kn/hi/mr/te/en. ONE core flow only:
-voice (or typed/tapped) question → confirmation → colour-coded advice card with
-7-day chart, top-3 mandis, source + date, replay/share, then "Anything else?".
-The result card also shows **all mandis** with prices and differences, an inline
-7-day line chart, a price-share donut chart, and a clearly labelled trend-based
-indication (never a fabricated forecast).
-Scheme and payment-rights questions come from a local knowledge base only.
+Kisan Saathi is a **voice-first "where and when to sell" assistant** for a small tomato farmer near Kolar. This repository is now a focused Round 2 demo: one core flow, four tappable example questions, and no setup screen.
 
-**Voice is primary.** Typing and tapping are fallbacks. No API keys are needed.
-The exact spoken answer is also shown in a highlighted "🔊" text panel with a
-**Repeat** button, so the user can read/replay what was said even when the
-device has no voice pack. Browser speech uses an exact language voice when
-available, otherwise the closest installed voice; audio still depends on the
-device/browser. If a crop
-has no sample price in the chosen district, the app says so and lists the
-sample crops that *are* available there instead of showing nothing.
+The app starts in **Kannada**. The **English** chip switches the whole interface and voice. Other language chips are kept in code but hidden for the demo. Typing and tapping always work; the microphone is the primary input.
 
----
+## What the judge sees
 
-## 1. One-command start
+1. Clean main screen: one mic, language chips, a small "i" popover, and four example chips. No technical banners.
+2. Tap **Tap to start** once. The greeting plays from a committed audio clip. No autoplay on page load.
+3. Tap an example chip (or press the mic and speak):
+   - **Kolar tomato price?** → spoken price, inline result card with whole-number price, one-line reason, 7-day chart with day labels and price axis, three mandi rows, and "Sample data, 27 Nov 2026".
+   - **Crop insurance?** → two-sentence spoken answer; full qualitative text, source, date, verify note, helpline and disclaimer on screen.
+   - **Trader did not pay me** → two-sentence spoken answer; payment-rights guidance on screen.
+   - **Should I sell today or wait?** → the same price/selling recommendation.
+4. Unclear audio, blocked mic, or an out-of-scope crop/place gives one friendly sentence in the selected language and one next action. No card and no guessed number.
+
+Everything not on this path is hidden. Only tomato near Kolar is in scope. Other crops and places receive: "For now I help with tomato prices near Kolar."
+
+## One-command start
 
 ```bash
 git clone https://github.com/Santhosh595/kisan-saathi.git
@@ -33,199 +28,89 @@ docker compose up --build
 # open http://localhost:8000
 ```
 
-`docker compose up` also works: no `.env` file, no real keys. If a live feature
-needs a key, the UI shows **"API key not set, running in demo mode"** and keeps
-working with browser speech + SAMPLE DATA.
+No `.env`, no API key, no account, no database, no build step, no npm, and no external font or CDN. `docker compose up` also works after the first build.
 
-Without Docker: `pip install -r requirements.txt` then
-`uvicorn app.main:app --host 0.0.0.0 --port 8000`.
+Without Docker:
 
-### Voice troubleshooting (read this before judging the mic)
-**Use Google Chrome on desktop for voice; allow the microphone; internet is
-needed for browser speech.** Chrome's Web Speech API sends audio to **Google's
-online speech service** (no API key, no billing for this app). Firefox/Safari
-often lack or limit it; typing and tapping still work. This app does not store
-audio or transcripts.
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
 
-### Guided Voice check (do this first)
-Tap the big **"Check voice"** button under the mic. The app **says a short
-sentence** and shows the same text; repeat it aloud. It then listens **once**
-with the selected language and shows an honest result:
-- **PASS** — what it heard matched the phrase;
-- **FAIL** — the exact error ("No sound detected…", "Microphone is blocked…",
-  low confidence, or a percentage match) **plus what it actually heard**.
-Nothing is simulated. The check uses Google Chrome's speech service, so it
-needs internet; audio is never stored. If it fails, try another language chip
-or type/tap below.
+## Voice design
 
-- Open **http://localhost:8000** (or an HTTPS deployment). Browsers block the
-  mic on plain-HTTP LAN addresses. Chrome asks for mic permission — click Allow.
-- The bar beside the mic is a **live level meter** (`getUserMedia` +
-  `AnalyserNode`). If it stays empty, the UI shows the *actual* reason, e.g.
-  "Microphone is blocked, allow it in the address bar", "No microphone found…",
-  or "No sound detected…" — in the selected language **and English**.
-- If a specific language (`kn-IN`, `mr-IN`, `te-IN`, `hi-IN`) errors or hears
-  nothing, the app retries once (no-speech auto-restart), then tries
-  `hi-IN`/`en-IN` and tells you which recognition language was used. That is
-  the "Trying Hindi/English recognition" message — you can also tap a language
-  chip or type at any time; you are not required to switch.
-- If browser recognition is missing or keeps failing, the mic records up to
-  ~8 seconds and posts it to `/api/stt`. With no key that endpoint honestly
-  returns **501 "key not set"** and the UI shows the tap/type fallback. Audio is
-  never stored; no transcript is logged.
-- Typing and tapping always work, so the demo is never blocked by a bad mic.
+- `static/audio.js` is the **only** place that calls `speechSynthesis.speak()` or creates an audio element. Its `AudioManager` exposes `play({audio_url, spoken_text, lang})` and `stop()`.
+- Every play calls stop first: cancel speech, pause/reset the reused audio element, and abort any pending fetch.
+- Every response has an incrementing `requestId`; late responses are discarded silently.
+- Audio stops on a new question, mic tap, language change, card close, New question, `pagehide`, and hidden `visibilitychange`.
+- `BroadcastChannel("kisan-audio")` stops other open tabs when one starts speaking.
+- Mic and speaker are mutually exclusive: recognition stops before playback and resumes only after playback ends.
+- No autoplay. The greeting plays once after the Tap to start button.
+- Replay and Stop are on the result card.
 
-**Debug panel:** open **http://localhost:8000/?debug=1** to see browser,
-SpeechRecognition support, mic permission, selected language, last error and the
-recognition language used. **Test mic** runs a real 4-second recognition test
-for `en-IN`, `hi-IN`, `kn-IN`, `mr-IN`, `te-IN` and prints what was heard or the
-exact error for each. No result is simulated.
+### Natural voice without device voices
 
-Tests: `pytest -q` (or `docker compose exec kisan-saathi pytest -q`).
+`data/voice_script.json` holds the spoken phrases for Kannada and English. `app/voice.py` builds the exact sentence from a template, writes numbers as words, rounds spoken prices to the nearest 5 rupees (the screen keeps the exact integer), and returns `/static/audio/{lang}/{hash}.mp3` only when that committed clip exists. If text changes, the hash changes and the app falls back safely.
 
-## 2. Demo mode vs live mode
+`scripts/generate_audio.py` is **dev-time only** and is not run in Docker. It first tries Sarvam TTS when `SARVAM_API_KEY` is set (`bulbul:v4-flash`, current REST fields `text`, `language_code`, `speaker`). Otherwise it uses `edge-tts` with `kn-IN-SapnaNeural` and `en-IN-NeerjaNeural` at about -7% rate. `edge-tts` lives in `requirements-dev.txt`, not `requirements.txt`. 30 clips are committed under `static/audio/`.
 
-| | Demo (default, no keys) | Live (optional keys) |
-|---|---|---|
-| Voice in | Browser Web Speech API: `kn-IN`, `hi-IN`, `mr-IN`, `te-IN`, `en-IN` (chips; microphone) | Sarvam STT through `POST /api/stt` |
-| Voice out | Keyless offline TTS (`espeak-ng`) via `POST /api/local-tts` → browser `speechSynthesis`; exact text always shown in a 🔊 panel with Repeat | Sarvam TTS through `POST /api/tts`; on error falls back to offline/browser speech |
-| Prices | `data/sample_prices.json`, **clearly labelled SAMPLE DATA**, 7 days × 5/3/5 mandis with dates | Agmarknet via `DATA_GOV_API_KEY`, timeout + cache |
-| LLM | Rule-based parsing only | Optional OpenAI enrichment; rule-based path always works |
+If a clip is missing and no browser voice exists, the answer text remains large on screen and a small "Voice not available on this device" note appears. Nothing is simulated as a successful recognition.
 
-Status banner: **"Demo mode, sample data"** or **"Live: Sarvam voice / Agmarknet data (date)"**.
-`POST /api/stt` and `/api/tts` return **HTTP 501** when no key is set
-(`{"fallback": "browser_speech"}`), which the UI handles.
+## Backend
 
-**Fallback chain:** Sarvam down → browser speech; Agmarknet down → last cached
-data **with its date** → SAMPLE DATA; LLM down → rule-based. Rate limiting
-(per-IP), 8s timeouts and price caching keep costs bounded. No audio stored,
-no transcripts logged, keys server-side only and never sent to the browser.
+- `app/main.py` — routes, rate limit, public config, audio endpoints.
+- `app/parsing.py` — language detection, intent, crop/place/quantity extraction, fuzzy matching.
+- `app/recommend.py` — pure, tested recommendation rules (GO TO / SELL TODAY / WAIT).
+- `app/knowledge.py` — local knowledge-base answers and disclaimers.
+- `app/integrations.py` — optional Sarvam, Agmarknet and LLM calls with timeouts and fallbacks.
+- `app/voice.py` — spoken text and clip lookup.
+- Static UI: `static/index.html`, `static/style.css`, `static/config.js`, `static/audio.js`, `static/app.js`.
+- Data: `data/sample_prices.json`, `data/knowledge_base.json`, `data/synonyms.json`, `data/states.json`, `data/crops.json`, `data/voice_script.json`. Registries remain extendable, but the visible demo is scoped to tomato/Kolar.
 
-### State, district and crop selection
-On first open the app shows a clean setup: **state → district → crop category →
-crop**. Mandis come from `data/states.json`; crop categories and synonyms come
-from `data/crops.json`. Type a state/crop at any time to skip taps, or press
-**Change location** to restart setup. Add another state by extending the JSON
-registries; add a sample price slice in `data/sample_prices.json` when ready.
-Prices are always labelled **SAMPLE DATA**; a crop/district without a slice gets
-an honest "no sample price data" result, never a guessed number.
+### API
 
-Scheme and legal questions are answered from `data/knowledge_base.json`, which
-includes qualitative **state-specific scheme notes** and a legal/helpline entry.
-No scheme amount, MSP amount, eligibility rule or date is invented; every answer
-says to verify on the official site.
-
-### Askable questions (side column)
-A side column lists **24 tap-to-try questions** in en/kn/hi/mr/te: prices, sell/wait,
-schemes, payment problems, legal/helpline and out-of-scope. Tap one and the agent
-runs the real flow, speaks the answer and shows the same text in the 🔊 panel.
-This is the "what can I ask" guide for judges and farmers.
-
-### Slips, accents and confidence 0
-The parser is deliberately tolerant. Romanised/misheard words such as
-`kollar tamato belee`, `nashikk kandy bhav kiti`, `lakhnow gehu bhav kya`,
-`wheet bhav lakhnow` and `onins bhav nashik` resolve to the right crop, mandi
-and language via expanded synonym tables plus `difflib` fuzzy matching. Chrome
-often reports speech confidence as **0** ("not supplied"); the app does not
-treat that as a failure — it checks whether a real intent/entity was found. A
-genuine low score (`0 < confidence < 0.6`) still triggers the honest retry.
-What was understood is shown next to the mic (`Understood: …`).
-
-## 3. Three demo combos (typed input works without a mic)
-
-1. **Karnataka / tomato / ಕನ್ನಡ:** type `Kolar tomato bele` → confirm ✓ →
-   SELL TODAY card, today ₹2010 vs 7-day avg ₹1975, source + date + SAMPLE DATA.
-2. **Uttar Pradesh / wheat / हिन्दी:** type `कल लखनऊ में गेहूँ की कीमत क्या है?`
-   → SELL TODAY + **"check official MSP"** note (wheat is an MSP crop; no MSP
-   amount is stored).
-3. **Maharashtra / onion / मराठी:** type `नाशिकमध्ये कांद्याचा भाव किती आहे?`
-   → SELL TODAY with "prices are weak" note (falling trend).
-
-Location is asked **once** by voice ("which district?") or tap-to-choose on first
-open and stored in **browser localStorage only** (`ks_state`, `ks_district`,
-`ks_lang`); the server stores no user data. Mandis and crop icons come from the
-registries. Changing a spoken district updates it.
-
-## 4. Registries and data files
-
-- `data/states.json` — states, language codes, districts, mandis per district,
-  name synonyms. Adds Marathi spellings. No location logic in Python.
-- `data/crops.json` — crop, unit, `storable`, `is_msp_crop`, multilingual
-  synonyms and emoji. **`msp_value` is `null` for every crop**, with
-  `verify_flag: true` and a "check official MSP" note — no invented MSP numbers,
-  dates or eligibility rules.
-- `data/sample_prices.json` — 35 labelled SAMPLE DATA slices (state/district/crop): Kolar + Chikkaballapur tomato, Lucknow + Kanpur wheat, Nashik + Pune onion,
-  7 days of modal prices per quintal. Missing slice → honest "no sample price
-  data" result, never guessed numbers.
-- `data/knowledge_base.json` — 16 scheme/payment/state/legal answers in en/kn/te/hi/**mr** (including two payment-rights scenarios),
-  source, last_checked, verify flag and the exact disclaimer + helpline
-  **1800-180-1551**. Includes a generic "check official MSP" entry. Tomato is
-  **not** an MSP crop; state/central intervention schemes may exist — ask your
-  local agriculture office.
-- `data/synonyms.json` — intent keywords, confirmation words, units, romanised
-  Kannada/Marathi and Hindi↔Marathi Devanagari disambiguation lists.
-
-All human translations are flagged **`"not native-speaker reviewed"`** in the
-data and `/api/config`. If language is unsure (no script, no distinguishing
-keyword), detection falls back to English.
-
-## 5. Recommendation (pure function, `app/recommend.py`)
-
-Per mandi: modal price per quintal, last 7 days → today, 7-day average, trend
-(±3% over 3 days). Rules in order:
-1. **GO TO** a nearby mandi today ≥ baseline mandi + `TRANSPORT_THRESHOLD` (150).
-2. **SELL TODAY** if today ≥ 7-day average and trend is not rising.
-3. **WAIT 2-3 days** if trend rising **and** farmer can store (asked once).
-4. **SELL TODAY** otherwise ("prices are weak" note).
-For **MSP crops**, advice is unchanged plus an extra `msp_advice`: with MSP
-`null`, say to check the official MSP; if a caller supplies a real value and the
-price is near/below it, advise checking official procurement. One-sentence
-reason. Non-MSP crops keep the original logic.
-
-## 6. Architecture
-
-Single FastAPI/uvicorn Docker container; static HTML/CSS/vanilla JS; JSON files;
-no database, no build step, no npm, no CDN (inline SVG chart).
-
-`app/main.py` endpoints: `GET /api/health`, `GET /api/config` (registries,
-languages, mandis, no secrets), `POST /api/parse`, `POST /api/recommend`,
-`POST /api/knowledge`, `POST /api/stt`, `POST /api/tts`, `GET /`.
-`app/parsing.py` (language/intent/entities/fuzzy), `app/recommend.py` (pure
-rules), `app/knowledge.py` (KB + disclaimer), `app/integrations.py` (live APIs,
-timeouts, cache, fallbacks). `tests/` = 64 pytest cases, including one per demo
-slice, Devanagari disambiguation and MSP handling.
-
-## 7. Environment variables
-
-All are listed with placeholder values in **`.env.example`** (committed, no real
-keys). Placeholders are treated as "not set". `.env` is git-ignored.
-
-| Variable | Purpose |
+| Path | Purpose |
 |---|---|
-| `SARVAM_API_KEY` | Sarvam STT/TTS; empty → browser speech |
-| `DATA_GOV_API_KEY` | Agmarknet live prices; empty → SAMPLE DATA |
-| `AGMARKNET_RESOURCE_ID` | data.gov.in resource override |
-| `AGMARKNET_STATE` | state filter override (default Karnataka) |
-| `OPENAI_API_KEY`, `OPENAI_MODEL` | optional LLM enrichment; rule-based fallback |
-| `TRANSPORT_THRESHOLD` | GO TO threshold, ₹/quintal (default 150) |
-| `DATA_DIR`, `PORT` | data path (Docker `/data`) and port (8000) |
+| `GET /api/health` | status, demo mode, active integrations |
+| `GET /api/config` | safe config: enabled languages, demo scope, no secrets |
+| `POST /api/parse` | text to language, intent and entities |
+| `POST /api/recommend` | recommendation, mandi table, spoken text, clip URL |
+| `POST /api/knowledge` | knowledge answer, spoken text, clip URL |
+| `GET /api/voice/{phrase_id}?lang=` | phrase text and clip URL |
+| `POST /api/stt`, `/api/tts` | optional Sarvam proxy; 501 with a clear fallback in demo mode |
+| `GET /` | the UI |
 
-## 8. Safety, limitations, unverified
-- No secrets in repo or git history; keys read only from env server-side;
-  per-IP rate limit; timeouts; cache; no audio/transcript storage; escaped DOM.
-- Hackathon prototype: **35 demo slices** across 8 states; the remaining
-  registry districts (e.g. Bengaluru Rural, Meerut, Aurangabad) have **no sample
-  prices** and the app says so. One crop flow at a time.
-- **SAMPLE DATA prices are placeholders**, not market quotes. No MSP amount,
-  scheme amount or eligibility rule is stored anywhere.
-- **Unverified here:** Sarvam/Agmarknet/OpenAI live calls (no keys in the build
-  environment). Sarvam REST request shapes/models were checked against current
-  docs (`saaras:v4` STT, `bulbul:v4-flash` TTS, WebM codec) but not called with a
-  real key; native-speaker quality of
-  translations, microphone/SpeechRecognition voice support per browser
-  (typed/tap fallback always works), official-site re-verification of scheme
-  text (`verify_flag: true`).
-- **Not legal or financial advice** — disclaimer shown in UI and on every
-  scheme/legal answer.
+## Environment variables
 
-See `DEMO_SCRIPT.md` (3-minute script) and `docs/EXPLAIN.md` (viva notes).
+All are listed with placeholder values in `.env.example`. No key is needed for the demo. Keys are read server-side only and never sent to the browser. `.env` is git-ignored.
+
+Optional keys: `SARVAM_API_KEY`, `DATA_GOV_API_KEY`, `OPENAI_API_KEY`. Optional overrides: `AGMARKNET_RESOURCE_ID`, `AGMARKNET_STATE`, `OPENAI_MODEL`, `TRANSPORT_THRESHOLD`, `DATA_DIR`, `PORT`. `SARVAM_API_KEY` enables paid live speech; without it the app uses committed clips. `DATA_GOV_API_KEY` enables live Agmarknet prices; without it the app uses clearly labelled sample data. `OPENAI_API_KEY` only enriches parsing; the rule-based path always works.
+
+## Fallback chain
+
+- **Sarvam down or key missing** → committed natural clips → browser speech → visible text.
+- **Agmarknet down or key missing** → cached data with date → labelled sample data.
+- **LLM down or key missing** → rule-based parser.
+- **Rising cost** → per-IP rate limit, request timeouts, price caching, no audio storage.
+
+## Tests
+
+```bash
+pytest -q
+docker compose exec kisan-saathi pytest -q
+```
+
+67 tests pass, including recommendation rules, language detection, fuzzy matching, demo-slice data, and voice text/clip behaviour.
+
+## Limitations
+
+- Prototype only: tomato near Kolar; other crops and places get an honest scope reply.
+- Sample prices are placeholders, not live market quotes. Dates and sources are shown.
+- Scheme and legal text is qualitative; no invented amounts, dates or eligibility rules; verify on the official site.
+- Live Sarvam, Agmarknet and OpenAI calls are not verified without keys.
+- Kannada and English text are not native-speaker reviewed.
+- Browser speech recognition needs Chrome and microphone permission; typing and tapping cover unsupported browsers.
+- The app stores no audio and does not log transcripts by default.
+
+See `DEMO_SCRIPT.md` for the exact four-step demonstration script.
