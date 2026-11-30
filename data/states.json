@@ -1,5 +1,5 @@
 {
-  "_note": "Registry of demo states, districts and mandis. Names are illustrative for the demo; price data is separately labelled SAMPLE DATA. Location is remembered in the browser only (localStorage); the server stores no user data.",
+  "_note": "Registry of demo states, districts and mandis. Extend by adding another state object. All price data is separate and labelled SAMPLE DATA.",
   "translation_review": "not native-speaker reviewed",
   "states": [
     {
@@ -17,14 +17,10 @@
             ],
             "kn": [
               "ಕೋಲಾರ",
-              "ಕೊಲಾರ",
-              "ಕೋಲರ್"
+              "ಕೊಲಾರ"
             ],
             "hi": [
               "कोलार"
-            ],
-            "te": [
-              "కోలార్"
             ]
           },
           "mandis": [
@@ -37,36 +33,23 @@
           "mandi_synonyms": {
             "Kolar": {
               "en": [
-                "kolar",
-                "kollar"
+                "kolar"
               ],
               "kn": [
-                "ಕೋಲಾರ",
-                "ಕೊಲಾರ"
-              ],
-              "hi": [
-                "कोलार"
-              ],
-              "te": [
-                "కోలార్"
+                "ಕೋಲಾರ"
               ]
             },
             "Chintamani": {
               "en": [
-                "chintamani",
-                "chintamni"
+                "chintamani"
               ],
               "kn": [
                 "ಚಿಂತಾಮಣಿ"
-              ],
-              "hi": [
-                "चिंतामणि"
               ]
             },
             "Srinivaspur": {
               "en": [
-                "srinivaspur",
-                "shrinivaspur"
+                "srinivaspur"
               ],
               "kn": [
                 "ಶ್ರೀನಿವಾಸಪುರ"
@@ -74,27 +57,21 @@
             },
             "Mulbagal": {
               "en": [
-                "mulbagal",
-                "mulbagilu"
+                "mulbagal"
               ],
               "kn": [
-                "ಮುಲಬಾಗಿಲು",
-                "ಮುಲ್ಬಾಗಲ್"
+                "ಮುಲಬಾಗಿಲು"
               ]
             },
             "Bengaluru-Yeshwanthpur": {
               "en": [
-                "yeshwanthpur",
-                "yashwantpur",
-                "bengaluru",
-                "bangalore"
+                "bengaluru-yeshwanthpur"
               ],
               "kn": [
                 "ಯಶವಂತಪುರ",
                 "ಬೆಂಗಳೂರು"
               ],
               "hi": [
-                "यशवंतपुर",
                 "बेंगलूरु"
               ]
             }
@@ -119,8 +96,7 @@
           "mandi_synonyms": {
             "Chikkaballapur": {
               "en": [
-                "chikkaballapur",
-                "chikballapur"
+                "chikkaballapur"
               ],
               "kn": [
                 "ಚಿಕ್ಕಬಳ್ಳಾಪುರ"
@@ -129,17 +105,11 @@
             "Bagepalli": {
               "en": [
                 "bagepalli"
-              ],
-              "kn": [
-                "ಬಾಗೇಪಲ್ಲಿ"
               ]
             },
             "Gudibande": {
               "en": [
                 "gudibande"
-              ],
-              "kn": [
-                "ಗುಡಿಬಂಡೆ"
               ]
             }
           }
@@ -164,25 +134,16 @@
             "Doddaballapur": {
               "en": [
                 "doddaballapur"
-              ],
-              "kn": [
-                "ದೊಡ್ಡಬಳ್ಳಾಪುರ"
               ]
             },
             "Devanahalli": {
               "en": [
                 "devanahalli"
-              ],
-              "kn": [
-                "ದೇವನಹಳ್ಳಿ"
               ]
             },
             "Hoskote": {
               "en": [
                 "hoskote"
-              ],
-              "kn": [
-                "ಹೊಸಕೋಟೆ"
               ]
             }
           }
@@ -202,8 +163,7 @@
             "en": [
               "lucknow",
               "lakhnow",
-              "lakhnau",
-              "lakhnaw"
+              "lakhnau"
             ],
             "hi": [
               "लखनऊ"
@@ -217,10 +177,7 @@
           "mandi_synonyms": {
             "Lucknow": {
               "en": [
-                "lucknow",
-                "lakhnow",
-                "lakhnau",
-                "lakhnaw"
+                "lucknow"
               ],
               "hi": [
                 "लखनऊ"
@@ -229,17 +186,11 @@
             "Malihabad": {
               "en": [
                 "malihabad"
-              ],
-              "hi": [
-                "मलीहाबाद"
               ]
             },
             "Kakori": {
               "en": [
                 "kakori"
-              ],
-              "hi": [
-                "काकोरी"
               ]
             }
           }
@@ -264,25 +215,16 @@
             "Kanpur": {
               "en": [
                 "kanpur"
-              ],
-              "hi": [
-                "कानपुर"
               ]
             },
             "Bilhaur": {
               "en": [
                 "bilhaur"
-              ],
-              "hi": [
-                "बिल्हौर"
               ]
             },
             "Ghatampur": {
               "en": [
                 "ghatampur"
-              ],
-              "hi": [
-                "घाटमपुर"
               ]
             }
           }
@@ -306,25 +248,16 @@
             "Meerut": {
               "en": [
                 "meerut"
-              ],
-              "hi": [
-                "मेरठ"
               ]
             },
             "Baghpat": {
               "en": [
                 "baghpat"
-              ],
-              "hi": [
-                "बागपत"
               ]
             },
             "Mawana": {
               "en": [
                 "mawana"
-              ],
-              "hi": [
-                "मवाना"
               ]
             }
           }
@@ -346,8 +279,7 @@
               "nasik"
             ],
             "mr": [
-              "नाशिक",
-              "नासिक"
+              "नाशिक"
             ]
           },
           "mandis": [
@@ -360,8 +292,7 @@
           "mandi_synonyms": {
             "Nashik": {
               "en": [
-                "nashik",
-                "nasik"
+                "nashik"
               ],
               "mr": [
                 "नाशिक"
@@ -370,33 +301,21 @@
             "Niphad": {
               "en": [
                 "niphad"
-              ],
-              "mr": [
-                "निफाड"
               ]
             },
             "Sinnar": {
               "en": [
                 "sinnar"
-              ],
-              "mr": [
-                "सिन्नर"
               ]
             },
             "Dindori": {
               "en": [
                 "dindori"
-              ],
-              "mr": [
-                "दिंडोरी"
               ]
             },
             "Malegaon": {
               "en": [
                 "malegaon"
-              ],
-              "mr": [
-                "मालेगाव"
               ]
             }
           }
@@ -429,17 +348,11 @@
             "Baramati": {
               "en": [
                 "baramati"
-              ],
-              "mr": [
-                "बारामती"
               ]
             },
             "Shirur": {
               "en": [
                 "shirur"
-              ],
-              "mr": [
-                "शिरूर"
               ]
             }
           }
@@ -452,8 +365,7 @@
               "chhatrapati sambhajinagar"
             ],
             "mr": [
-              "औरंगाबाद",
-              "छत्रपती संभाजीनगर"
+              "औरंगाबाद"
             ]
           },
           "mandis": [
@@ -465,25 +377,408 @@
             "Aurangabad": {
               "en": [
                 "aurangabad"
-              ],
-              "mr": [
-                "औरंगाबाद"
               ]
             },
             "Paithan": {
               "en": [
                 "paithan"
-              ],
-              "mr": [
-                "पैठण"
               ]
             },
             "Kannad": {
               "en": [
                 "kannad"
-              ],
-              "mr": [
-                "कन्नड"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Punjab",
+      "code": "PB",
+      "languages": [
+        "pa",
+        "hi"
+      ],
+      "districts": [
+        {
+          "name": "Ludhiana",
+          "synonyms": {
+            "en": [
+              "ludhiana",
+              "ludiana"
+            ],
+            "pa": [
+              "ਲੁਧਿਆਣਾ"
+            ],
+            "hi": [
+              "लुधियाना"
+            ]
+          },
+          "mandis": [
+            "Ludhiana",
+            "Khanna",
+            "Jagraon"
+          ],
+          "mandi_synonyms": {
+            "Ludhiana": {
+              "en": [
+                "ludhiana"
+              ]
+            },
+            "Khanna": {
+              "en": [
+                "khanna"
+              ]
+            },
+            "Jagraon": {
+              "en": [
+                "jagraon"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Amritsar",
+          "synonyms": {
+            "en": [
+              "amritsar"
+            ],
+            "pa": [
+              "ਅਮ੍ਰਿਤਸਰ"
+            ],
+            "hi": [
+              "अमृतसर"
+            ]
+          },
+          "mandis": [
+            "Amritsar",
+            "Tarn Taran",
+            "Ajnala"
+          ],
+          "mandi_synonyms": {
+            "Amritsar": {
+              "en": [
+                "amritsar"
+              ]
+            },
+            "Tarn Taran": {
+              "en": [
+                "tarn taran"
+              ]
+            },
+            "Ajnala": {
+              "en": [
+                "ajnala"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Madhya Pradesh",
+      "code": "MP",
+      "languages": [
+        "hi"
+      ],
+      "districts": [
+        {
+          "name": "Indore",
+          "synonyms": {
+            "en": [
+              "indore"
+            ],
+            "hi": [
+              "इंदौर"
+            ]
+          },
+          "mandis": [
+            "Indore",
+            "Depalpur",
+            "Sanwer"
+          ],
+          "mandi_synonyms": {
+            "Indore": {
+              "en": [
+                "indore"
+              ]
+            },
+            "Depalpur": {
+              "en": [
+                "depalpur"
+              ]
+            },
+            "Sanwer": {
+              "en": [
+                "sanwer"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Sehore",
+          "synonyms": {
+            "en": [
+              "sehore"
+            ],
+            "hi": [
+              "सीहोर"
+            ]
+          },
+          "mandis": [
+            "Sehore",
+            "Vidyapati",
+            "Ashta"
+          ],
+          "mandi_synonyms": {
+            "Sehore": {
+              "en": [
+                "sehore"
+              ]
+            },
+            "Vidyapati": {
+              "en": [
+                "vidyapati"
+              ]
+            },
+            "Ashta": {
+              "en": [
+                "ashta"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tamil Nadu",
+      "code": "TN",
+      "languages": [
+        "ta",
+        "en"
+      ],
+      "districts": [
+        {
+          "name": "Chennai",
+          "synonyms": {
+            "en": [
+              "chennai",
+              "madras"
+            ],
+            "ta": [
+              "சென்னை"
+            ]
+          },
+          "mandis": [
+            "Chennai",
+            "Kanchipuram",
+            "Tiruvallur"
+          ],
+          "mandi_synonyms": {
+            "Chennai": {
+              "en": [
+                "chennai"
+              ]
+            },
+            "Kanchipuram": {
+              "en": [
+                "kanchipuram"
+              ]
+            },
+            "Tiruvallur": {
+              "en": [
+                "tiruvallur"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Coimbatore",
+          "synonyms": {
+            "en": [
+              "coimbatore"
+            ],
+            "ta": [
+              "கோயம்புத்தூர்"
+            ]
+          },
+          "mandis": [
+            "Coimbatore",
+            "Pollachi",
+            "Madukkarai"
+          ],
+          "mandi_synonyms": {
+            "Coimbatore": {
+              "en": [
+                "coimbatore"
+              ]
+            },
+            "Pollachi": {
+              "en": [
+                "pollachi"
+              ]
+            },
+            "Madukkarai": {
+              "en": [
+                "madukkarai"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Telangana",
+      "code": "TS",
+      "languages": [
+        "te",
+        "hi"
+      ],
+      "districts": [
+        {
+          "name": "Hyderabad",
+          "synonyms": {
+            "en": [
+              "hyderabad"
+            ],
+            "te": [
+              "హైదరాబాద్"
+            ],
+            "hi": [
+              "हैदराबाद"
+            ]
+          },
+          "mandis": [
+            "Hyderabad",
+            "Medchal",
+            "Shamshabad"
+          ],
+          "mandi_synonyms": {
+            "Hyderabad": {
+              "en": [
+                "hyderabad"
+              ]
+            },
+            "Medchal": {
+              "en": [
+                "medchal"
+              ]
+            },
+            "Shamshabad": {
+              "en": [
+                "shamshabad"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Warangal",
+          "synonyms": {
+            "en": [
+              "warangal"
+            ],
+            "te": [
+              "వరంగల్"
+            ],
+            "hi": [
+              "वारंगल"
+            ]
+          },
+          "mandis": [
+            "Warangal",
+            "Khila Warangal",
+            "Jangaon"
+          ],
+          "mandi_synonyms": {
+            "Warangal": {
+              "en": [
+                "warangal"
+              ]
+            },
+            "Khila Warangal": {
+              "en": [
+                "khila warangal"
+              ]
+            },
+            "Jangaon": {
+              "en": [
+                "jangaon"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bihar",
+      "code": "BR",
+      "languages": [
+        "hi"
+      ],
+      "districts": [
+        {
+          "name": "Patna",
+          "synonyms": {
+            "en": [
+              "patna"
+            ],
+            "hi": [
+              "पटना"
+            ]
+          },
+          "mandis": [
+            "Patna",
+            "Danapur",
+            "Khagaul"
+          ],
+          "mandi_synonyms": {
+            "Patna": {
+              "en": [
+                "patna"
+              ]
+            },
+            "Danapur": {
+              "en": [
+                "danapur"
+              ]
+            },
+            "Khagaul": {
+              "en": [
+                "khagaul"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Muzaffarpur",
+          "synonyms": {
+            "en": [
+              "muzaffarpur"
+            ],
+            "hi": [
+              "मुज़फ़्फ़रपुर"
+            ]
+          },
+          "mandis": [
+            "Muzaffarpur",
+            "Hajipur",
+            "Motihari"
+          ],
+          "mandi_synonyms": {
+            "Muzaffarpur": {
+              "en": [
+                "muzaffarpur"
+              ]
+            },
+            "Hajipur": {
+              "en": [
+                "hajipur"
+              ]
+            },
+            "Motihari": {
+              "en": [
+                "motihari"
               ]
             }
           }
