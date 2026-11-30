@@ -11,6 +11,10 @@ voice (or typed/tapped) question → confirmation → colour-coded advice card w
 Scheme and payment-rights questions come from a local knowledge base only.
 
 **Voice is primary.** Typing and tapping are fallbacks. No API keys are needed.
+The exact spoken answer is also shown in a highlighted "🔊" text panel, so the
+user can read what was said even when the device has no voice pack. If a crop
+has no sample price in the chosen district, the app says so and lists the
+sample crops that *are* available there instead of showing nothing.
 
 ---
 
@@ -176,7 +180,7 @@ languages, mandis, no secrets), `POST /api/parse`, `POST /api/recommend`,
 `POST /api/knowledge`, `POST /api/stt`, `POST /api/tts`, `GET /`.
 `app/parsing.py` (language/intent/entities/fuzzy), `app/recommend.py` (pure
 rules), `app/knowledge.py` (KB + disclaimer), `app/integrations.py` (live APIs,
-timeouts, cache, fallbacks). `tests/` = 63 pytest cases, including one per demo
+timeouts, cache, fallbacks). `tests/` = 64 pytest cases, including one per demo
 slice, Devanagari disambiguation and MSP handling.
 
 ## 7. Environment variables
