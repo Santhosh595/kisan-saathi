@@ -36,6 +36,7 @@ const STRINGS = {
     askPlace: 'ಯಾವ ಮಂಡಿ? ಕೋಲಾರ್ ಎಂದು ಹೇಳಿ, ಅಥವಾ ಕೋಲಾರ್ ಒತ್ತಿ.',
     kolar: 'ಕೋಲಾರ್', tomato: 'ಟೊಮೆಟೊ',
     confirm: 'ನೀವು {place} ಹತ್ತಿರ {crop} ಬೆಲೆ ಕೇಳುತ್ತಿದ್ದೀರಾ? ಸರಿಯೇ?',
+    confirmHint: 'ಹೌದು ಎಂದು ಹೇಳಿ ಅಥವಾ ✓ ಒತ್ತಿ; ನಂತರ ಉತ್ತರ ಬರುತ್ತದೆ.',
     quantity: 'ನೀವು {q} ಎಂದು ಹೇಳಿದ್ದೀರಿ.',
     yes: 'ಹೌದು', no: 'ಇಲ್ಲ',
     askStore: 'ಬೆಲೆ ಏರುತ್ತಿದೆ. ನೀವು 2-3 ದಿನ ಸಾಗಣೆ/ಶೀತ ಸಂಗ್ರಹದಲ್ಲಿ ಇಡಬಹುದೇ?',
@@ -83,6 +84,7 @@ const STRINGS = {
     askPlace: 'ఏ మండి? కోలార్ అని చెప్పండి, లేదా కోలార్ నొక్కండి.',
     kolar: 'కోలార్', tomato: 'టమాటా',
     confirm: 'మీరు {place} దగ్గర {crop} ధర అడుగుతున్నారా? సరియేనా?',
+    confirmHint: 'అవును అని చెప్పండి లేదా ✓ నొక్కండి; తర్వాత సమాధానం వస్తుంది.',
     quantity: 'మీరు {q} అని చెప్పారు.', yes: 'అవును', no: 'కాదు',
     askStore: 'ధర పెరుగుతోంది. మీరు 2-3 రోజులు నిల్వ చేసుకోవచ్చా?',
     sellToday: 'ఈరోజే అమ్మండి', wait: '2-3 రోజులు వేచి ఉండండి', goTo: '{mandi} మండికి వెళ్ళండి',
@@ -124,6 +126,7 @@ const STRINGS = {
     askCrop: 'कौन सी फसल? टमाटर कहें या दबाएँ।', askPlace: 'कौन सी मंडी? कोलार कहें, या कोलार दबाएँ।',
     kolar: 'कोलार', tomato: 'टमाटर',
     confirm: 'क्या आप {place} के पास {crop} की कीमत पूछ रहे हैं? सही है?',
+    confirmHint: 'हाँ कहें या ✓ दबाएँ; उसके बाद उत्तर मिलेगा।',
     quantity: 'आपने {q} कहा।', yes: 'हाँ', no: 'नहीं',
     askStore: 'कीमत बढ़ रही है। क्या आप 2-3 दिन भंडारण कर सकते हैं?',
     sellToday: 'आज ही बेचें', wait: '2-3 दिन रुकें', goTo: '{mandi} मंडी जाएँ',
@@ -165,6 +168,7 @@ const STRINGS = {
     askCrop: 'Which crop? Say tomato, or press it.', askPlace: 'Which mandi? Say Kolar, or press Kolar.',
     kolar: 'Kolar', tomato: 'Tomato',
     confirm: 'You want {crop} prices near {place}, correct?', quantity: 'You said {q}.', yes: 'Yes', no: 'No',
+    confirmHint: 'Say yes or tap ✓ to hear the answer.',
     askStore: 'Prices are rising. Can you store for 2-3 days?',
     sellToday: 'SELL TODAY', wait: 'WAIT 2-3 DAYS', goTo: 'GO TO {mandi}',
     today: 'Today', avg7: '7-day average', perQuintal: '₹/quintal',
@@ -205,6 +209,7 @@ const STRINGS = {
     askCrop: 'कोणते पीक? टोमॅटो, गहू किंवा कांदा बोला किंवा दाबा.',
     askPlace: 'कोणती मंडई? बोला किंवा दाबा.', kolar: 'कोलार', tomato: 'टोमॅटो',
     confirm: 'तुम्ही {place} जवळ {crop} भावाबद्दल विचारत आहात? बरोबर?',
+    confirmHint: 'हो म्हणा किंवा ✓ दाबा; त्यानंतर उत्तर मिळेल.',
     quantity: 'तुम्ही {q} म्हटले.', yes: 'हो', no: 'नाही',
     askStore: 'भाव वाढत आहेत. तुम्ही 2-3 दिवस साठवू शकता?',
     sellToday: 'आजच विका', wait: '2-3 दिवस थांबा', goTo: '{mandi} मंडीत जा',
@@ -501,7 +506,10 @@ function voiceFor(l) {
   if (!('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices() || [];
   const prefix = (SPEECH_LANGS[l] || 'en-IN').split('-')[0].toLowerCase();
-  return voices.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(prefix)) || null;
+  const exact = voices.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(prefix));
+  if (exact) return exact;
+  // best effort: use any installed voice rather than staying silent
+  return voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || voices[0] || null;
 }
 
 function showVoiceNote(show, kind = 'tts') {
@@ -522,7 +530,11 @@ function browserSpeak(text) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = SPEECH_LANGS[lang] || 'en-IN';
     const v = voiceFor(lang);
-    if (v) u.voice = v; else showVoiceNote(true, 'tts');
+    if (v) {
+      u.voice = v;
+      const exact = (v.lang || '').toLowerCase().replace('_', '-').startsWith((SPEECH_LANGS[lang] || 'en-IN').split('-')[0]);
+      if (!exact) showVoiceNote(true, 'tts'); // closest voice, not a real language pack
+    } else showVoiceNote(true, 'tts');
     // Still try to speak even without a listed voice: many engines accept the lang hint.
     window.speechSynthesis.speak(u);
   } catch (e) { showVoiceNote(true, 'tts'); }
@@ -538,6 +550,7 @@ async function speak(text, append = false) {
     spokenVal.textContent = append && spokenVal.textContent
       ? spokenVal.textContent + ' ' + text : text;
     spokenEl.hidden = false;
+    try { spokenEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
   }
   if (config && config.sarvam_active && !forceBrowserSpeech) {
     try {
@@ -1072,6 +1085,7 @@ async function goToConfirm() {
   if (p.quantity) msg += ' ' + t('quantity', { q: quantityLabel(p.quantity) }); // repeat back any quantity
   $('confirmArea').hidden = false; $('confirmText').textContent = msg;
   $('confirmYes').textContent = t('yes'); $('confirmNo').textContent = t('no');
+  $('confirmHint').textContent = t('confirmHint');
   speak(msg);
 }
 async function handleConfirmation(text) {
@@ -1504,6 +1518,7 @@ function applyLang() {
   $('checkAgainBtn').textContent = t('checkAgain');
   $('confirmYes').setAttribute('aria-label', t('yes')); $('confirmNo').setAttribute('aria-label', t('no'));
   $('storeYes').setAttribute('aria-label', t('yes')); $('storeNo').setAttribute('aria-label', t('no'));
+  $('confirmHint').textContent = t('confirmHint');
   if (setupStage === 'state') renderStateGrid();
   if (setupStage === 'district') renderDistrictGrid();
   if (setupStage === 'crop') renderCropSetup();
@@ -1527,6 +1542,7 @@ async function init() {
   $('storeYes').addEventListener('click', () => runRecommendation(true));
   $('storeNo').addEventListener('click', () => runRecommendation(false));
   $('replayBtn').addEventListener('click', () => { try { window.speechSynthesis.cancel(); } catch (e) {} speak(lastResultSpoken); });
+  $('replaySpokenBtn').addEventListener('click', () => { try { window.speechSynthesis.cancel(); } catch (e) {} speak(lastSpoken); });
   $('shareBtn').addEventListener('click', shareSummary);
   $('anythingBtn').addEventListener('click', () => { const g = t('greeting'); resetConversation(); speak(g); });
   $('changeLocationBtn').addEventListener('click', () => { setupState = selectedState; setupDistrict = selectedDistrict; openSetup('state'); });
