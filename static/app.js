@@ -26,6 +26,7 @@ const STRINGS = {
     retryBtn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
     retryExtra: 'ನೀವು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಬಹುದು ಅಥವಾ ಚಿತ್ರ ಒತ್ತಿ ಆಯ್ಕೆಮಾಡಬಹುದು.',
     understood: 'ಅರ್ಥಮಾಡಿಕೊಂಡದ್ದು:',
+    offlineVoice: 'ಆಫ್‍ಲೈನ್ ಡೆಮೋ ಧ್ವನಿ',
     ttsFallback: 'ಈ ಭಾಷೆಗೆ ಧ್ವನಿ ಪ್ಯಾಕ್ ಇಲ್ಲ; ಪಠ್ಯ ಕೆಳಗೆ ತೋರಿಸಲಾಗಿದೆ.', noDataFor: '{crop} ಗೆ {district} ನಲ್ಲಿ ಮಾದರಿ ಬೆಲೆ ಡೇಟಾ ಇಲ್ಲ.', availableHere: 'ಇಲ್ಲಿ ಲಭ್ಯವಿರುವ ಮಾದರಿ ಬೆಳೆಗಳು:', sliceElsewhere: '{crop} ಗೆ ಮಾದರಿ ಡೇಟಾ:', viewSlice: '{district} ಡೆಮೋ ನೋಡಿ',
     checkVoice: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ', checkInstruction: 'ಈ ವಾಕ್ಯವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದಿ:',
     checkPass: 'ಧ್ವನಿ ಕೆಲಸ ಮಾಡುತ್ತಿದೆ', checkFail: 'ಧ್ವನಿ ಪರೀಕ್ಷೆ ವಿಫಲ',
@@ -74,6 +75,7 @@ const STRINGS = {
     retryBtn: 'మళ్లీ ప్రయత్నించండి',
     retryExtra: 'మీరు కింద టైప్ చేయవచ్చు లేదా చిత్రాన్ని నొక్కి ఎంచుకోవచ్చు.',
     understood: 'అర్థం చేసుకున్నది:',
+    offlineVoice: 'ఆఫ్‍లైన్ డెమో వాయిస్',
     ttsFallback: 'ఈ భాషకు వాయిస్ ప్యాక్ లేదు; టెక్స్ట్ కింద చూపబడింది.', noDataFor: '{district} లో {crop} కు నమూనా ధర డేటా లేదు.', availableHere: 'ఇక్కడ అందుబాటులో ఉన్న నమూనా పంటలు:', sliceElsewhere: '{crop} కు నమూనా డేటా:', viewSlice: '{district} డెమో చూడండి',
     checkVoice: 'వాయిస్ తనిఖీ', checkInstruction: 'ఈ వాక్యాన్ని గట్టిగా చదవండి:',
     checkPass: 'వాయిస్ పనిచేస్తోంది', checkFail: 'వాయిస్ తనిఖీ విఫలమైంది',
@@ -117,6 +119,7 @@ const STRINGS = {
     retry: 'मुझे साफ़ नहीं सुनाई दिया, कृपया फ़ोन के पास फिर से बोलें', retryBtn: 'फिर कोशिश करें',
     retryExtra: 'आप नीचे टाइप कर सकते हैं या चित्र दबाकर चुन सकते हैं।',
     understood: 'समझा गया:',
+    offlineVoice: 'ऑफ़लाइन डेमो आवाज़',
     ttsFallback: 'इस भाषा के लिए वॉइस पैक नहीं है; पाठ नीचे दिखाया गया है।', noDataFor: '{district} में {crop} का सैंपल मूल्य डेटा नहीं है।', availableHere: 'यहाँ उपलब्ध सैंपल फसलें:', sliceElsewhere: '{crop} का सैंपल डेटा:', viewSlice: '{district} डेमो देखें',
     checkVoice: 'आवाज़ जाँच', checkInstruction: 'यह वाक्य जोर से पढ़ें:',
     checkPass: 'आवाज़ काम कर रही है', checkFail: 'आवाज़ जाँच विफल',
@@ -159,6 +162,7 @@ const STRINGS = {
     retry: "I couldn't hear clearly, please say it again closer to the phone", retryBtn: 'Try again',
     retryExtra: 'You can also type below or tap a picture to choose.',
     understood: 'Understood:',
+    offlineVoice: 'Offline demo voice',
     ttsFallback: 'Voice pack missing for this language; text is shown below.', noDataFor: 'No sample price data for {crop} in {district}.', availableHere: 'Sample crops available here:', sliceElsewhere: 'Sample data for {crop}:', viewSlice: 'View {district} demo',
     checkVoice: 'Check voice', checkInstruction: 'Read this sentence out loud:',
     checkPass: 'Voice is working', checkFail: 'Voice check failed',
@@ -200,6 +204,7 @@ const STRINGS = {
     retry: 'मला स्पष्ट ऐकू आले नाही, कृपया फोनजवळून पुन्हा बोला', retryBtn: 'पुन्हा प्रयत्न करा',
     retryExtra: 'तुम्ही खाली टाइप करू शकता किंवा चित्र दाबून निवडू शकता.',
     understood: 'समजलेले:',
+    offlineVoice: 'ऑफलाइन डेमो व्हॉइस',
     ttsFallback: 'या भाषेसाठी व्हॉइस पॅक नाही; मजकूर खाली दाखवला आहे.', noDataFor: '{district} मध्ये {crop} साठी नमूना किंमत डेटा नाही.', availableHere: 'येथे उपलब्ध नमूना पिके:', sliceElsewhere: '{crop} साठी नमूना डेटा:', viewSlice: '{district} डेमो पहा',
     checkVoice: 'व्हॉइस तपासणी', checkInstruction: 'हा वाक्य मोठ्याने वाचा:',
     checkPass: 'व्हॉइस काम करत आहे', checkFail: 'व्हॉइस तपासणी अयशस्वी',
@@ -540,7 +545,13 @@ function browserSpeak(text) {
   } catch (e) { showVoiceNote(true, 'tts'); }
 }
 
-// speak + show same content; Sarvam TTS in live mode, automatic browser fallback
+async function playAudioBlob(blob) {
+  const url = URL.createObjectURL(blob);
+  try { await new Audio(url).play(); }
+  finally { setTimeout(() => URL.revokeObjectURL(url), 1500); }
+}
+
+// speak + show same content; Sarvam TTS -> keyless offline TTS -> browser speech
 async function speak(text, append = false) {
   if (!text) return;
   lastSpoken = append ? (lastSpoken ? lastSpoken + ' ' + text : text) : text;
@@ -569,6 +580,18 @@ async function speak(text, append = false) {
     forceBrowserSpeech = true; // Sarvam down -> browser speech fallback + visible note
     setBanner(t('demoMode') + ' (Sarvam voice unavailable)');
   }
+  // Demo mode: keyless, offline TTS generated in the container. No audio is stored.
+  try {
+    const resp = await fetch('/api/local-tts', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, lang }),
+    });
+    if (resp.ok) {
+      await playAudioBlob(await resp.blob());
+      setMicStatus(t('offlineVoice')); showVoiceNote(false);
+      return;
+    }
+  } catch (e) { /* fall through to browser speech */ }
   browserSpeak(text);
 }
 
@@ -1502,6 +1525,64 @@ async function testMicLanguages() {
   return results;
 }
 
+// ------------------------------------------------------------------ askable demo questions (side column)
+const EXAMPLES = [
+  { lang: 'en', name: 'English', items: [
+    ['PRICE', 'What is the price of tomato in Kolar?'],
+    ['PRICE', 'How much is wheat in Lucknow?'],
+    ['PRICE', "What's the price of onion in Nashik?"],
+    ['SELL', 'Should I sell today or wait?'],
+    ['SCHEME', 'PMFBY crop insurance scheme'],
+    ['PAYMENT', 'Trader did not pay me'],
+    ['LEGAL', 'Legal advice and helpline'],
+    ['OUT', "What's the weather today?"],
+  ]},
+  { lang: 'kn', name: 'ಕನ್ನಡ', items: [
+    ['PRICE', 'ಕೋಲಾರಲ್ಲಿ ಟೊಮೆಟೊ ಬೆಲೆ ಎಷ್ಟು?'],
+    ['PRICE', 'ಚಿಂತಾಮಣಿ ಈರುಳ್ಳಿ ಬೆಲೆ ಎಷ್ಟು?'],
+    ['SCHEME', 'ಬೆಳೆ ವಿಮೆ ಯೋಜನೆ'],
+    ['PAYMENT', 'ವ್ಯಾಪಾರಿ ಪಾವತಿ ಮಾಡಲಿಲ್ಲ'],
+  ]},
+  { lang: 'hi', name: 'हिन्दी', items: [
+    ['PRICE', 'लखनऊ में गेहूँ की कीमत क्या है?'],
+    ['PRICE', 'कानपुर आलू भाव'],
+    ['SCHEME', 'पीएम किसान योजना'],
+    ['PAYMENT', 'व्यापारी ने पैसे नहीं दिए'],
+  ]},
+  { lang: 'mr', name: 'मराठी', items: [
+    ['PRICE', 'नाशिकमध्ये कांद्याचा भाव किती आहे?'],
+    ['PRICE', 'पुणे टोमॅटो भाव किती?'],
+    ['SCHEME', 'पीक विमा योजना'],
+    ['PAYMENT', 'व्यापाऱ्याने पैसे दिले नाहीत'],
+  ]},
+  { lang: 'te', name: 'తెలుగు', items: [
+    ['PRICE', 'హైదరాబాద్ మిరపకాయ ధర ఎంత?'],
+    ['PRICE', 'కోలార్ టమాటా ధర'],
+    ['SCHEME', 'పంట బీమా పథకం'],
+    ['PAYMENT', 'వ్యాపారి డబ్బు ఇవ్వలేదు'],
+  ]},
+];
+function renderAskColumn() {
+  const root = $('askGroups'); if (!root) return; clear(root);
+  for (const group of EXAMPLES) {
+    const box = document.createElement('section'); box.className = 'ask-group';
+    const h = document.createElement('h3'); h.textContent = group.name; box.appendChild(h);
+    for (const [tag, text] of group.items) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ask-item';
+      const s = document.createElement('span'); s.className = 'ask-tag'; s.textContent = tag + ' · ';
+      b.appendChild(s); b.appendChild(document.createTextNode(text));
+      b.addEventListener('click', () => {
+        if (lang !== group.lang) setLang(group.lang);
+        if (window.innerWidth < 1100) $('askColumn').hidden = true;
+        $('typeInput').value = text;
+        handleUserText(text, 1);
+      });
+      box.appendChild(b);
+    }
+    root.appendChild(box);
+  }
+}
+
 // ------------------------------------------------------------------ language
 function applyLang() {
   document.documentElement.lang = lang;
@@ -1545,6 +1626,10 @@ async function init() {
   $('replaySpokenBtn').addEventListener('click', () => { try { window.speechSynthesis.cancel(); } catch (e) {} speak(lastSpoken); });
   $('shareBtn').addEventListener('click', shareSummary);
   $('anythingBtn').addEventListener('click', () => { const g = t('greeting'); resetConversation(); speak(g); });
+  renderAskColumn();
+  $('askColumn').hidden = window.innerWidth < 1100;
+  $('askHelpToggle').addEventListener('click', () => { $('askColumn').hidden = !$('askColumn').hidden; });
+  $('askClose').addEventListener('click', () => { $('askColumn').hidden = true; });
   $('changeLocationBtn').addEventListener('click', () => { setupState = selectedState; setupDistrict = selectedDistrict; openSetup('state'); });
   $('setupBackBtn').addEventListener('click', () => {
     if (setupStage === 'crop') openSetup('district', setupResumeFlow);
